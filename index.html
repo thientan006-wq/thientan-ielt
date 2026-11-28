@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="vi" class="light">
 <head>
@@ -71,8 +70,8 @@
     body {
       font-family: 'Inter', sans-serif;
       background-image:
-        radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--brand-500) 8%, transparent) 0%, transparent 36%),
-        radial-gradient(circle at 88% 14%, color-mix(in srgb, var(--accent-500) 8%, transparent) 0%, transparent 40%);
+        radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--brand-500) 9%, transparent) 0%, transparent 38%),
+        radial-gradient(circle at 88% 14%, color-mix(in srgb, var(--accent-500) 9%, transparent) 0%, transparent 42%);
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -83,8 +82,8 @@
     .brand-soft-banner {
       background: linear-gradient(
         135deg,
-        color-mix(in srgb, var(--brand-500) 11%, transparent),
-        color-mix(in srgb, var(--accent-500) 11%, transparent)
+        color-mix(in srgb, var(--brand-500) 12%, transparent),
+        color-mix(in srgb, var(--accent-500) 12%, transparent)
       );
     }
 
@@ -94,18 +93,18 @@
 
     .elevate-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.15);
       border-color: var(--brand-500);
     }
 
     .page-view {
-      animation: fadeSlideIn 0.25s ease forwards;
+      animation: fadeSlideIn 0.22s ease forwards;
     }
 
     @keyframes fadeSlideIn {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(6px);
       }
       to {
         opacity: 1;
@@ -121,7 +120,7 @@
     }
 
     .submenu.open {
-      max-height: 240px;
+      max-height: 260px;
       opacity: 1;
     }
 
@@ -168,7 +167,7 @@
         <i class="fa-solid fa-bars"></i>
       </button>
       <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-xl bg-brand-600 text-white flex items-center justify-center font-black text-xs">IELTS</div>
+        <div class="w-8 h-8 rounded-xl brand-gradient-bg text-white flex items-center justify-center font-black text-xs">IELTS</div>
         <span class="font-extrabold text-sm">IELTS Journey</span>
       </div>
     </div>
@@ -177,7 +176,7 @@
         <i class="fa-solid fa-moon dark:hidden"></i>
         <i class="fa-solid fa-sun hidden dark:inline"></i>
       </button>
-      <button type="button" onclick="navigateTo('writing-task1')" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-extrabold cursor-pointer">
+      <button type="button" onclick="navigateTo('writing-task1')" class="px-3 py-2 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
         Làm Bài
       </button>
     </div>
@@ -194,7 +193,7 @@
       <!-- Brand Header -->
       <div class="flex items-center justify-between px-1">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-black text-xs shadow-sm">IELTS</div>
+          <div class="w-9 h-9 rounded-xl brand-gradient-bg text-white flex items-center justify-center font-black text-xs shadow-sm">IELTS</div>
           <div>
             <h1 class="font-extrabold text-sm text-slate-900 dark:text-white leading-tight">IELTS Journey</h1>
             <p class="text-[11px] text-slate-400 font-medium">Thiện Tân RTDB • IDP AI</p>
@@ -209,7 +208,7 @@
       <div class="p-3 rounded-2xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div id="user-avatar-badge" class="w-8 h-8 rounded-xl bg-brand-600 text-white flex items-center justify-center font-black text-xs shrink-0">?</div>
+            <div id="user-avatar-badge" class="w-8 h-8 rounded-xl brand-gradient-bg text-white flex items-center justify-center font-black text-xs shrink-0">?</div>
             <div class="min-w-0">
               <p id="user-display-name" class="text-xs font-extrabold text-slate-900 dark:text-white truncate">Chưa đăng nhập</p>
               <p id="user-sync-hint" class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold truncate">Tự lưu phiên &amp; RTDB</p>
@@ -253,7 +252,7 @@
           </button>
         </div>
         <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
-          Tự lưu máy + RTDB · Model: <strong>gemini-3-flash-preview</strong>
+          Tự lưu máy + RTDB · Fallback: <strong>gemini-3-flash-preview</strong>
         </p>
       </div>
 
@@ -312,7 +311,7 @@
             <i class="fa-solid fa-earth-asia w-4 text-center text-sky-500"></i>
             <span>Kho Đề Cộng Đồng</span>
           </span>
-          <span id="nav-comm-count" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-brand-100 text-brand-700 dark:bg-brand-600/30 dark:text-brand-200">3</span>
+          <span id="nav-comm-count" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-brand-100 text-brand-700 dark:bg-brand-600/30 dark:text-brand-200">8</span>
         </button>
 
         <button type="button" onclick="navigateTo('saved')" data-nav="saved" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
@@ -331,6 +330,7 @@
           <span id="nav-vocab-count" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">3</span>
         </button>
 
+        <!-- Admin-Only System Tools -->
         <button id="admin-nav-firebase" type="button" onclick="openFirebaseModal()" class="hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
           <i class="fa-solid fa-database w-4 text-center text-emerald-600"></i>
           <span>Firebase Config &amp; Rules</span>
@@ -343,7 +343,7 @@
       </nav>
     </div>
 
-    <!-- Bottom Theme & Export -->
+    <!-- Bottom Multi-Color Palette, Theme & Admin HTML Export -->
     <div class="p-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3 bg-slate-50/70 dark:bg-slate-900">
       <div class="flex items-center justify-between">
         <span class="text-[11px] font-bold text-slate-500">Phối màu &amp; Sáng / Tối</span>
@@ -355,7 +355,7 @@
         </button>
       </div>
       <div class="grid grid-cols-5 gap-1.5">
-        <button type="button" onclick="applyColorTheme('purple')" data-color="purple" title="Royal Violet-Indigo" class="h-6 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 ring-2 ring-offset-2 ring-violet-600 dark:ring-offset-slate-900 transition hover:scale-105 cursor-pointer"></button>
+        <button type="button" onclick="applyColorTheme('purple')" data-color="purple" title="Royal Violet-Indigo" class="h-6 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 ring-2 ring-offset-2 ring-slate-900 dark:ring-white dark:ring-offset-slate-900 transition hover:scale-105 cursor-pointer"></button>
         <button type="button" onclick="applyColorTheme('emerald')" data-color="emerald" title="Emerald-Teal" class="h-6 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 transition hover:scale-105 cursor-pointer"></button>
         <button type="button" onclick="applyColorTheme('blue')" data-color="blue" title="Ocean Blue-Cyan" class="h-6 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 transition hover:scale-105 cursor-pointer"></button>
         <button type="button" onclick="applyColorTheme('rose')" data-color="rose" title="Sunset Rose-Amber" class="h-6 rounded-lg bg-gradient-to-r from-rose-600 to-amber-500 transition hover:scale-105 cursor-pointer"></button>
@@ -375,13 +375,13 @@
     <!-- ===================================================================== -->
     <!-- VIEW 1: DASHBOARD                                                     -->
     <!-- ===================================================================== -->
-    <section id="view-dashboard" class="page-view space-y-5">
+    <section id="view-dashboard" class="page-view hidden space-y-5">
       <div class="brand-soft-banner rounded-2xl p-5 sm:p-6 border border-brand-200/70 dark:border-brand-700/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-600">IELTS AI MASTER · THIỆN TÂN RTDB STUDIO</span>
           <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">Bảng Điều Khiển Luyện Thi IELTS Chuẩn IDP</h2>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-            Luyện Writing Task 1 &amp; Task 2 giao diện 3 cột, chấm điểm IDP bằng Gemini AI và chia sẻ đề realtime cùng cộng đồng.
+            Chọn nguồn đề trước khi vào thi, luyện Writing 3 cột chuẩn IDP, chấm điểm AI và đồng bộ cộng đồng realtime.
           </p>
         </div>
         <div class="flex flex-wrap gap-2 shrink-0">
@@ -441,9 +441,9 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 2: WRITING STUDIO (PRE-EXAM HUB -> 3-COLUMN EXAM INTERFACE)      -->
+    <!-- VIEW 2: WRITING STUDIO (3-OPTION PICKER -> 3-COLUMN EXAM ROOM)        -->
     <!-- ===================================================================== -->
-    <section id="view-writing" class="page-view hidden space-y-4">
+    <section id="view-writing" class="page-view space-y-4">
       <!-- Top Studio Header Bar -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl px-4 sm:px-5 py-3.5 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shadow-xs">
         <div class="flex items-center gap-3">
@@ -453,7 +453,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span id="w-mode-badge" class="px-2.5 py-0.5 rounded-md brand-gradient-bg text-white text-[11px] font-extrabold">WRITING TASK 1</span>
-              <span id="w-stage-pill" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-extrabold">CHỌN NGUỒN ĐỀ</span>
+              <span id="w-stage-pill" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-extrabold">CHỌN CÁCH LẤY ĐỀ</span>
             </div>
             <h2 id="w-mode-heading" class="text-base sm:text-lg font-extrabold mt-0.5">Phòng Luyện Writing Task 1</h2>
           </div>
@@ -465,7 +465,7 @@
             <button type="button" onclick="navigateTo('writing-task2')" id="tab-w-t2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Task 2</button>
           </div>
           <button id="btn-change-prompt" type="button" onclick="showWritingHub()" class="hidden px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 border border-brand-200/70 dark:border-brand-700/40 text-xs font-extrabold cursor-pointer">
-            <i class="fa-solid fa-arrow-left-long mr-1"></i> Đổi đề khác
+            <i class="fa-solid fa-repeat mr-1"></i> Đổi đề / Chọn lại cách lấy đề
           </button>
           <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs">
             <i class="fa-regular fa-clock"></i>
@@ -475,22 +475,22 @@
         </div>
       </div>
 
-      <!-- STEP A: PRE-EXAM SELECTION HUB -->
-      <div id="w-selection-hub" class="hidden space-y-5">
+      <!-- STEP A: 3-OPTION PROMPT SELECTION SCREEN -->
+      <div id="w-selection-hub" class="space-y-5">
         <div class="brand-soft-banner rounded-2xl p-5 sm:p-6 border border-brand-200/70 dark:border-brand-700/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-600">BƯỚC 1 · CHỌN ĐỀ THI</span>
-            <h3 id="hub-title" class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-0.5">Chọn cách bắt đầu bài thi Writing Task 1</h3>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-600">BƯỚC 1 · CHỌN NGUỒN ĐỀ TRƯỚC KHI VÀO PHÒNG THI</span>
+            <h3 id="hub-title" class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-0.5">Chọn 1 trong 3 cách lấy đề Writing Task 1</h3>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-              Tự nhập đề, lấy đề đã chia sẻ từ cộng đồng RTDB, hoặc để AI sinh đề ngẫu nhiên kèm biểu đồ / quy trình minh họa chi tiết.
+              Tự tạo/nhập đề, chọn đề trực tiếp từ cộng đồng RTDB, hoặc tạo đề ngẫu nhiên bằng AI kèm quy trình / bản đồ / biểu đồ chi tiết.
             </p>
           </div>
           <span class="px-3.5 py-2 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700 text-xs font-extrabold text-brand-700 dark:text-brand-300 shrink-0">
-            <i class="fa-solid fa-columns mr-1.5"></i> Giao diện thi 3 cột chuẩn IDP
+            <i class="fa-solid fa-columns mr-1.5"></i> Phòng thi 3 cột chuẩn IDP
           </span>
         </div>
 
-        <!-- 3 Big Selection Cards -->
+        <!-- 3 Selection Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <button type="button" onclick="selectHubTab('custom')" id="hub-card-custom" class="elevate-card text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border-2 border-brand-500 shadow-sm space-y-2.5 cursor-pointer">
             <div class="w-11 h-11 rounded-2xl brand-gradient-bg text-white flex items-center justify-center text-lg shadow-sm">
@@ -498,7 +498,7 @@
             </div>
             <h4 class="font-extrabold text-base text-slate-900 dark:text-white">1. Tạo / Nhập Đề Mới</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Dán đề bài của bạn, tải ảnh biểu đồ/bản đồ lên hoặc dùng AI đọc chữ trực tiếp từ ảnh.
+              Nhập đề bài mới, tải ảnh biểu đồ/sơ đồ/bản đồ lên hoặc để AI đọc chữ trực tiếp từ ảnh.
             </p>
           </button>
 
@@ -508,7 +508,7 @@
             </div>
             <h4 class="font-extrabold text-base text-slate-900 dark:text-white">2. Lấy Đề Từ Cộng Đồng</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Duyệt kho đề &amp; biểu đồ trực quan được chia sẻ realtime trên Firebase RTDB và vào thi ngay.
+              Chọn ngay đề từ danh sách cộng đồng realtime (có Process, Map, Line, Bar, Pie, Table) và bấm Làm đề này.
             </p>
           </button>
 
@@ -518,15 +518,15 @@
             </div>
             <h4 class="font-extrabold text-base text-slate-900 dark:text-white">3. Tạo Đề Ngẫu Nhiên Bằng AI</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Chọn dạng Process minh họa nhiều giai đoạn, Map Before/After, Line, Bar, Table, Pie hoặc Random.
+              Sinh đề ngẫu nhiên với sơ đồ Process 2 giai đoạn có hình minh họa từng bước, Map Before/After, Line, Bar, Table, Pie hoặc Mixed.
             </p>
           </button>
         </div>
 
-        <!-- Hub Sub-Panel 1: Custom Prompt Input -->
+        <!-- Hub Panel 1: Custom Prompt Input -->
         <div id="hub-panel-custom" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="font-extrabold text-sm sm:text-base">Nhập Đề Bài &amp; Hình Minh Họa (Nếu Có)</h4>
+            <h4 class="font-extrabold text-sm sm:text-base">Nhập Đề Bài Mới &amp; Hình Minh Họa</h4>
             <button type="button" onclick="fillSampleWritingPrompt()" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 text-xs font-extrabold cursor-pointer">
               <i class="fa-solid fa-sparkles mr-1"></i> Điền nhanh đề mẫu
             </button>
@@ -558,12 +558,12 @@
           </div>
         </div>
 
-        <!-- Hub Sub-Panel 2: Community Picker -->
+        <!-- Hub Panel 2: Community Prompt Picker -->
         <div id="hub-panel-community" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h4 class="font-extrabold text-sm sm:text-base">Chọn Đề Từ Kho Cộng Đồng (<span id="hub-comm-mode-label">Writing Task 1</span>)</h4>
-              <p class="text-xs text-slate-500">Bấm vào bất kỳ thẻ đề nào để nạp thẳng vào phòng thi 3 cột.</p>
+              <h4 class="font-extrabold text-sm sm:text-base">Chọn Đề Từ Cộng Đồng (<span id="hub-comm-mode-label">Writing Task 1</span>)</h4>
+              <p class="text-xs text-slate-500">Bấm <strong>Làm đề này</strong> để vào thẳng phòng thi 3 cột và làm bài ngay.</p>
             </div>
             <input
               id="hub-comm-search"
@@ -576,29 +576,29 @@
           <div id="hub-community-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         </div>
 
-        <!-- Hub Sub-Panel 3: AI Random Generator -->
+        <!-- Hub Panel 3: AI Random Generator -->
         <div id="hub-panel-random" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="font-extrabold text-sm sm:text-base">AI Sinh Đề Ngẫu Nhiên Đầy Đủ Số Liệu &amp; Hình Minh Họa</h4>
+              <h4 class="font-extrabold text-sm sm:text-base">Tạo Đề Ngẫu Nhiên Bằng AI (Chi Tiết Process / Map / Chart)</h4>
               <p class="text-xs text-slate-500">
-                Tự động dựng quy trình minh họa 2 giai đoạn, bản đồ Before &amp; After, biểu đồ hoặc bảng số liệu và tự đẩy lên cộng đồng.
+                Quy trình 2 giai đoạn có hình minh họa từng bước, bản đồ Before &amp; After, biểu đồ và tự động đồng bộ cộng đồng (chống trùng).
               </p>
             </div>
-            <span id="w-random-seed-label" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-mono font-bold text-slate-600 dark:text-slate-300">Seed: #1001</span>
+            <span id="w-random-seed-label" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-mono font-bold text-slate-600 dark:text-slate-300">Seed: #2026</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
             <div id="hub-random-type-wrap" class="sm:col-span-5">
               <label class="text-[11px] font-bold text-slate-500 block mb-1">Dạng biểu đồ / sơ đồ Task 1</label>
               <select id="w-random-chart-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-extrabold">
-                <option value="process">Process / Diagram (Quy trình minh họa 2 giai đoạn)</option>
+                <option value="process">Process (Quy trình 2 giai đoạn có hình minh họa)</option>
                 <option value="map">Map (Bản đồ Before &amp; After có la bàn)</option>
                 <option value="line">Line Graph (Biểu đồ đường)</option>
-                <option value="bar">Bar Chart (Biểu đồ cột đôi)</option>
-                <option value="table">Table (Bảng số liệu chi tiết)</option>
-                <option value="pie">Pie Chart (Biểu đồ tròn cơ cấu)</option>
-                <option value="random">Random / Mixed (Ngẫu nhiên tất cả dạng)</option>
+                <option value="bar">Bar Chart (Biểu đồ cột)</option>
+                <option value="table">Table (Bảng số liệu)</option>
+                <option value="pie">Pie Chart (Biểu đồ tròn)</option>
+                <option value="mixed">Mixed (Biểu đồ kết hợp bảng)</option>
               </select>
             </div>
             <div id="hub-random-hint-wrap" class="sm:col-span-7">
@@ -606,7 +606,7 @@
               <input
                 id="w-random-topic-hint"
                 type="text"
-                placeholder="Ví dụ: sản xuất ván gỗ chipboard, cải tạo khu mỏ than, năng lượng tái tạo..."
+                placeholder="Ví dụ: quy trình sản xuất ván gỗ chipboard, cải tạo khu mỏ than, năng lượng tái tạo..."
                 class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
@@ -627,34 +627,52 @@
       </div>
 
       <!-- STEP B: 3-COLUMN EXAM WORKSPACE -->
-      <div id="w-exam-workspace" class="space-y-5">
+      <div id="w-exam-workspace" class="hidden space-y-5">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
 
-          <!-- COLUMN 1 (LEFT - 4 COLS): PROMPT & VISUAL / TASK 2 GUIDE -->
-          <div class="xl:col-span-4 xl:sticky xl:top-5 space-y-4">
+          <!-- COLUMN 1 (LEFT - 5 COLS): PROMPT & RESIZABLE VISUAL / TASK 2 OUTLINE -->
+          <div class="xl:col-span-5 xl:sticky xl:top-5 space-y-4">
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
               <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
                 <span id="w-gen-type-badge" class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 dark:bg-brand-600/30 dark:text-brand-200 text-[11px] font-extrabold">ĐỀ BÀI THI</span>
                 <button type="button" onclick="showWritingHub()" class="text-[11px] font-extrabold text-brand-600 hover:underline cursor-pointer">
-                  <i class="fa-solid fa-repeat mr-1"></i> Chọn đề khác
+                  <i class="fa-solid fa-repeat mr-1"></i> Đổi đề / Chọn lại
                 </button>
               </div>
 
               <!-- Prompt Box -->
               <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/70 p-3.5 space-y-1.5">
-                <textarea id="w-prompt-textarea" rows="4" class="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed focus:outline-none resize-y"></textarea>
+                <textarea id="w-prompt-textarea" rows="3" class="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed focus:outline-none resize-y"></textarea>
               </div>
 
-              <!-- TASK 1 ONLY: Visual Chart / Process / Map Box -->
+              <!-- TASK 1 ONLY: Direct Live Resize Visual Box (No Repeated Zoom Needed) -->
               <div id="w-task1-visual-section" class="space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-1.5">
-                  <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">Hình / Biểu Đồ / Quy Trình:</span>
-                  <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">Hình / Quy Trình / Biểu Đồ:</span>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="adjustVisualScale(-15)" title="Thu nhỏ hình" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-black cursor-pointer">
+                      <i class="fa-solid fa-minus"></i>
+                    </button>
+                    <input
+                      id="w-visual-scale-slider"
+                      type="range"
+                      min="80"
+                      max="160"
+                      value="115"
+                      step="5"
+                      oninput="setVisualScalePercent(this.value)"
+                      title="Kéo để tăng/giảm kích thước hình trực tiếp khi viết"
+                      class="w-24 accent-brand-600 cursor-pointer"
+                    />
+                    <button type="button" onclick="adjustVisualScale(15)" title="Tăng kích thước hình trực tiếp" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-black cursor-pointer">
+                      <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <span id="w-visual-scale-label" class="text-[11px] font-mono font-extrabold text-brand-600 min-w-[40px] text-center">115%</span>
                     <button type="button" onclick="openVisualLightbox()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold cursor-pointer">
-                      <i class="fa-solid fa-expand mr-1"></i> Phóng to
+                      <i class="fa-solid fa-expand mr-1"></i> Zoom
                     </button>
                     <button type="button" onclick="downloadActiveVisualPng()" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold cursor-pointer">
-                      <i class="fa-solid fa-download mr-1"></i> Tải PNG
+                      <i class="fa-solid fa-download mr-1"></i> PNG
                     </button>
                     <label class="px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 text-[11px] font-extrabold cursor-pointer">
                       <i class="fa-solid fa-image mr-1"></i> Đổi ảnh
@@ -663,25 +681,29 @@
                   </div>
                 </div>
 
-                <div id="w-default-svg-box" onclick="openVisualLightbox()" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 cursor-zoom-in overflow-x-auto"></div>
-                <div id="w-uploaded-images" class="space-y-2.5"></div>
+                <div id="w-visual-resize-stage" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 min-h-[260px] overflow-auto">
+                  <div id="w-visual-scale-inner" style="transform: scale(1.15); transform-origin: top left; width: 86.96%; transition: transform 0.14s ease;">
+                    <div id="w-default-svg-box" onclick="openVisualLightbox()" class="cursor-zoom-in"></div>
+                    <div id="w-uploaded-images" class="space-y-2.5"></div>
+                  </div>
+                </div>
                 <button id="btn-ocr-images" type="button" onclick="ocrUploadedImages()" class="hidden w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
                   <i class="fa-solid fa-eye"></i> AI Đọc Số Liệu / Đề Từ Ảnh
                 </button>
               </div>
 
-              <!-- TASK 2 ONLY: Structure & Idea Brainstorming Card (NO IMAGE) -->
+              <!-- TASK 2 ONLY: AI Outline & Key Arguments (NO IMAGE) -->
               <div id="w-task2-guide-section" class="hidden space-y-3">
                 <div class="p-3.5 rounded-xl brand-soft-banner border border-brand-200/70 dark:border-brand-700/40 space-y-2">
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-extrabold text-brand-700 dark:text-brand-200"><i class="fa-solid fa-lightbulb mr-1.5"></i>Gợi Ý Dàn Ý &amp; Luận Điểm (AI)</span>
                     <button type="button" onclick="brainstormTask2Ideas()" id="btn-t2-brainstorm" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-[11px] font-extrabold cursor-pointer">
-                      Tạo dàn ý
+                      Tạo dàn ý AI
                     </button>
                   </div>
                   <div id="t2-brainstorm-box" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-1">
                     <p>• <strong>Introduction:</strong> Paraphrase đề bài + nêu rõ quan điểm (Thesis statement).</p>
-                    <p>• <strong>Body 1:</strong> Luận điểm chính 1 + giải thích cơ chế + ví dụ thực tế.</p>
+                    <p>• <strong>Body 1:</strong> Luận điểm chính 1 + giải thích + ví dụ thực tế.</p>
                     <p>• <strong>Body 2:</strong> Luận điểm đối chiếu / mở rộng + phân tích hệ quả.</p>
                     <p>• <strong>Conclusion:</strong> Tóm tắt 2 ý chính và khẳng định lại lập trường.</p>
                   </div>
@@ -690,12 +712,12 @@
             </div>
           </div>
 
-          <!-- COLUMN 2 (MIDDLE - 5 COLS): 4 STRUCTURED WRITING BOXES + SAMPLE TOGGLE -->
-          <div class="xl:col-span-5 space-y-4">
+          <!-- COLUMN 2 (MIDDLE - 4 COLS): 4 STRUCTURED WRITING BOXES -->
+          <div class="xl:col-span-4 space-y-4">
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div class="flex items-center gap-2.5">
-                  <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">Bài Sample / Dàn ý gợi ý</span>
+                  <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">Bài Sample AI</span>
                   <button type="button" id="btn-toggle-sample" onclick="toggleSamplePanel()" aria-pressed="false" class="w-10 h-5 rounded-full bg-slate-300 dark:bg-slate-700 relative transition cursor-pointer">
                     <span id="sample-toggle-knob" class="block w-4 h-4 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
                   </button>
@@ -712,7 +734,7 @@
 
               <div id="w-inline-sample-box" class="hidden p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-xs text-slate-700 dark:text-slate-200 space-y-1.5">
                 <div class="flex items-center justify-between">
-                  <span class="font-extrabold text-amber-800 dark:text-amber-300"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Gợi ý mở bài &amp; cấu trúc Band 8.0+</span>
+                  <span class="font-extrabold text-amber-800 dark:text-amber-300"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Bài mẫu tham khảo Band 8.5</span>
                   <button type="button" onclick="generateSampleScaffold()" class="text-[11px] font-extrabold text-brand-600 underline cursor-pointer">Sinh bài mẫu AI</button>
                 </div>
                 <p id="w-inline-sample-text" class="leading-relaxed whitespace-pre-line">
@@ -757,7 +779,7 @@
               <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
                 <button type="button" onclick="saveAndPublishPrompt()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
                   <i class="fa-solid fa-share-nodes"></i>
-                  <span>Lưu &amp; Chia Sẻ Cộng Đồng</span>
+                  <span>Lưu &amp; Đẩy Lên Cộng Đồng</span>
                 </button>
                 <button type="button" onclick="gradeWritingIDP()" id="btn-submit-grade" class="flex-1 py-3 px-4 rounded-xl brand-gradient-bg text-white font-extrabold text-xs shadow-md shadow-brand-600/20 flex items-center justify-center gap-1.5 transition cursor-pointer">
                   <i class="fa-solid fa-sparkles"></i>
@@ -767,7 +789,7 @@
             </div>
           </div>
 
-          <!-- COLUMN 3 (RIGHT - 3 COLS): BUILT-IN DICTIONARY & VOCAB HELPER -->
+          <!-- COLUMN 3 (RIGHT - 3 COLS): BUILT-IN DICTIONARY & ACADEMIC CHIPS -->
           <div class="xl:col-span-3 xl:sticky xl:top-5 space-y-4">
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between min-h-[460px] space-y-4">
               <div class="space-y-3">
@@ -781,7 +803,7 @@
 
                 <div id="dict-result-box" class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 p-3 min-h-[185px] max-h-[260px] overflow-y-auto text-xs space-y-2">
                   <p class="text-slate-400 leading-relaxed">
-                    Nhập từ hoặc cụm từ tiếng Việt / tiếng Anh ở khung dưới để AI gợi ý từ vựng học thuật, collocation và ví dụ chuẩn IELTS.
+                    Tra từ hoặc cụm từ Việt-Anh / Anh-Việt để lấy từ vựng học thuật, collocation và ví dụ chuẩn IELTS.
                   </p>
                 </div>
 
@@ -969,7 +991,7 @@
               <span id="comm-admin-badge" class="hidden px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-extrabold">ADMIN MODE</span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Đồng bộ realtime qua Firebase RTDB: mọi người dùng đều xem được đề &amp; bài chia sẻ; tác giả tự xóa bài mình, Admin (<strong>thientan</strong>) có quyền xóa mọi bài.
+              Đồng bộ realtime qua Firebase RTDB: mọi người xem được đề &amp; bài chia sẻ; tác giả tự xóa bài mình, Admin (<strong>thientan</strong>) xóa mọi bài.
             </p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
@@ -1006,9 +1028,9 @@
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold">Bài Viết Đã Lưu</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Xem lại đầy đủ đề bài, bài làm 4 đoạn, mở lại vào phòng luyện hoặc xóa bài trên Firebase RTDB.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Xem chi tiết, mở lại vào phòng thi 3 cột để sửa/lưu lại hoặc xóa khỏi RTDB.</p>
         </div>
-        <button type="button" onclick="navigateTo('writing-task1')" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold cursor-pointer">+ Làm bài mới</button>
+        <button type="button" onclick="navigateTo('writing-task1')" class="px-4 py-2.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">+ Làm bài mới</button>
       </div>
       <div id="saved-list" class="space-y-4"></div>
     </section>
@@ -1081,12 +1103,12 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL: FIREBASE CONFIG & RULES                                          -->
+  <!-- MODAL: FIREBASE CONFIG & RULES (ADMIN ONLY)                             -->
   <!-- ======================================================================= -->
   <div id="firebase-modal" class="fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-base">Firebase Realtime Database Config</h3>
+        <h3 class="font-extrabold text-base">Firebase Realtime Database Config (Admin)</h3>
         <button type="button" onclick="closeModal('firebase-modal')" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <div class="space-y-2.5 text-xs">
@@ -1104,14 +1126,14 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL: EMBED AI GRADER CODE FOR EXTERNAL WEBSITES                      -->
+  <!-- MODAL: EMBED AI GRADER CODE FOR EXTERNAL WEBSITES (ADMIN ONLY)          -->
   <!-- ======================================================================= -->
   <div id="embed-modal" class="fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="font-extrabold text-lg">Code AI Chấm Bài Chuẩn IDP — Nhúng Vào Website Khác</h3>
-          <p class="text-xs text-slate-500">Copy đoạn mã tự chứa dưới đây dán vào bất kỳ trang HTML nào để chấm IELTS Writing &amp; Speaking.</p>
+          <p class="text-xs text-slate-500">Chỉ hiển thị cho tài khoản Admin (thientan).</p>
         </div>
         <button type="button" onclick="closeModal('embed-modal')" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
@@ -1134,7 +1156,7 @@
         <h3 class="font-extrabold text-base">Xem Phóng To Hình / Biểu Đồ Task 1</h3>
         <button type="button" onclick="closeVisualLightbox()" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
-      <div id="lightbox-body" class="flex items-center justify-center min-h-[240px] rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3"></div>
+      <div id="lightbox-body" class="flex items-center justify-center min-h-[240px] rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 overflow-auto"></div>
     </div>
   </div>
 
@@ -1170,13 +1192,14 @@
     const ADMIN_PASSWORD = String.fromCharCode(84, 97, 110, 48, 48, 54, 116, 101, 111);
 
     const STORAGE_KEYS = {
-      API_KEY: 'ielts_thientan_gemini_key_v3',
-      RTDB_URL: 'ielts_thientan_rtdb_url_v3',
-      THEME: 'ielts_thientan_theme_v3',
-      COLOR: 'ielts_thientan_color_v3',
-      USER: 'ielts_thientan_user_v3',
-      LAST_USER: 'ielts_thientan_last_user_v3',
-      CACHE_PREFIX: 'ielts_thientan_cache_v3_'
+      API_KEY: 'ielts_thientan_gemini_key_v4',
+      ACCOUNT_KEYS: 'ielts_thientan_account_keys_v4',
+      RTDB_URL: 'ielts_thientan_rtdb_url_v4',
+      THEME: 'ielts_thientan_theme_v4',
+      COLOR: 'ielts_thientan_color_v4',
+      USER: 'ielts_thientan_user_v4',
+      LAST_USER: 'ielts_thientan_last_user_v4',
+      CACHE_PREFIX: 'ielts_thientan_cache_v4_'
     };
 
     const COLOR_THEMES = {
@@ -1216,6 +1239,7 @@
       {
         id: 'comm-t1-olive-oil-process',
         taskType: 'Writing Task 1',
+        taskCode: 'task1',
         chartType: 'process',
         author: 'Thiện Tân · Admin',
         authorId: 'thientan',
@@ -1244,6 +1268,7 @@
       {
         id: 'comm-t1-ict-line-1998-2008',
         taskType: 'Writing Task 1',
+        taskCode: 'task1',
         chartType: 'line',
         author: 'Thiện Tân · Admin',
         authorId: 'thientan',
@@ -1262,11 +1287,12 @@
             { name: 'Wifi', color: '#a5b4fc', values: [0, 0, 4, 12, 15] }
           ]
         },
-        sampleEssay: 'The line graph illustrates global adoption rates for five types of ICT—Landline, Mobile/Cell phone, Fixed broadband, Internet, and Wifi—between 1998 and 2008.\n\nOverall, most technologies expanded over the period, with Mobile/Cell phone usage surging sharply to a peak in 2007 before dropping to virtually zero in 2008, whereas Landline, Internet, and Wifi ended higher than in 1998.\n\nMobile/Cell phone started at around 5% in 1998, climbed steadily to 20% in 2004, and jumped to 45% in 2007 before falling steeply in 2008. Meanwhile, Landline rose gradually from 8% to 20%, and Internet grew from about 2% to 21%.\n\nFixed broadband and Wifi started near 0% in 1998; Fixed broadband reached 15% in 2007 and 14% in 2008, while Wifi emerged in 2004 and climbed to 15% by 2008.'
+        sampleEssay: 'The line graph illustrates global adoption rates for five types of ICT—Landline, Mobile/Cell phone, Fixed broadband, Internet, and Wifi—between 1998 and 2008.\n\nOverall, most technologies expanded over the period, with Mobile/Cell phone usage surging sharply to a peak in 2007 before dropping to virtually zero in 2008, whereas Landline, Internet, and Wifi ended higher than in 1998.'
       },
       {
         id: 'comm-t1-sports-males-16-25',
         taskType: 'Writing Task 1',
+        taskCode: 'task1',
         chartType: 'bar',
         author: 'Thiện Tân · Admin',
         authorId: 'thientan',
@@ -1282,11 +1308,12 @@
           labelA: 'Prefer Watching (%)',
           labelB: 'Prefer Participating (%)'
         },
-        sampleEssay: 'The bar chart compares the percentages of young males aged 16–25 in a specific country who prefer watching versus participating in six sports.\n\nOverall, watching is more popular than participating in most sports—most notably Football and Horse riding—whereas Fishing stands out as the only activity where participation is far higher than spectating.\n\nIn Football and Horse riding, around 45% of young men prefer watching, compared with roughly 10% and 18% who prefer participating. Basketball (37% watching vs. 25% participating), Rugby (30% vs. 20%), and Badminton (29% vs. 25%) also show higher preference for watching.\n\nBy contrast, Fishing attracts about 50% for participation against roughly 15% for watching.'
+        sampleEssay: 'The bar chart compares the percentages of young males aged 16–25 in a specific country who prefer watching versus participating in six sports.\n\nOverall, watching is more popular than participating in most sports—most notably Football and Horse riding—whereas Fishing stands out as the only activity where participation is far higher than spectating.'
       },
       {
         id: 'comm-t1-communication-training-pies',
         taskType: 'Writing Task 1',
+        taskCode: 'task1',
         chartType: 'pie',
         author: 'Thiện Tân · Admin',
         authorId: 'thientan',
@@ -1313,11 +1340,12 @@
             { label: 'Communication With Clients', value: 10, color: '#1e3a8a' }
           ]
         },
-        sampleEssay: 'The two pie charts present the formats of communication training undertaken by employees at an international company and their motivations for joining.\n\nOverall, evening part-time courses are the most common training format, while holiday travel is by far the leading reason for taking part.\n\nRegarding training types, Part-time Training (evening) accounts for the largest share at 39%, followed equally by Part-time Training (weekends) and Self-Tuition at 22% each. Intensive Training makes up 12%, while Distant Learning is the smallest option at 5%.\n\nTurning to motivations, Holiday Travel dominates at 46%, ahead of Business Travel (17%), Personal Interest (14%), Other Reasons (13%), and Communication With Clients (10%).'
+        sampleEssay: 'The two pie charts present the formats of communication training undertaken by employees at an international company and their motivations for joining.\n\nOverall, evening part-time courses are the most common training format, while holiday travel is by far the leading reason for taking part.'
       },
       {
         id: 'comm-t1-health-spending-2002',
         taskType: 'Writing Task 1',
+        taskCode: 'task1',
         chartType: 'table',
         author: 'Thiện Tân · Admin',
         authorId: 'thientan',
@@ -1336,12 +1364,13 @@
             ['USA', '8.6%', '6%', '2.6%']
           ]
         },
-        sampleEssay: 'The table compares total, public, and private health spending across five countries—Japan, Italy, Germany, France, and the USA—in 2002.\n\nOverall, France recorded the highest total and public health expenditure, while Japan had the lowest total spending, and public funding exceeded private spending in every country.\n\nFrance led with 11.4% total spending (8.6% public and 2.8% private), followed by Germany at 9.3% total (7% public and 2.3% private) and the USA at 8.6% total (6% public and 2.6% private).\n\nItaly spent 7.7% in total (5.3% public and 2.4% private), whereas Japan had the lowest overall figure at 7.2%, comprising 5.8% public and just 1.4% private spending.'
+        sampleEssay: 'The table compares total, public, and private health spending across five countries—Japan, Italy, Germany, France, and the USA—in 2002.\n\nOverall, France recorded the highest total and public health expenditure, while Japan had the lowest total spending, and public funding exceeded private spending in every country.'
       },
       {
         id: 'comm-t1-life-expectancy-mixed',
         taskType: 'Writing Task 1',
-        chartType: 'bar',
+        taskCode: 'task1',
+        chartType: 'mixed',
         author: 'Thiện Tân · Admin',
         authorId: 'thientan',
         title: 'Life Expectancy (2018 Bar Chart) & Increase (1953–2008 Table)',
@@ -1359,11 +1388,12 @@
             ['INDONESIA', '+15.7']
           ]
         },
-        sampleEssay: 'The bar chart shows life expectancy for people born in 2018 across four countries, while the table details gains in life expectancy between 1953 and 2008.\n\nOverall, Japan had the highest life expectancy in 2018 and Indonesia the lowest, whereas Indonesia and Korea experienced much larger long-term increases between 1953 and 2008 than the USA and Japan.\n\nIn 2018, life expectancy was highest in Japan at roughly 81 years, followed by Korea (around 79) and the United States (about 77), while Indonesia stood lowest at around 70 years.\n\nConversely, between 1953 and 2008, Indonesia recorded the largest rise at +15.7 years and Korea rose by +12.5 years, compared with much smaller gains in Japan (+3.5) and the United States (+3).'
+        sampleEssay: 'The bar chart shows life expectancy for people born in 2018 across four countries, while the table details gains in life expectancy between 1953 and 2008.\n\nOverall, Japan had the highest life expectancy in 2018 and Indonesia the lowest, whereas Indonesia and Korea experienced much larger long-term increases between 1953 and 2008 than the USA and Japan.'
       },
       {
         id: 'comm-t1-coal-mining-maps',
         taskType: 'Writing Task 1',
+        taskCode: 'task1',
         chartType: 'map',
         author: 'Thiện Tân · Admin',
         authorId: 'thientan',
@@ -1387,11 +1417,12 @@
             'Café & redesigned layout (South)'
           ]
         },
-        sampleEssay: 'The two maps depict changes to a coal mining site before and after redevelopment.\n\nOverall, the former industrial mining area is transformed into a visitor-oriented attraction featuring a museum, a café, and a digger driving track, while retaining underground access adapted for visitors.\n\nBefore redevelopment, the site contained an office and staff changing room in the north-west, a parking area in the south-west, a director board and car parking in the centre, and two waste tips along the eastern side.\n\nAfter redevelopment, the office and changing room are replaced by a museum, underground access is designated for visitors rather than workers, and a digger driving track and café are introduced.'
+        sampleEssay: 'The two maps depict changes to a coal mining site before and after redevelopment.\n\nOverall, the former industrial mining area is transformed into a visitor-oriented attraction featuring a museum, a café, and a digger driving track, while retaining underground access adapted for visitors.'
       },
       {
         id: 'comm-t2-remote-work',
         taskType: 'Writing Task 2',
+        taskCode: 'task2',
         chartType: 'essay',
         author: 'Thiện Tân · Admin',
         authorId: 'thientan',
@@ -1415,12 +1446,13 @@
       authTab: 'login',
       writingTask: 'task1',
       writingHubTab: 'random',
-      writingExamActive: true,
+      writingExamActive: false,
       speakingPart: 1,
       dictDirection: 'vi-en',
       timerSeconds: 0,
       timerRunning: true,
       timerInterval: null,
+      visualScale: 115,
       communityPrompts: [...INITIAL_COMMUNITY_PROMPTS],
       communityEssays: [],
       savedItems: [],
@@ -1510,7 +1542,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // THEME & COLOR PALETTE
+    // THEME & MULTI-COLOR PALETTES
     // -----------------------------------------------------------------------
     function toggleThemeMode() {
       const html = document.documentElement;
@@ -1552,7 +1584,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // ACCOUNT PERSISTENCE, ADMIN PRIVILEGES & API KEY AUTO-SAVE
+    // SESSION PERSISTENCE, ADMIN RBAC & API KEY AUTO-SAVE
     // -----------------------------------------------------------------------
     function encodeAccountKey(raw) {
       return String(raw || 'user')
@@ -1564,6 +1596,79 @@
     function isCurrentUserAdmin() {
       const uname = String(state.user?.username || state.user?.id || '').trim().toLowerCase();
       return Boolean(state.user?.isAdmin) || uname === ADMIN_USERNAME;
+    }
+
+    function getAccountApiKeyMap() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ACCOUNT_KEYS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (_) {}
+      return {};
+    }
+
+    function getSavedApiKeyForAccount(accKey) {
+      if (!accKey) return '';
+      const map = getAccountApiKeyMap();
+      return String(map[accKey] || '').trim();
+    }
+
+    function setSavedApiKeyForAccount(accKey, keyVal) {
+      if (!accKey) return;
+      const clean = String(keyVal || '').trim();
+      const map = getAccountApiKeyMap();
+      if (clean) {
+        map[accKey] = clean;
+      } else {
+        delete map[accKey];
+      }
+      try {
+        localStorage.setItem(STORAGE_KEYS.ACCOUNT_KEYS, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    function applyApiKeyToUiAndState(keyVal, persistGlobal = false) {
+      const clean = String(keyVal || '').trim();
+      state.apiKey = clean;
+      if (persistGlobal) {
+        try {
+          if (clean) localStorage.setItem(STORAGE_KEYS.API_KEY, clean);
+          else localStorage.removeItem(STORAGE_KEYS.API_KEY);
+        } catch (_) {}
+      }
+      const keyInput = document.getElementById('sidebar-api-key');
+      if (keyInput && keyInput.value !== clean) {
+        keyInput.value = clean;
+      }
+      syncApiKeyBadge(clean);
+    }
+
+    async function loadAndBindAccountApiKey(accKey, remoteProfile = null) {
+      const cleanAcc = encodeAccountKey(accKey);
+      if (!cleanAcc) {
+        applyApiKeyToUiAndState('', false);
+        return '';
+      }
+
+      const localAccKey = getSavedApiKeyForAccount(cleanAcc);
+      const profile = remoteProfile || (await rtdbGet(`users/${cleanAcc}`, null)) || (await rtdbGet(`accounts/${cleanAcc}`, null));
+      const remoteAccKey = String(profile?.apiKey || '').trim();
+      const resolvedKey = remoteAccKey || localAccKey || '';
+
+      if (resolvedKey) {
+        setSavedApiKeyForAccount(cleanAcc, resolvedKey);
+      }
+      applyApiKeyToUiAndState(resolvedKey, false);
+
+      if (localAccKey && !remoteAccKey) {
+        await Promise.all([
+          rtdbSet(`users/${cleanAcc}/apiKey`, localAccKey),
+          rtdbSet(`accounts/${cleanAcc}/apiKey`, localAccKey)
+        ]);
+      }
+      return resolvedKey;
     }
 
     function persistCurrentSession(userObj) {
@@ -1610,12 +1715,12 @@
         const initial = state.user.name.trim().charAt(0).toUpperCase() || 'U';
         if (badge) badge.textContent = admin ? 'AD' : initial;
         if (nameEl) nameEl.textContent = admin ? `${state.user.name} (Admin)` : state.user.name;
-        if (hintEl) hintEl.textContent = admin ? 'Toàn quyền Admin · RTDB Active' : `Đã lưu phiên · Target ${state.user.targetBand || '7.0'}`;
+        if (hintEl) hintEl.textContent = admin ? 'Toàn quyền Admin · RTDB Active' : `Đã tự lưu · Target ${state.user.targetBand || '7.0'}`;
         logoutBtn?.classList.remove('hidden');
       } else {
         if (badge) badge.textContent = '?';
         if (nameEl) nameEl.textContent = 'Chưa đăng nhập';
-        if (hintEl) hintEl.textContent = 'Đăng nhập để lưu RTDB';
+        if (hintEl) hintEl.textContent = 'Tự lưu phiên & RTDB';
         logoutBtn?.classList.add('hidden');
       }
     }
@@ -1658,7 +1763,6 @@
 
       const normId = idInput.toLowerCase();
 
-      // Admin login check
       if (normId === ADMIN_USERNAME && passInput === ADMIN_PASSWORD) {
         const adminProfile = {
           id: ADMIN_USERNAME,
@@ -1668,15 +1772,24 @@
           targetBand: '8.5',
           updatedAt: Date.now()
         };
-        await rtdbSet(`users/${ADMIN_USERNAME}`, {
-          ...adminProfile,
-          apiKey: state.apiKey || ''
-        });
+        const existingAdmin = (await rtdbGet(`users/${ADMIN_USERNAME}`, null)) || (await rtdbGet(`accounts/${ADMIN_USERNAME}`, null));
+        const resolvedAdminKey = String(existingAdmin?.apiKey || '').trim() || getSavedApiKeyForAccount(ADMIN_USERNAME);
+        await Promise.all([
+          rtdbSet(`users/${ADMIN_USERNAME}`, {
+            ...adminProfile,
+            apiKey: resolvedAdminKey
+          }),
+          rtdbSet(`accounts/${ADMIN_USERNAME}`, {
+            ...adminProfile,
+            apiKey: resolvedAdminKey
+          })
+        ]);
         persistCurrentSession(adminProfile);
+        await loadAndBindAccountApiKey(ADMIN_USERNAME, { apiKey: resolvedAdminKey });
         renderUserHeader();
         renderCommunity();
         closeModal('auth-modal');
-        showToast('Đăng nhập Admin (thientan) thành công & tự động lưu phiên!', 'success');
+        showToast('Đăng nhập Admin (thientan) thành công & tự nạp API Key của tài khoản!', 'success');
         await syncFromFirebase(false);
         return;
       }
@@ -1687,13 +1800,14 @@
       }
 
       const accKey = encodeAccountKey(normId);
-      const existing = await rtdbGet(`users/${accKey}`, null);
+      const existing = (await rtdbGet(`users/${accKey}`, null)) || (await rtdbGet(`accounts/${accKey}`, null));
 
       if (state.authTab === 'register') {
         if (existing && existing.password) {
           showToast('Tài khoản này đã tồn tại, vui lòng chuyển sang Đăng nhập!', 'error');
           return;
         }
+        const initialKey = getSavedApiKeyForAccount(accKey);
         const newProfile = {
           id: accKey,
           username: accKey,
@@ -1701,10 +1815,13 @@
           password: passInput,
           isAdmin: false,
           targetBand,
-          apiKey: state.apiKey || '',
+          apiKey: initialKey,
           createdAt: Date.now()
         };
-        await rtdbSet(`users/${accKey}`, newProfile);
+        await Promise.all([
+          rtdbSet(`users/${accKey}`, newProfile),
+          rtdbSet(`accounts/${accKey}`, newProfile)
+        ]);
         persistCurrentSession({
           id: newProfile.id,
           username: newProfile.username,
@@ -1712,6 +1829,7 @@
           isAdmin: false,
           targetBand: newProfile.targetBand
         });
+        await loadAndBindAccountApiKey(accKey, newProfile);
         renderUserHeader();
         renderCommunity();
         closeModal('auth-modal');
@@ -1721,6 +1839,7 @@
       }
 
       if (!existing) {
+        const initialKey = getSavedApiKeyForAccount(accKey);
         const autoProfile = {
           id: accKey,
           username: accKey,
@@ -1728,10 +1847,13 @@
           password: passInput,
           isAdmin: false,
           targetBand: '7.0',
-          apiKey: state.apiKey || '',
+          apiKey: initialKey,
           createdAt: Date.now()
         };
-        await rtdbSet(`users/${accKey}`, autoProfile);
+        await Promise.all([
+          rtdbSet(`users/${accKey}`, autoProfile),
+          rtdbSet(`accounts/${accKey}`, autoProfile)
+        ]);
         persistCurrentSession({
           id: autoProfile.id,
           username: autoProfile.username,
@@ -1739,6 +1861,7 @@
           isAdmin: false,
           targetBand: autoProfile.targetBand
         });
+        await loadAndBindAccountApiKey(accKey, autoProfile);
         renderUserHeader();
         renderCommunity();
         closeModal('auth-modal');
@@ -1760,21 +1883,12 @@
         targetBand: existing.targetBand || '7.0'
       });
 
-      if (existing.apiKey && !state.apiKey) {
-        state.apiKey = existing.apiKey;
-        try {
-          localStorage.setItem(STORAGE_KEYS.API_KEY, state.apiKey);
-        } catch (_) {}
-        const keyInput = document.getElementById('sidebar-api-key');
-        if (keyInput) keyInput.value = state.apiKey;
-      } else if (state.apiKey) {
-        await rtdbSet(`users/${accKey}/apiKey`, state.apiKey);
-      }
+      await loadAndBindAccountApiKey(accKey, existing);
 
       renderUserHeader();
       renderCommunity();
       closeModal('auth-modal');
-      showToast(`Chào mừng ${state.user.name} quay lại · Đã tự động lưu phiên!`, 'success');
+      showToast(`Chào mừng ${state.user.name} · Đã tự động nạp API Key của tài khoản!`, 'success');
       await syncFromFirebase(false);
     }
 
@@ -1784,9 +1898,10 @@
         localStorage.removeItem(STORAGE_KEYS.USER);
         localStorage.removeItem(STORAGE_KEYS.LAST_USER);
       } catch (_) {}
+      applyApiKeyToUiAndState('', false);
       renderUserHeader();
       renderCommunity();
-      showToast('Đã đăng xuất tài khoản (API Key vẫn được giữ lại).', 'info');
+      showToast('Đã đăng xuất tài khoản & chuyển về trạng thái khách.', 'info');
     }
 
     function syncApiKeyBadge(keyVal) {
@@ -1798,6 +1913,40 @@
       } else {
         dot.textContent = 'Chưa test';
         dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300';
+      }
+    }
+
+    function autoSaveApiKey(val) {
+      const clean = String(val || '').trim();
+      applyApiKeyToUiAndState(clean, !state.user?.id);
+
+      clearTimeout(apiKeySaveTimer);
+      apiKeySaveTimer = setTimeout(async () => {
+        if (state.user?.id) {
+          const accKey = encodeAccountKey(state.user.username || state.user.id);
+          setSavedApiKeyForAccount(accKey, clean);
+          await Promise.all([
+            rtdbSet(`users/${accKey}/apiKey`, clean),
+            rtdbSet(`accounts/${accKey}/apiKey`, clean)
+          ]);
+        }
+      }, 250);
+    }
+
+    async function saveApiKeyFromInput(val) {
+      const clean = String(val || '').trim();
+      applyApiKeyToUiAndState(clean, !state.user?.id);
+
+      if (state.user?.id) {
+        const accKey = encodeAccountKey(state.user.username || state.user.id);
+        setSavedApiKeyForAccount(accKey, clean);
+        await Promise.all([
+          rtdbSet(`users/${accKey}/apiKey`, clean),
+          rtdbSet(`accounts/${accKey}/apiKey`, clean)
+        ]);
+        showToast(clean ? `Đã lưu API Key cho tài khoản ${state.user.name}!` : `Đã xóa API Key của tài khoản ${state.user.name}.`, 'info');
+      } else {
+        showToast(clean ? 'Đã tự lưu Gemini API Key!' : 'Đã xóa Gemini API Key.', 'info');
       }
     }
 
@@ -1815,7 +1964,7 @@
           const accKey = encodeAccountKey(state.user.username || state.user.id);
           await rtdbSet(`users/${accKey}/apiKey`, clean);
         }
-      }, 400);
+      }, 350);
     }
 
     async function saveApiKeyFromInput(val) {
@@ -1925,9 +2074,9 @@
 
     async function syncFromFirebase(notifyUser = false) {
       try {
-        const [remotePrompts, remoteEssays, remoteSaved, remoteVocab] = await Promise.all([
+        const [remotePrompts, remoteSubmissions, remoteSaved, remoteVocab] = await Promise.all([
           rtdbGet('community_prompts', null),
-          rtdbGet('community_essays', null),
+          rtdbGet('submissions', null),
           rtdbGet('saved_items', null),
           rtdbGet('vocab_list', null)
         ]);
@@ -1945,10 +2094,10 @@
         }
         state.communityPrompts = mergedPrompts;
 
-        state.communityEssays = Array.isArray(remoteEssays)
-          ? remoteEssays
-          : remoteEssays && typeof remoteEssays === 'object'
-            ? Object.entries(remoteEssays).map(([id, v]) => ({ ...v, id }))
+        state.communityEssays = Array.isArray(remoteSubmissions)
+          ? remoteSubmissions
+          : remoteSubmissions && typeof remoteSubmissions === 'object'
+            ? Object.entries(remoteSubmissions).map(([id, v]) => ({ ...v, id }))
             : [];
 
         state.savedItems = Array.isArray(remoteSaved)
@@ -2001,7 +2150,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // GEMINI API HELPER
+    // GEMINI API HELPER WITH MODEL FALLBACK
     // -----------------------------------------------------------------------
     async function callGeminiWithFallback(promptText, inlineImages = []) {
       const key = (state.apiKey || document.getElementById('sidebar-api-key')?.value || '').trim();
@@ -2103,7 +2252,7 @@
 
       if (route === 'writing-task1' || route === 'writing-task2') {
         document.getElementById('view-writing')?.classList.remove('hidden');
-        setWritingTaskMode(route === 'writing-task2' ? 'task2' : 'task1');
+        setWritingTaskMode(route === 'writing-task2' ? 'task2' : 'task1', { openSelectionPicker: true });
         return;
       }
 
@@ -2133,9 +2282,9 @@
     }
 
     // -----------------------------------------------------------------------
-    // WRITING WORKFLOW: SELECTION HUB -> 3-COLUMN EXAM ROOM
+    // WRITING WORKFLOW: 3-OPTION PICKER -> 3-COLUMN EXAM WORKSPACE
     // -----------------------------------------------------------------------
-    function setWritingTaskMode(mode) {
+    function setWritingTaskMode(mode, options = {}) {
       state.writingTask = mode === 'task2' ? 'task2' : 'task1';
       const isT2 = state.writingTask === 'task2';
 
@@ -2144,8 +2293,8 @@
         ? 'Phòng Luyện Writing Task 2 — 4 Phần Chuẩn IDP'
         : 'Phòng Luyện Writing Task 1 — Hình + 4 Phần Chuẩn IDP';
       document.getElementById('hub-title').textContent = isT2
-        ? 'Chọn cách bắt đầu bài thi Writing Task 2'
-        : 'Chọn cách bắt đầu bài thi Writing Task 1';
+        ? 'Chọn 1 trong 3 cách lấy đề Writing Task 2'
+        : 'Chọn 1 trong 3 cách lấy đề Writing Task 1';
       document.getElementById('hub-comm-mode-label').textContent = isT2 ? 'Writing Task 2' : 'Writing Task 1';
 
       document.getElementById('hub-custom-img-wrap')?.classList.toggle('hidden', isT2);
@@ -2163,7 +2312,6 @@
           : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer';
       }
 
-      // Configure 4 boxes & left column
       document.getElementById('box-label-1').textContent = 'Introduction';
       document.getElementById('box-label-2').textContent = isT2 ? 'Body 1' : 'Overview';
       document.getElementById('box-label-3').textContent = isT2 ? 'Body 2' : 'Body 1';
@@ -2175,36 +2323,24 @@
 
       renderQuickVocabChips();
       updateDictCharCount();
+      setVisualScalePercent(state.visualScale || 115);
 
-      // Luôn vào thẳng giao diện phòng thi 3 cột, đồng thời nạp sẵn đề/sơ đồ mẫu nếu khung còn trống
-      const promptBox = document.getElementById('w-prompt-textarea');
-      if (promptBox && !promptBox.value.trim()) {
-        const defaultItem = state.communityPrompts.find((p) =>
-          (isT2 ? p.taskType === 'Writing Task 2' : p.taskType === 'Writing Task 1')
-        );
-        if (defaultItem) {
-          promptBox.value = defaultItem.prompt || '';
-          document.getElementById('w-gen-type-badge').textContent = `${defaultItem.taskType} · MẪU`;
-          if (!isT2 && defaultItem.visualSpec) {
-            state.activeVisualSpec = defaultItem.visualSpec;
-            const svgBox = document.getElementById('w-default-svg-box');
-            if (svgBox) {
-              svgBox.classList.remove('hidden');
-              svgBox.innerHTML = renderVisualSpecHtml(defaultItem.visualSpec);
-            }
-          }
-        }
+      if (options.openSelectionPicker) {
+        showWritingHub(state.writingHubTab || 'random');
+      } else if (state.writingExamActive) {
+        showExamWorkspace();
+      } else {
+        showWritingHub(state.writingHubTab || 'random');
       }
-      showExamWorkspace();
     }
 
-    function showWritingHub() {
+    function showWritingHub(preferredTab = null) {
       state.writingExamActive = false;
       document.getElementById('w-selection-hub')?.classList.remove('hidden');
       document.getElementById('w-exam-workspace')?.classList.add('hidden');
       document.getElementById('btn-change-prompt')?.classList.add('hidden');
-      document.getElementById('w-stage-pill').textContent = 'CHỌN NGUỒN ĐỀ';
-      selectHubTab(state.writingHubTab || 'custom');
+      document.getElementById('w-stage-pill').textContent = 'CHỌN CÁCH LẤY ĐỀ';
+      selectHubTab(preferredTab || state.writingHubTab || 'random');
     }
 
     function showExamWorkspace() {
@@ -2212,7 +2348,7 @@
       document.getElementById('w-selection-hub')?.classList.add('hidden');
       document.getElementById('w-exam-workspace')?.classList.remove('hidden');
       document.getElementById('btn-change-prompt')?.classList.remove('hidden');
-      document.getElementById('w-stage-pill').textContent = 'ĐANG LÀM BÀI 3 CỘT';
+      document.getElementById('w-stage-pill').textContent = 'PHÒNG THI 3 CỘT';
     }
 
     function selectHubTab(tabName) {
@@ -2264,20 +2400,24 @@
         : 'The diagram below illustrates how glass bottles are collected, sorted, crushed, and recycled into new glass containers. Summarize the information by selecting and reporting the main features.';
     }
 
-    function startExamFromCustomHub() {
+    async function startExamFromCustomHub() {
       const promptText = (document.getElementById('hub-custom-prompt')?.value || '').trim();
       if (!promptText) {
         showToast('Vui lòng nhập hoặc điền đề bài trước khi vào phòng thi!', 'error');
         return;
       }
 
+      const isT2 = state.writingTask === 'task2';
       document.getElementById('w-prompt-textarea').value = promptText;
-      document.getElementById('w-gen-type-badge').textContent = state.writingTask === 'task2' ? 'TASK 2 · ĐỀ TỰ CHỌN' : 'TASK 1 · ĐỀ TỰ CHỌN';
+      document.getElementById('w-gen-type-badge').textContent = isT2 ? 'TASK 2 · ĐỀ TỰ CHỌN' : 'TASK 1 · ĐỀ TỰ CHỌN';
 
-      if (state.writingTask === 'task1') {
+      let uploadedPhoto = null;
+      if (!isT2) {
         if (state.uploadedImages.length > 0) {
+          uploadedPhoto = state.uploadedImages[0].dataUrl;
           renderUploadedImagesInWorkspace();
           document.getElementById('w-default-svg-box')?.classList.add('hidden');
+          state.activeVisualSpec = null;
         } else {
           document.getElementById('w-default-svg-box')?.classList.remove('hidden');
           const spec = buildVisualSpecFromPrompt(promptText, 'process');
@@ -2291,26 +2431,39 @@
       resetEssayBoxes();
       document.getElementById('w-result-panel')?.classList.add('hidden');
       showExamWorkspace();
-      autoPublishPromptToCommunity(promptText, state.activeVisualSpec);
+      await autoPublishPromptToCommunity(promptText, state.activeVisualSpec, '', uploadedPhoto);
     }
 
     function loadCommunityPromptIntoExam(itemId) {
       const item = state.communityPrompts.find((p) => p.id === itemId);
       if (!item) return;
 
-      const targetMode = item.taskType === 'Writing Task 2' ? 'task2' : 'task1';
+      document.querySelectorAll('.page-view').forEach((v) => v.classList.add('hidden'));
+      document.getElementById('view-writing')?.classList.remove('hidden');
+
+      const targetMode = item.taskType === 'Writing Task 2' || item.taskCode === 'task2' ? 'task2' : 'task1';
       state.writingTask = targetMode;
-      setWritingTaskMode(targetMode);
+      setWritingTaskMode(targetMode, { openSelectionPicker: false });
 
       clearOldVisuals();
       document.getElementById('w-prompt-textarea').value = item.prompt || '';
       document.getElementById('w-gen-type-badge').textContent = `${item.taskType || 'WRITING'} · CỘNG ĐỒNG`;
 
       if (targetMode === 'task1') {
-        document.getElementById('w-default-svg-box')?.classList.remove('hidden');
-        const spec = item.visualSpec || buildVisualSpecFromPrompt(item.prompt || '', item.chartType || 'process');
-        state.activeVisualSpec = spec;
-        document.getElementById('w-default-svg-box').innerHTML = renderVisualSpecHtml(spec);
+        if (item.uploadedPhoto) {
+          state.uploadedImages = [{
+            name: item.title || 'community-visual.png',
+            mimeType: 'image/png',
+            dataUrl: item.uploadedPhoto,
+            base64: (item.uploadedPhoto.split(',')[1] || '')
+          }];
+          renderUploadedImagesInWorkspace();
+        } else {
+          document.getElementById('w-default-svg-box')?.classList.remove('hidden');
+          const spec = item.visualSpec || buildVisualSpecFromPrompt(item.prompt || '', item.chartType || 'process');
+          state.activeVisualSpec = spec;
+          document.getElementById('w-default-svg-box').innerHTML = renderVisualSpecHtml(spec);
+        }
       }
 
       if (item.sampleEssay) {
@@ -2320,11 +2473,11 @@
       resetEssayBoxes();
       document.getElementById('w-result-panel')?.classList.add('hidden');
       showExamWorkspace();
-      showToast(`Đã nạp đề: ${item.title || 'Đề cộng đồng'}`, 'success');
+      showToast(`Đang làm bài: ${item.title || 'Đề cộng đồng'}`, 'success');
     }
 
     // -----------------------------------------------------------------------
-    // AI RANDOM WRITING GENERATOR + RICH PROCESS & MAP DIAGRAMS
+    // AI RANDOM WRITING GENERATOR + RICH PROCESS, MAP & CHART RENDERERS
     // -----------------------------------------------------------------------
     function pickRandomElement(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
@@ -2337,6 +2490,8 @@
         t = 'map';
       } else if (lower.includes('process') || lower.includes('diagram') || lower.includes('chipboard') || lower.includes('produced') || lower.includes('made')) {
         t = 'process';
+      } else if (lower.includes('mixed') || lower.includes('life expectancy')) {
+        t = 'mixed';
       } else if (lower.includes('table')) {
         t = 'table';
       } else if (lower.includes('pie')) {
@@ -2362,8 +2517,7 @@
             afterItems: ['Digital Hub', 'Sports Hall', 'Student Bistro', 'Green Lawn', 'Cycle Plaza']
           }
         ];
-        const s = pickRandomElement(scenarios);
-        return { type: 'map', ...s };
+        return { type: 'map', ...pickRandomElement(scenarios) };
       }
 
       if (t === 'table') {
@@ -2408,6 +2562,22 @@
         };
       }
 
+      if (t === 'mixed') {
+        return {
+          type: 'mixed',
+          title: 'Life expectancy of people born in 2018 & Increase (1953–2008)',
+          unit: 'Years (65–85) & +Years',
+          categories: ['Japan', 'Korea', 'United States', 'Indonesia'],
+          values2018: [81, 79, 77, 70],
+          increaseTable: [
+            ['JAPAN', '+3.5'],
+            ['KOREA', '+12.5'],
+            ['UNITED STATES', '+3'],
+            ['INDONESIA', '+15.7']
+          ]
+        };
+      }
+
       if (t === 'line') {
         return {
           type: 'line',
@@ -2422,43 +2592,43 @@
         };
       }
 
-      // Default rich 2-stage Process Diagram (inspired by Image 2)
+      // Detailed 2-stage Process Diagram with step illustrations
       const processPresets = [
         {
-          title: 'How chipboard is produced from timber and used to make furniture',
+          title: 'How chipboard is created from wood and then used to make furniture',
           unit: 'Stage 1 & Stage 2',
           stage1Title: 'STAGE 1: PREPARATION',
           stage2Title: 'STAGE 2: PRODUCTION',
           stages: [
             { step: '1', label: 'Cutting', sub: 'Timber trees', icon: 'tree', stage: 1 },
             { step: '2', label: 'Trimming', sub: 'Logs', icon: 'logs', stage: 1 },
-            { step: '3', label: 'Wood chips', sub: 'Chipping mill', icon: 'chipper', stage: 1 },
-            { step: '4', label: 'Drying', sub: 'Steam & hot air (24h)', icon: 'dryer', stage: 1 },
-            { step: '5', label: 'Storing', sub: 'Silo (1–2 weeks)', icon: 'silo', stage: 2 },
-            { step: '6', label: 'Mixing', sub: 'Glue & wax', icon: 'mixer', stage: 2 },
-            { step: '7', label: 'Shaping', sub: 'Moulding tray', icon: 'mould', stage: 2 },
-            { step: '8', label: 'Pressing', sub: 'Heat press', icon: 'press', stage: 2 },
-            { step: '9', label: 'Furniture', sub: 'Finished board & chairs', icon: 'furniture', stage: 2 }
+            { step: '3', label: 'Making wood chips', sub: 'Wood chips', icon: 'chipper', stage: 1 },
+            { step: '4', label: 'Drying', sub: 'Steam · Hot air (24 hours)', icon: 'dryer', stage: 1 },
+            { step: '5', label: 'Storing', sub: '(1–2 weeks)', icon: 'silo', stage: 2 },
+            { step: '6', label: 'Mixing', sub: 'Glue & Wax', icon: 'mixer', stage: 2 },
+            { step: '7', label: 'Shaping', sub: 'Mould', icon: 'mould', stage: 2 },
+            { step: '8', label: 'Pressing', sub: 'Chipboard', icon: 'press', stage: 2 },
+            { step: '9', label: 'Making furniture', sub: 'Table & chairs', icon: 'furniture', stage: 2 }
           ],
-          note: '(*) Chipboard: engineered panel made from compressed wood chips bonded with resin/glue.'
+          note: '(*) Chipboard: product made from wood chips and glue, then pressed into shape.'
         },
         {
           title: 'How recycled glass bottles are processed into new containers',
           unit: 'Stage 1 & Stage 2',
-          stage1Title: 'STAGE 1: COLLECTION & SORTING',
-          stage2Title: 'STAGE 2: MELTING & MOULDING',
+          stage1Title: 'STAGE 1: PREPARATION',
+          stage2Title: 'STAGE 2: PRODUCTION',
           stages: [
-            { step: '1', label: 'Collection', sub: 'Recycling bins', icon: 'tree', stage: 1 },
-            { step: '2', label: 'Sorting', sub: 'By colour & grade', icon: 'logs', stage: 1 },
-            { step: '3', label: 'Washing', sub: 'High-pressure rinse', icon: 'chipper', stage: 1 },
-            { step: '4', label: 'Crushing', sub: 'Cullet fragments', icon: 'dryer', stage: 1 },
-            { step: '5', label: 'Feeding', sub: 'Conveyor hopper', icon: 'silo', stage: 2 },
-            { step: '6', label: 'Melting', sub: 'Furnace (1,500°C)', icon: 'mixer', stage: 2 },
-            { step: '7', label: 'Moulding', sub: 'Bottle forms', icon: 'mould', stage: 2 },
-            { step: '8', label: 'Cooling', sub: 'Annealing lehr', icon: 'press', stage: 2 },
-            { step: '9', label: 'Delivery', sub: 'New glass bottles', icon: 'furniture', stage: 2 }
+            { step: '1', label: 'Collection', sub: 'Used bottles', icon: 'tree', stage: 1 },
+            { step: '2', label: 'Sorting', sub: 'Colour & grade', icon: 'logs', stage: 1 },
+            { step: '3', label: 'Cleaning', sub: 'High-pressure wash', icon: 'chipper', stage: 1 },
+            { step: '4', label: 'Crushing', sub: 'Cullet (24h batch)', icon: 'dryer', stage: 1 },
+            { step: '5', label: 'Storing', sub: 'Silo (1–2 weeks)', icon: 'silo', stage: 2 },
+            { step: '6', label: 'Mixing', sub: 'Cullet & additives', icon: 'mixer', stage: 2 },
+            { step: '7', label: 'Shaping', sub: 'Bottle mould', icon: 'mould', stage: 2 },
+            { step: '8', label: 'Pressing', sub: 'Thermal annealing', icon: 'press', stage: 2 },
+            { step: '9', label: 'Distribution', sub: 'New glass products', icon: 'furniture', stage: 2 }
           ],
-          note: '(*) Cullet: clean crushed glass ready for furnace remelting.'
+          note: '(*) Cullet: crushed glass prepared for high-temperature remelting.'
         }
       ];
 
@@ -2566,13 +2736,13 @@
               <span class="text-[10px] font-bold text-slate-400">${escapeHtml(spec.unit || '')}</span>
             </div>
             <div class="rounded-xl bg-orange-50/50 dark:bg-orange-950/15 border border-orange-200/70 dark:border-orange-900/40 p-2.5 space-y-2">
-              <p class="text-[10px] font-black uppercase tracking-wider text-orange-700 dark:text-orange-300">${escapeHtml(spec.stage1Title || 'STAGE 1')}</p>
+              <p class="text-[10px] font-black uppercase tracking-wider text-orange-700 dark:text-orange-300">${escapeHtml(spec.stage1Title || 'STAGE 1: PREPARATION')}</p>
               <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
                 ${stage1.map((s, i, a) => renderStepCard(s, i, a)).join('')}
               </div>
             </div>
             <div class="rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700 p-2.5 space-y-2">
-              <p class="text-[10px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">${escapeHtml(spec.stage2Title || 'STAGE 2')}</p>
+              <p class="text-[10px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">${escapeHtml(spec.stage2Title || 'STAGE 2: PRODUCTION')}</p>
               <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
                 ${stage2.map((s, i, a) => renderStepCard(s, i, a)).join('')}
               </div>
@@ -2743,7 +2913,6 @@
         `;
       }
 
-      // Line or Bar visual summary
       const years = spec.years || spec.categories || ['2020', '2022', '2024', '2025'];
       const series = spec.series || [
         { name: spec.labelA || 'Series A', color: '#6d28d9', values: spec.seriesA || [20, 35, 45, 55] },
@@ -2795,17 +2964,17 @@
           promptText = pickRandomElement(fallbackT2);
 
           if ((state.apiKey || '').trim()) {
-            const aiRes = await callGeminiWithFallback(
-              `Generate one authentic IELTS Writing Task 2 prompt${topicHint ? ` about "${topicHint}"` : ' on a modern society/technology/environment topic'}. Return only the prompt sentence.`
-            );
-            if (aiRes.text && aiRes.text.length > 20) {
-              promptText = aiRes.text.replace(/^["']|["']$/g, '');
-            }
+            try {
+              const aiRes = await callGeminiWithFallback(
+                `Generate one authentic IELTS Writing Task 2 prompt${topicHint ? ` about "${topicHint}"` : ' on a modern society/technology/environment topic'}. Return only the prompt sentence.`
+              );
+              if (aiRes.text && aiRes.text.length > 20) {
+                promptText = aiRes.text.replace(/^["']|["']$/g, '');
+              }
+            } catch (_) {}
           }
         } else {
-          const actualType = chartType === 'random'
-            ? pickRandomElement(['process', 'map', 'line', 'bar', 'table', 'pie'])
-            : chartType;
+          const actualType = chartType;
           visualSpec = buildVisualSpecFromPrompt(topicHint, actualType);
           promptText = actualType === 'map'
             ? `The maps below show ${visualSpec.title.replace(/\s*\(.*\)/, '')}. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.`
@@ -2840,7 +3009,7 @@
         document.getElementById('w-result-panel')?.classList.add('hidden');
         showExamWorkspace();
         await autoPublishPromptToCommunity(promptText, visualSpec);
-        showToast('Đã tạo đề mới & tự động đồng bộ lên Kho Đề Cộng Đồng!', 'success');
+        showToast('Đã tạo đề mới & đồng bộ lên Kho Đề Cộng Đồng!', 'success');
       } catch (err) {
         showToast(err.message || 'Không thể tạo đề AI', 'error');
       } finally {
@@ -2852,7 +3021,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // IMAGE UPLOAD, LIGHTBOX & PNG EXPORT
+    // IMAGE UPLOAD, OCR, DIRECT SLIDER RESIZE, LIGHTBOX & PNG EXPORT
     // -----------------------------------------------------------------------
     function onUploadWritingImages(event) {
       const files = Array.from(event?.target?.files || []);
@@ -2899,7 +3068,7 @@
       const cardsHtml = state.uploadedImages
         .map((img, idx) => `
           <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-slate-800/70 p-2 space-y-1.5">
-            <img src="${img.dataUrl}" alt="${escapeHtml(img.name)}" class="sharp-img w-full max-h-52 object-contain rounded-lg bg-white" />
+            <img src="${img.dataUrl}" alt="${escapeHtml(img.name)}" class="sharp-img w-full max-h-64 object-contain rounded-lg bg-white" />
             <div class="flex items-center justify-between text-[11px]">
               <span class="truncate font-semibold text-slate-500">${escapeHtml(img.name)}</span>
               <button type="button" onclick="removeUploadedImage(${idx})" class="text-rose-600 font-extrabold cursor-pointer">Xóa</button>
@@ -2932,10 +3101,13 @@
           'Read the IELTS Writing Task 1 prompt and key numbers/stages from this image clearly in English.',
           state.uploadedImages
         );
-        document.getElementById('w-prompt-textarea').value = res.text;
-        showToast('AI đã đọc xong nội dung đề từ ảnh!', 'success');
+        const pBox = document.getElementById('w-prompt-textarea');
+        if (pBox && res.text) {
+          pBox.value = res.text;
+          showToast('AI đã đọc xong nội dung đề/số liệu từ ảnh!', 'success');
+        }
       } catch (err) {
-        showToast(err.message || 'Không thể đọc ảnh bằng AI', 'error');
+        showToast('Lỗi đọc ảnh AI: ' + err.message, 'error');
       }
     }
 
@@ -2946,11 +3118,37 @@
           'Read the IELTS Writing Task 1 prompt and key numbers/stages from this image clearly in English.',
           state.uploadedImages
         );
-        document.getElementById('hub-custom-prompt').value = res.text;
-        showToast('AI đã điền đề bài đọc từ ảnh!', 'success');
+        const hBox = document.getElementById('hub-custom-prompt');
+        if (hBox && res.text) {
+          hBox.value = res.text;
+          showToast('AI đã điền đề từ ảnh vào ô nhập đề!', 'success');
+        }
       } catch (err) {
-        showToast(err.message || 'Không thể đọc ảnh bằng AI', 'error');
+        showToast('Lỗi đọc ảnh AI: ' + err.message, 'error');
       }
+    }
+
+    function setVisualScalePercent(pct) {
+      const clamped = Math.max(80, Math.min(160, Number(pct) || 115));
+      state.visualScale = clamped;
+      const scaleFactor = clamped / 100;
+      const inner = document.getElementById('w-visual-scale-inner');
+      const slider = document.getElementById('w-visual-scale-slider');
+      const label = document.getElementById('w-visual-scale-label');
+      if (inner) {
+        inner.style.transform = `scale(${scaleFactor})`;
+        inner.style.width = `${(100 / scaleFactor).toFixed(2)}%`;
+      }
+      if (slider && Number(slider.value) !== clamped) {
+        slider.value = String(clamped);
+      }
+      if (label) {
+        label.textContent = `${clamped}%`;
+      }
+    }
+
+    function adjustVisualScale(delta) {
+      setVisualScalePercent((state.visualScale || 115) + Number(delta || 0));
     }
 
     function openVisualLightbox() {
@@ -3249,42 +3447,86 @@
         .trim();
     }
 
-    function isDuplicatePrompt(promptText) {
+    function getCurrentActivePromptAndVisual() {
+      const fromExam = (document.getElementById('w-prompt-textarea')?.value || '').trim();
+      const fromHub = (document.getElementById('hub-custom-prompt')?.value || '').trim();
+      const promptText = fromExam || fromHub;
+      const isT2 = state.writingTask === 'task2';
+
+      let visualSpec = null;
+      let uploadedPhoto = null;
+
+      if (!isT2) {
+        if (state.uploadedImages.length > 0) {
+          uploadedPhoto = state.uploadedImages[0].dataUrl;
+        }
+        visualSpec = state.activeVisualSpec || (!uploadedPhoto ? buildVisualSpecFromPrompt(promptText, 'process') : null);
+      }
+
+      return {
+        promptText,
+        isT2,
+        taskLabel: isT2 ? 'Writing Task 2' : 'Writing Task 1',
+        visualSpec,
+        uploadedPhoto
+      };
+    }
+
+    async function isDuplicatePrompt(promptText) {
       const normA = normalizePromptKey(promptText);
       if (!normA) return true;
-      return state.communityPrompts.some((item) => {
+
+      const localDup = state.communityPrompts.some((item) => {
         const normB = normalizePromptKey(item.prompt || '');
         if (!normB) return false;
         if (normA === normB) return true;
-        if (normA.length > 45 && normB.length > 45 && (normA.includes(normB) || normB.includes(normA))) {
+        if (normA.length > 60 && normB.length > 60 && (normA.includes(normB) || normB.includes(normA))) {
           return true;
         }
         return false;
       });
+      if (localDup) return true;
+
+      if ((state.apiKey || '').trim() && state.communityPrompts.length > 0) {
+        try {
+          const candidates = state.communityPrompts.slice(0, 12).map((p) => p.prompt).join('\n- ');
+          const checkRes = await callGeminiWithFallback(
+            `Reply ONLY YES or NO. Is this new prompt semantically identical to any existing prompt below?\nNew: ${promptText}\nExisting:\n- ${candidates}`
+          );
+          if (/^yes\b/i.test(checkRes.text.trim())) return true;
+        } catch (_) {}
+      }
+      return false;
     }
 
-    async function autoPublishPromptToCommunity(promptText, visualSpec = null, essayText = '') {
+    async function autoPublishPromptToCommunity(promptText, visualSpec = null, essayText = '', uploadedPhoto = null) {
       const cleanPrompt = String(promptText || '').trim();
       if (!cleanPrompt) return null;
 
-      if (isDuplicatePrompt(cleanPrompt)) {
+      if (await isDuplicatePrompt(cleanPrompt)) {
         return null;
       }
 
       const authorName = state.user?.name || 'Thành viên cộng đồng';
       const authorId = state.user?.username || state.user?.id || 'guest';
-      const taskLabel = state.writingTask === 'task2' ? 'Writing Task 2' : 'Writing Task 1';
+      const taskCode = state.writingTask === 'task2' ? 'task2' : 'task1';
+      const taskLabel = taskCode === 'task2' ? 'Writing Task 2' : 'Writing Task 1';
+      const resolvedVisual = taskCode === 'task2'
+        ? null
+        : (visualSpec || (!uploadedPhoto ? buildVisualSpecFromPrompt(cleanPrompt, 'process') : null));
       const id = `comm-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`;
 
       const newPrompt = {
         id,
         taskType: taskLabel,
-        chartType: visualSpec?.type || (state.writingTask === 'task2' ? 'essay' : 'process'),
+        taskCode,
+        chartType: resolvedVisual?.type || (uploadedPhoto ? 'image' : (taskCode === 'task2' ? 'essay' : 'process')),
         author: authorName,
         authorId,
-        title: (visualSpec?.title || cleanPrompt).slice(0, 68),
+        title: (resolvedVisual?.title || cleanPrompt).slice(0, 68),
         prompt: cleanPrompt,
-        visualSpec: state.writingTask === 'task2' ? null : (visualSpec || buildVisualSpecFromPrompt(cleanPrompt, 'process')),
+        visualSpec: resolvedVisual,
+        uploadedPhoto: uploadedPhoto || null,
         sampleEssay: essayText || ''
       };
 
@@ -3293,26 +3535,48 @@
       renderCommunity();
       renderHubCommunityCards();
       await rtdbSet(`community_prompts/${id}`, newPrompt);
+
+      if (essayText) {
+        const subRecord = {
+          id: `sub-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`,
+          promptId: id,
+          taskType: taskLabel,
+          taskCode,
+          author: authorName,
+          authorId,
+          prompt: cleanPrompt,
+          essay: essayText,
+          createdAt: new Date().toLocaleString('vi-VN')
+        };
+        state.communityEssays.unshift(subRecord);
+        await rtdbSet(`submissions/${subRecord.id}`, subRecord);
+      }
+
       return newPrompt;
     }
 
     async function saveAndPublishPrompt() {
-      const promptText = (document.getElementById('w-prompt-textarea')?.value || '').trim();
-      if (!promptText) {
-        showToast('Chưa có đề bài để lưu & chia sẻ!', 'error');
+      const current = getCurrentActivePromptAndVisual();
+      if (!current.promptText) {
+        showToast('Chưa có đề bài để lưu & đẩy lên cộng đồng!', 'error');
         return;
       }
 
       const essayText = getCombinedEssayText();
-      const published = await autoPublishPromptToCommunity(promptText, state.activeVisualSpec, essayText);
+      const published = await autoPublishPromptToCommunity(
+        current.promptText,
+        current.visualSpec,
+        essayText,
+        current.uploadedPhoto
+      );
 
       if (essayText) {
         const savedRecord = {
           id: `saved-${Date.now()}`,
-          type: state.writingTask === 'task2' ? 'Writing Task 2' : 'Writing Task 1',
+          type: current.taskLabel,
           author: state.user?.name || 'Học viên',
           authorId: state.user?.username || state.user?.id || 'guest',
-          prompt: promptText,
+          prompt: current.promptText,
           essay: essayText,
           band: 'Chưa chấm',
           createdAt: new Date().toLocaleString('vi-VN')
@@ -3324,9 +3588,9 @@
       }
 
       if (published) {
-        showToast('Đã lưu & tự động chia sẻ đề lên Kho Đề Cộng Đồng RTDB!', 'success');
+        showToast('Đã chia sẻ đúng đề & hình hiện tại lên Kho Đề Cộng Đồng RTDB!', 'success');
       } else {
-        showToast('Đề bài đã có trên cộng đồng (tự chống trùng) & đã lưu bài viết!', 'info');
+        showToast('Đề bài đã có trên cộng đồng (chống trùng) & đã lưu bài viết!', 'info');
       }
     }
 
@@ -3378,7 +3642,10 @@
       grid.innerHTML = list
         .map((item) => {
           const allowDelete = canDeleteCommunityItem(item);
-          const hasVisual = item.taskType === 'Writing Task 1' && item.visualSpec;
+          const hasVisual = (item.taskType === 'Writing Task 1' || item.taskCode === 'task1') && (item.uploadedPhoto || item.visualSpec);
+          const visualBlock = item.uploadedPhoto
+            ? `<img src="${item.uploadedPhoto}" alt="${escapeHtml(item.title || 'Task 1')}" class="sharp-img w-full max-h-44 object-contain rounded-lg bg-white" />`
+            : (item.visualSpec ? renderVisualSpecHtml(item.visualSpec) : '');
           return `
             <article class="elevate-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-4">
               <div class="space-y-3">
@@ -3388,7 +3655,7 @@
                 </div>
                 <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">${escapeHtml(item.title || 'Đề IELTS')}</h3>
                 <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">${escapeHtml(item.prompt || '')}</p>
-                ${hasVisual ? `<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-2 bg-slate-50/70 dark:bg-slate-950/60 overflow-x-auto">${renderVisualSpecHtml(item.visualSpec)}</div>` : ''}
+                ${hasVisual ? `<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-2 bg-slate-50/70 dark:bg-slate-950/60 overflow-x-auto">${visualBlock}</div>` : ''}
               </div>
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                 <button type="button" onclick="loadCommunityPromptIntoExam('${escapeHtml(item.id)}')" class="flex-1 py-2 px-3 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
@@ -3410,10 +3677,11 @@
       const grid = document.getElementById('hub-community-grid');
       if (!grid) return;
       const q = (document.getElementById('hub-comm-search')?.value || '').trim().toLowerCase();
-      const targetTaskLabel = state.writingTask === 'task2' ? 'Writing Task 2' : 'Writing Task 1';
+      const targetTaskCode = state.writingTask === 'task2' ? 'task2' : 'task1';
 
       const filtered = state.communityPrompts.filter((p) => {
-        const sameType = (p.taskType || 'Writing Task 1') === targetTaskLabel;
+        const code = p.taskCode || (p.taskType === 'Writing Task 2' ? 'task2' : 'task1');
+        const sameType = code === targetTaskCode;
         const matchQ = !q
           || String(p.title || '').toLowerCase().includes(q)
           || String(p.prompt || '').toLowerCase().includes(q);
@@ -3421,20 +3689,29 @@
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400">Chưa có đề ${escapeHtml(targetTaskLabel)} trong kho cộng đồng. Hãy tạo đề ngẫu nhiên bằng AI ở tab 3!</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400">Chưa có đề phù hợp trong kho cộng đồng. Hãy tạo đề mới hoặc sinh đề ngẫu nhiên bằng AI!</div>`;
         return;
       }
 
       grid.innerHTML = filtered
         .map((p) => `
-          <div onclick="loadCommunityPromptIntoExam('${escapeHtml(p.id)}')" class="elevate-card rounded-2xl p-4 border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 space-y-2.5 cursor-pointer">
-            <div class="flex items-center justify-between text-[10px] font-extrabold">
-              <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-700">${escapeHtml(p.taskType)}</span>
-              <span class="text-slate-400">${escapeHtml(p.author || 'Cộng đồng')}</span>
+          <div class="elevate-card rounded-2xl p-4 border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-[10px] font-extrabold">
+                <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-700">${escapeHtml(p.taskType || 'Writing Task 1')}</span>
+                <span class="text-slate-400">${escapeHtml(p.author || 'Cộng đồng')}</span>
+              </div>
+              <p class="font-extrabold text-xs text-slate-900 dark:text-white">${escapeHtml(p.title)}</p>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2">${escapeHtml(p.prompt)}</p>
+              ${targetTaskCode === 'task1' && (p.uploadedPhoto || p.visualSpec) ? `
+                <div class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-1.5 overflow-x-auto">
+                  ${p.uploadedPhoto ? `<img src="${p.uploadedPhoto}" class="sharp-img max-h-28 w-auto mx-auto object-contain" />` : renderVisualSpecHtml(p.visualSpec)}
+                </div>
+              ` : ''}
             </div>
-            <p class="font-extrabold text-xs text-slate-900 dark:text-white">${escapeHtml(p.title)}</p>
-            <p class="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2">${escapeHtml(p.prompt)}</p>
-            ${p.taskType === 'Writing Task 1' && p.visualSpec ? `<div class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-1.5 overflow-x-auto">${renderVisualSpecHtml(p.visualSpec)}</div>` : ''}
+            <button type="button" onclick="loadCommunityPromptIntoExam('${escapeHtml(p.id)}')" class="w-full py-2 px-3 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
+              Làm đề này
+            </button>
           </div>
         `)
         .join('');
@@ -3499,7 +3776,9 @@
         reopenBtn.onclick = () => {
           closeModal('saved-detail-modal');
           const mode = item.type === 'Writing Task 2' ? 'task2' : 'task1';
-          navigateTo(mode === 'task2' ? 'writing-task2' : 'writing-task1');
+          document.querySelectorAll('.page-view').forEach((v) => v.classList.add('hidden'));
+          document.getElementById('view-writing')?.classList.remove('hidden');
+          setWritingTaskMode(mode, { openSelectionPicker: false });
           document.getElementById('w-prompt-textarea').value = item.prompt || '';
           document.getElementById('essay-box-1').value = item.essay || '';
           document.getElementById('essay-box-2').value = '';
@@ -3631,9 +3910,10 @@ Essay: ${essayText}`;
         renderSavedList();
         renderCharts();
 
+        const currentVisual = getCurrentActivePromptAndVisual();
         await Promise.all([
           rtdbSet(`saved_items/${savedRec.id}`, savedRec),
-          autoPublishPromptToCommunity(promptText, state.activeVisualSpec, essayText)
+          autoPublishPromptToCommunity(promptText, currentVisual.visualSpec, essayText, currentVisual.uploadedPhoto)
         ]);
 
         resultPanel?.classList.remove('hidden');
@@ -3919,7 +4199,7 @@ async function gradeIeltsWidget() {
   const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=" + encodeURIComponent(apiKey), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ contents: [{ parts: [{ text: "Grade this IELTS essay with band scores and concise feedback in Vietnamese:\\n" + essay }] }] })
+    body: JSON.stringify({ contents: [{ parts: [{ text: "Grade this IELTS essay in Vietnamese with band score and feedback:\\n" + essay }] }] })
   });
   const d = await r.json();
   out.textContent = d?.candidates?.[0]?.content?.parts?.[0]?.text || "Không có phản hồi";
@@ -3930,77 +4210,76 @@ async function gradeIeltsWidget() {
     }
 
     function copyEmbedCode() {
-      if (!isCurrentUserAdmin()) return;
-      const text = document.getElementById('embed-code-block')?.textContent || '';
-      if (!text) return;
+      const code = document.getElementById('embed-code-block')?.textContent || '';
+      if (!code) return;
       const ta = document.createElement('textarea');
-      ta.value = text;
+      ta.value = code;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
       ta.remove();
-      showToast('Đã copy Code AI nhúng!', 'success');
+      showToast('Đã sao chép code nhúng!', 'success');
     }
 
     function downloadHtmlFile() {
       if (!isCurrentUserAdmin()) {
-        showToast('Chỉ tài khoản Admin (thientan) mới có quyền tải file hệ thống!', 'error');
+        showToast('Chỉ tài khoản Admin (thientan) mới được tải file HTML hệ thống!', 'error');
         return;
       }
-      const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace(/<\/script>/gi, '<\\/script>');
-      const blob = new Blob([rawHtml], { type: 'text/html;charset=utf-8' });
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'thientan-ielt-studio.html';
-      a.click();
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'index.html';
+      link.click();
       URL.revokeObjectURL(url);
-      showToast('Đã xuất file HTML cho Admin!', 'success');
+      showToast('Đã tải file index.html hoàn chỉnh!', 'success');
     }
 
     // -----------------------------------------------------------------------
     // INITIALIZATION
     // -----------------------------------------------------------------------
-    window.addEventListener('DOMContentLoaded', async () => {
-      try {
-        if (localStorage.getItem(STORAGE_KEYS.THEME) === 'dark') {
-          document.documentElement.classList.add('dark');
-        }
-        const savedColor = localStorage.getItem(STORAGE_KEYS.COLOR) || 'purple';
-        applyColorTheme(savedColor);
-
-        restorePersistedSession();
-        renderUserHeader();
-
-        const keyInput = document.getElementById('sidebar-api-key');
-        if (keyInput && state.apiKey) {
-          keyInput.value = state.apiKey;
-          syncApiKeyBadge(state.apiKey);
-        }
-
-        if (state.user?.id) {
-          const accKey = encodeAccountKey(state.user.username || state.user.id);
-          const remoteProfile = await rtdbGet(`users/${accKey}`, null);
-          if (remoteProfile?.apiKey && !state.apiKey) {
-            state.apiKey = remoteProfile.apiKey;
-            try {
-              localStorage.setItem(STORAGE_KEYS.API_KEY, state.apiKey);
-            } catch (_) {}
-            if (keyInput) keyInput.value = state.apiKey;
-            syncApiKeyBadge(state.apiKey);
-          } else if (state.apiKey && remoteProfile && remoteProfile.apiKey !== state.apiKey) {
-            await rtdbSet(`users/${accKey}/apiKey`, state.apiKey);
-          }
-        }
-
-        startWritingTimer();
-        setSpeakingPart(1);
-        setWritingTaskMode('task1');
-        await syncFromFirebase(false);
-      } catch (err) {
-        console.error('Lỗi khởi tạo ứng dụng:', err);
+    async function initApp() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
       }
-    });
+
+      const savedColor = localStorage.getItem(STORAGE_KEYS.COLOR) || 'purple';
+      applyColorTheme(savedColor);
+
+      const savedRtdb = localStorage.getItem(STORAGE_KEYS.RTDB_URL);
+      if (savedRtdb) state.rtdbUrl = savedRtdb;
+
+      restorePersistedSession();
+      renderUserHeader();
+      startWritingTimer();
+
+      if (state.user?.id) {
+        const accKey = encodeAccountKey(state.user.username || state.user.id);
+        const remoteUser = (await rtdbGet(`users/${accKey}`, null)) || (await rtdbGet(`accounts/${accKey}`, null));
+        if (remoteUser) {
+          persistCurrentSession({
+            ...state.user,
+            name: remoteUser.name || state.user.name,
+            isAdmin: Boolean(remoteUser.isAdmin) || accKey === ADMIN_USERNAME,
+            targetBand: remoteUser.targetBand || state.user.targetBand || '7.0'
+          });
+          renderUserHeader();
+        }
+        await loadAndBindAccountApiKey(accKey, remoteUser);
+      } else {
+        const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
+        applyApiKeyToUiAndState(savedKey, false);
+      }
+
+      await syncFromFirebase(false);
+      setWritingTaskMode('task1', { openSelectionPicker: true });
+      renderCharts();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
