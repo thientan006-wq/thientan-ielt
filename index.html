@@ -1004,13 +1004,18 @@
     const ADMIN_PASSWORD = String.fromCharCode(84, 97, 110, 48, 48, 54, 116, 101, 111);
     const FALLBACK_GEMINI_MODELS = [
       'gemini-3.8-flash',
+      'gemini-3.8-pro',
       'gemini-3-flash-preview',
-      'gemini-2.5-flash',
-      'gemini-2.5-flash-lite',
-      'gemini-2.0-flash'
+      'gemini-3-pro-preview'
+    ];
+    const RETIRED_GEMINI_MODEL_PATTERNS = [
+      /^gemini-1\./i,
+      /^gemini-2\.0/i,
+      /^gemini-2\.5/i,
+      /^gemini-pro/i
     ];
     const GEMINI_MODELS = [...FALLBACK_GEMINI_MODELS];
-    const MODEL_DISCOVERY_CACHE_PREFIX = 'ielts_detected_models_v1_';
+    const MODEL_DISCOVERY_CACHE_PREFIX = 'ielts_detected_models_v2_';
     const STORAGE_KEYS = {
       API_KEY: 'ielts_ai_gemini_api_key_v1',
       RTDB_URL: 'ielts_ai_rtdb_url_v1',
@@ -1923,17 +1928,23 @@
         .replace(/^models\//i, '');
     }
 
+    function isRetiredGeminiModel(modelId) {
+      const clean = normalizeGeminiModelId(modelId);
+      if (!clean) return true;
+      return RETIRED_GEMINI_MODEL_PATTERNS.some((rx) => rx.test(clean));
+    }
+
     function scoreGeminiModelPriority(modelId) {
-      const m = String(modelId || '').toLowerCase();
-      if (!m || m.includes('embedding') || m.includes('imagen') || m.includes('veo') || m.includes('aqa') || m.includes('tts') || m.includes('live')) {
+      const m = normalizeGeminiModelId(modelId).toLowerCase();
+      if (!m || isRetiredGeminiModel(m)) return -1;
+      if (m.includes('embedding') || m.includes('imagen') || m.includes('veo') || m.includes('aqa') || m.includes('tts') || m.includes('live')) {
         return -1;
       }
-      if (m.includes('gemini-3.8-flash')) return 100;
+      if (m === 'gemini-3.8-flash') return 110;
+      if (m.includes('gemini-3.8-flash')) return 105;
+      if (m.includes('gemini-3.8-pro')) return 98;
       if (m.includes('gemini-3') && m.includes('flash')) return 95;
-      if (m.includes('gemini-2.5-flash') && !m.includes('lite')) return 90;
-      if (m.includes('gemini-2.5-flash-lite')) return 85;
-      if (m.includes('gemini-2.0-flash') && !m.includes('lite')) return 80;
-      if (m.includes('gemini-2.0-flash-lite')) return 75;
+      if (m.includes('gemini-3') && m.includes('pro')) return 88;
       if (m.includes('flash')) return 70;
       if (m.includes('pro')) return 60;
       return 50;
@@ -1943,7 +1954,7 @@
       const unique = [];
       const addModel = (id) => {
         const clean = normalizeGeminiModelId(id);
-        if (!clean || unique.includes(clean)) return;
+        if (!clean || isRetiredGeminiModel(clean) || unique.includes(clean)) return;
         unique.push(clean);
       };
 
@@ -2037,10 +2048,9 @@
       }
 
       let lastError = null;
-      let attempts = 0;
-      for (const modelName of modelQueue) {
-        if (attempts >= 3) break;
-        attempts += 1;
+      const maxAttempts = Math.min(modelQueue.length, 6);
+      for (let i = 0; i < maxAttempts; i += 1) {
+        const modelName = modelQueue[i];
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(key)}`;
           const controller = new AbortController();
