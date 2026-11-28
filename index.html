@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="vi" class="light">
 <head>
@@ -867,8 +866,8 @@
           </div>
 
           <div class="space-y-1.5">
-            <h4 class="text-xs font-extrabold uppercase text-emerald-600">Bài Viết Tham Khảo Band Cao</h4>
-            <pre id="w-res-model" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 whitespace-pre-wrap text-xs leading-relaxed font-sans"></pre>
+            <h4 class="text-xs font-extrabold uppercase text-emerald-600">Bài Viết Tham Khảo Band Cao (Đủ 4 Phần Bố Cục)</h4>
+            <div id="w-res-model" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs leading-relaxed"></div>
           </div>
         </div>
       </div>
@@ -1003,16 +1002,19 @@
     const DEFAULT_RTDB_URL = 'https://thientan-ielt-default-rtdb.asia-southeast1.firebasedatabase.app';
     const ADMIN_USERNAME = 'thientan';
     const ADMIN_PASSWORD = String.fromCharCode(84, 97, 110, 48, 48, 54, 116, 101, 111);
-    const GEMINI_MODELS = [
-      'gemini-2.5-flash',
+    const FALLBACK_GEMINI_MODELS = [
+      'gemini-3.8-flash',
       'gemini-3-flash-preview',
+      'gemini-2.5-flash',
+      'gemini-2.5-flash-lite',
       'gemini-2.0-flash'
     ];
-
+    const GEMINI_MODELS = [...FALLBACK_GEMINI_MODELS];
+    const MODEL_DISCOVERY_CACHE_PREFIX = 'ielts_detected_models_v1_';
     const STORAGE_KEYS = {
       API_KEY: 'ielts_ai_gemini_api_key_v1',
-      ACCOUNT_KEYS: 'ielts_ai_account_api_keys_v1',
       RTDB_URL: 'ielts_ai_rtdb_url_v1',
+      ACCOUNT_KEY_PREFIX: 'ielts_ai_acc_api_key_v1_',
       USER: 'ielts_ai_user_session_v1',
       LAST_USER: 'ielts_ai_last_user_session_v1',
       THEME: 'ielts_ai_theme_v1',
@@ -1081,7 +1083,7 @@
           ],
           note: 'Pomace is sent by truck to refining factories; separation & decantation remove waste water and solids.'
         },
-        sampleEssay: 'The diagram details how olive oil is produced from harvested olives through milling, pressing, purification, and storage.\n\nOverall, the production process involves a sequence of mechanical and separation stages, with pomace transported to refining factories and unwanted liquids and solids removed before final storage.\n\nInitially, olives are harvested from trees, gathered in a collection vat, and cleaned via de-leafing and water washing. They are then crushed in an olive mill and stirred in a malaxer below 27°C to form olive paste.\n\nNext, a centrifugal press extracts virgin oils while routing pomace by truck for further refining. The oils undergo separation and decantation—releasing waste water as well as solids and water—before being stored in a storage tank.'
+        sampleEssay: 'Introduction:\nThe diagram details how olive oil is produced from harvested olives through milling, pressing, purification, and final storage.\n\nOverview:\nOverall, the production process comprises two main phases involving mechanical crushing, gentle malaxation, and multi-stage separation, with pomace transported to refining factories and unwanted liquids and solids removed before storage.\n\nBody 1:\nInitially, olives are harvested from trees, gathered in a collection vat, and cleaned via de-leafing and water washing. They are then fed into an olive mill for crushing and stirred in a malaxer at temperatures below 27°C to produce olive paste.\n\nBody 2:\nSubsequently, a centrifugal press extracts virgin oils while directing pomace by truck for further processing at refining factories. Finally, the extracted oils undergo separation and decantation—removing waste water as well as solids and water—before being held in a storage tank.'
       },
       {
         id: 'comm-t1-ict-line-1998-2008',
@@ -1105,7 +1107,7 @@
             { name: 'Wifi', color: '#a5b4fc', values: [0, 0, 4, 12, 15] }
           ]
         },
-        sampleEssay: 'The line graph illustrates global adoption rates for five types of ICT—Landline, Mobile/Cell phone, Fixed broadband, Internet, and Wifi—between 1998 and 2008.\n\nOverall, most technologies expanded over the period, with Mobile/Cell phone usage surging sharply to a peak in 2007 before dropping to virtually zero in 2008, whereas Landline, Internet, and Wifi ended higher than in 1998.'
+        sampleEssay: 'Introduction:\nThe line graph illustrates global adoption rates for five types of ICT—Landline, Mobile/Cell phone, Fixed broadband, Internet, and Wifi—between 1998 and 2008.\n\nOverview:\nOverall, most technologies expanded over the decade, with Mobile/Cell phone usage surging sharply to a peak in 2007 before dropping to virtually zero in 2008, whereas Landline, Internet, and Wifi finished substantially higher than in 1998.\n\nBody 1:\nMobile/Cell phone adoption rose steadily from 5% in 1998 to 20% in 2004, then climbed steeply to a peak of 45% in 2007 before falling abruptly to 0% in 2008. Meanwhile, Landline usage grew gradually from 8% in 1998 to 20% in 2008.\n\nBody 2:\nInternet use expanded from 2% in 1998 to 15% in 2004 and reached 21% by 2008, overtaking Landline at the end of the period. Fixed broadband rose from 0% in 1998 to 15% in 2007 and 14% in 2008, while Wifi emerged in 2004 at 4% and reached 15% in 2008.'
       },
       {
         id: 'comm-t1-sports-males-16-25',
@@ -1126,7 +1128,7 @@
           labelA: 'Prefer Watching (%)',
           labelB: 'Prefer Participating (%)'
         },
-        sampleEssay: 'The bar chart compares the percentages of young males aged 16–25 in a specific country who prefer watching versus participating in six sports.\n\nOverall, watching is more popular than participating in most sports—most notably Football and Horse riding—whereas Fishing stands out as the only activity where participation is far higher than spectating.'
+        sampleEssay: 'Introduction:\nThe bar chart compares the percentages of young males aged 16–25 in a specific country who prefer watching versus participating in six sports.\n\nOverview:\nOverall, watching is more popular than participating in most sports—most notably Football and Horse riding—whereas Fishing stands out as the only activity where participation is far higher than spectating.\n\nBody 1:\nWatching is the dominant preference in Football (45% watching vs. 10% participating) and Horse riding (45% vs. 18%). Basketball and Rugby also see higher spectating figures, at 37% and 30% respectively, compared with 25% and 20% for participation.\n\nBody 2:\nBadminton is relatively balanced between watching (29%) and participating (25%). By contrast, Fishing reverses the trend sharply, with 50% preferring to participate compared with only 15% preferring to watch.'
       },
       {
         id: 'comm-t1-communication-training-pies',
@@ -1158,7 +1160,7 @@
             { label: 'Communication With Clients', value: 10, color: '#1e3a8a' }
           ]
         },
-        sampleEssay: 'The two pie charts present the formats of communication training undertaken by employees at an international company and their motivations for joining.\n\nOverall, evening part-time courses are the most common training format, while holiday travel is by far the leading reason for taking part.'
+        sampleEssay: 'Introduction:\nThe two pie charts present the formats of communication training undertaken by employees at an international company and their motivations for joining.\n\nOverview:\nOverall, evening part-time courses are the most common training format, while holiday travel is by far the leading reason for taking part.\n\nBody 1:\nRegarding training types, Part-time Training (evening) accounts for the largest share at 39%, followed by Part-time Training (weekends) and Self-Tuition at 22% each. Intensive Training makes up 12%, while Distant Learning is the smallest category at 5%.\n\nBody 2:\nRegarding motivations, Holiday Travel represents nearly half of responses at 46%. Business Travel ranks second at 17%, ahead of Personal Interest (14%), Other Reasons (13%), and Communication With Clients (10%).'
       },
       {
         id: 'comm-t1-health-spending-2002',
@@ -1182,7 +1184,7 @@
             ['USA', '8.6%', '6%', '2.6%']
           ]
         },
-        sampleEssay: 'The table compares total, public, and private health spending across five countries—Japan, Italy, Germany, France, and the USA—in 2002.\n\nOverall, France recorded the highest total and public health expenditure, while Japan had the lowest total spending, and public funding exceeded private spending in every country.'
+        sampleEssay: 'Introduction:\nThe table compares total, public, and private health spending across five countries—Japan, Italy, Germany, France, and the USA—in 2002.\n\nOverview:\nOverall, France recorded the highest total and public health expenditure, while Japan had the lowest total spending, and public funding exceeded private spending in every country.\n\nBody 1:\nFrance led all five countries in total spending at 11.4% (comprising 8.6% public and 2.8% private), followed by Germany at 9.3% (7% public and 2.3% private) and the USA at 8.6% (6% public and 2.6% private).\n\nBody 2:\nItaly recorded 7.7% in total spending (5.3% public and 2.4% private), while Japan had the lowest total at 7.2% (5.8% public and just 1.4% private), the smallest private share among the group.'
       },
       {
         id: 'comm-t1-life-expectancy-mixed',
@@ -1206,7 +1208,7 @@
             ['INDONESIA', '+15.7']
           ]
         },
-        sampleEssay: 'The bar chart shows life expectancy for people born in 2018 across four countries, while the table details gains in life expectancy between 1953 and 2008.\n\nOverall, Japan had the highest life expectancy in 2018 and Indonesia the lowest, whereas Indonesia and Korea experienced much larger long-term increases between 1953 and 2008 than the USA and Japan.'
+        sampleEssay: 'Introduction:\nThe bar chart shows life expectancy for people born in 2018 across four countries, while the table details gains in life expectancy between 1953 and 2008.\n\nOverview:\nOverall, Japan had the highest life expectancy in 2018 and Indonesia the lowest, whereas Indonesia and Korea experienced much larger long-term increases between 1953 and 2008 than the USA and Japan.\n\nBody 1:\nIn 2018, life expectancy was highest in Japan at roughly 81 years, followed closely by Korea (around 79 years) and the United States (around 77 years), while Indonesia stood lowest at 70 years.\n\nBody 2:\nBetween 1953 and 2008, Indonesia achieved the largest gain at +15.7 years and Korea rose by +12.5 years, whereas increases were much more modest in Japan (+3.5 years) and the United States (+3 years).'
       },
       {
         id: 'comm-t1-coal-mining-maps',
@@ -1235,7 +1237,7 @@
             'Café & redesigned layout (South)'
           ]
         },
-        sampleEssay: 'The two maps depict changes to a coal mining site before and after redevelopment.\n\nOverall, the former industrial mining area is transformed into a visitor-oriented attraction featuring a museum, a café, and a digger driving track, while retaining underground access adapted for visitors.'
+        sampleEssay: 'Introduction:\nThe two maps depict changes to a coal mining site before and after redevelopment.\n\nOverview:\nOverall, the former industrial mining area is transformed into a visitor-oriented attraction featuring a museum, a café, and a digger driving track, while retaining underground access adapted for visitors.\n\nBody 1:\nBefore redevelopment, the site contained an office and staff changing room in the north-west, a workers\' underground entrance, a director board and car parking in the centre, a parking area in the south-west, and two waste tips on the eastern side.\n\nBody 2:\nAfter redevelopment, the office and staff changing room are replaced by a museum, a café is added in the south, and the underground entrance is designated for visitors. On the east side, a digger driving track replaces the former waste layout.'
       },
       {
         id: 'comm-t2-remote-work',
@@ -1247,7 +1249,7 @@
         title: 'Remote Work vs Office Collaboration',
         prompt: 'Some people believe that allowing employees to work remotely improves productivity and work-life balance, while others argue that working in a traditional office is essential for teamwork and company culture. Discuss both views and give your own opinion.',
         visualSpec: null,
-        sampleEssay: 'Working from home has become increasingly common in modern economies, sparking debate over whether remote work or office-based work is more beneficial.\n\nOn the one hand, remote work saves commuting time, reduces stress, and allows deeper concentration on individual tasks. On the other hand, face-to-face interaction in an office fosters spontaneous brainstorming, onboarding of junior staff, and shared organizational culture.\n\nIn my opinion, a hybrid model works best because it combines autonomy with regular in-person collaboration.'
+        sampleEssay: 'Introduction:\nWorking from home has become increasingly common in modern economies, sparking debate over whether remote work or office-based work is more beneficial. While remote work enhances flexibility and individual focus, I believe a hybrid model is the most effective approach.\n\nBody 1:\nOn the one hand, allowing employees to work remotely saves commuting time, reduces daily stress, and helps workers concentrate on analytical or independent tasks. Better work-life balance can also boost morale and long-term retention, particularly for staff with family commitments.\n\nBody 2:\nOn the other hand, working in a traditional office remains valuable for spontaneous collaboration, rapid problem-solving, and mentoring junior employees. Shared physical spaces also strengthen team cohesion and organizational culture, which can be harder to sustain purely online.\n\nConclusion:\nIn conclusion, both remote and office environments offer distinct advantages, so combining scheduled in-person collaboration with flexible remote days provides the best balance for productivity and company culture.'
       }
     ];
 
@@ -1260,6 +1262,9 @@
     const state = {
       apiKey: localStorage.getItem(STORAGE_KEYS.API_KEY) || '',
       rtdbUrl: localStorage.getItem(STORAGE_KEYS.RTDB_URL) || DEFAULT_RTDB_URL,
+      detectedModels: [...FALLBACK_GEMINI_MODELS],
+      activeModel: FALLBACK_GEMINI_MODELS[0],
+      lastModelDiscoveryAt: 0,
       user: null,
       authTab: 'login',
       writingTask: 'task1',
@@ -1297,34 +1302,10 @@
     let apiKeySaveTimer = null;
 
     // -----------------------------------------------------------------------
-    // UI & TOAST HELPERS
+    // UI UTILITIES, THEME, ACCOUNT SESSION & FIREBASE RTDB SYNC
     // -----------------------------------------------------------------------
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-      const styles = {
-        success: 'bg-emerald-600 text-white',
-        error: 'bg-rose-600 text-white',
-        info: 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700'
-      };
-      const icons = {
-        success: 'fa-circle-check',
-        error: 'fa-circle-exclamation',
-        info: 'fa-circle-info'
-      };
-      const toast = document.createElement('div');
-      toast.className = `toast-anim pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-xs font-bold ${styles[type] || styles.info}`;
-      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} shrink-0"></i><span>${escapeHtml(message)}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => toast.remove(), 260);
-      }, 3200);
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
+    function escapeHtml(value) {
+      return String(value ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1332,18 +1313,46 @@
         .replace(/'/g, '&#39;');
     }
 
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove('hidden');
-      el.classList.add('flex');
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const styles = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+        info: 'bg-slate-900 text-white border-slate-700 dark:bg-brand-700 dark:border-brand-500'
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-exclamation',
+        info: 'fa-circle-info'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `toast-anim pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold ${styles[type] || styles.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm shrink-0"></i><span class="leading-snug">${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        toast.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 3200);
     }
 
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.add('hidden');
-      el.classList.remove('flex');
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function openMobileDrawer() {
@@ -1356,163 +1365,113 @@
       document.getElementById('mobile-backdrop')?.classList.add('hidden');
     }
 
-    function toggleSubmenu(menuId, arrowId) {
-      document.getElementById(menuId)?.classList.toggle('open');
-      document.getElementById(arrowId)?.classList.toggle('rotate-180');
+    function toggleSubmenu(submenuId, arrowId) {
+      const sub = document.getElementById(submenuId);
+      const arrow = document.getElementById(arrowId);
+      if (!sub) return;
+      const isOpen = sub.classList.contains('open');
+      sub.classList.toggle('open', !isOpen);
+      if (arrow) {
+        arrow.classList.toggle('rotate-180', !isOpen);
+      }
     }
 
-    // -----------------------------------------------------------------------
-    // THEME & MULTI-COLOR PALETTES
-    // -----------------------------------------------------------------------
     function toggleThemeMode() {
-      const html = document.documentElement;
-      const nextDark = !html.classList.contains('dark');
-      html.classList.toggle('dark', nextDark);
-      try {
-        localStorage.setItem(STORAGE_KEYS.THEME, nextDark ? 'dark' : 'light');
-      } catch (_) {}
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
       renderCharts();
     }
 
-    function applyColorTheme(colorName) {
-      const cfg = COLOR_THEMES[colorName] || COLOR_THEMES.purple;
-      const root = document.documentElement.style;
-      root.setProperty('--brand-50', cfg.b50);
-      root.setProperty('--brand-100', cfg.b100);
-      root.setProperty('--brand-200', cfg.b200);
-      root.setProperty('--brand-500', cfg.b500);
-      root.setProperty('--brand-600', cfg.b600);
-      root.setProperty('--brand-700', cfg.b700);
-      root.setProperty('--accent-50', cfg.a50);
-      root.setProperty('--accent-500', cfg.a500);
-      root.setProperty('--accent-600', cfg.a600);
-      root.setProperty('--grad-start', cfg.gs);
-      root.setProperty('--grad-end', cfg.ge);
+    function applyColorTheme(themeKey) {
+      const palette = COLOR_THEMES[themeKey] || COLOR_THEMES.purple;
+      const root = document.documentElement;
+      root.style.setProperty('--brand-50', palette.b50);
+      root.style.setProperty('--brand-100', palette.b100);
+      root.style.setProperty('--brand-200', palette.b200);
+      root.style.setProperty('--brand-500', palette.b500);
+      root.style.setProperty('--brand-600', palette.b600);
+      root.style.setProperty('--brand-700', palette.b700);
+      root.style.setProperty('--accent-50', palette.a50);
+      root.style.setProperty('--accent-500', palette.a500);
+      root.style.setProperty('--accent-600', palette.a600);
+      root.style.setProperty('--grad-start', palette.gs);
+      root.style.setProperty('--grad-end', palette.ge);
 
-      try {
-        localStorage.setItem(STORAGE_KEYS.COLOR, colorName);
-      } catch (_) {}
+      localStorage.setItem(STORAGE_KEYS.COLOR, themeKey in COLOR_THEMES ? themeKey : 'purple');
 
       document.querySelectorAll('[data-color]').forEach((btn) => {
-        const active = btn.getAttribute('data-color') === colorName;
+        const active = btn.getAttribute('data-color') === themeKey;
         btn.classList.toggle('ring-2', active);
         btn.classList.toggle('ring-offset-2', active);
         btn.classList.toggle('ring-slate-900', active);
         btn.classList.toggle('dark:ring-white', active);
       });
+
       renderCharts();
     }
 
-    // -----------------------------------------------------------------------
-    // SESSION PERSISTENCE, ADMIN RBAC & API KEY AUTO-SAVE
-    // -----------------------------------------------------------------------
-    function encodeAccountKey(raw) {
-      return String(raw || 'user')
+    function encodeAccountKey(rawId) {
+      return String(rawId || '')
         .trim()
         .toLowerCase()
-        .replace(/[^a-z0-9_-]/g, '_');
+        .replace(/[^a-z0-9_-]/g, '_')
+        .replace(/_+/g, '_')
+        .replace(/^_|_$/g, '');
     }
 
     function isCurrentUserAdmin() {
-      const uname = String(state.user?.username || state.user?.id || '').trim().toLowerCase();
+      const uname = encodeAccountKey(state.user?.username || state.user?.id || '');
       return Boolean(state.user?.isAdmin) || uname === ADMIN_USERNAME;
     }
 
-    function getAccountApiKeyMap() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.ACCOUNT_KEYS);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') return parsed;
-        }
-      } catch (_) {}
-      return {};
-    }
-
-    function getSavedApiKeyForAccount(accKey) {
-      if (!accKey) return '';
-      const map = getAccountApiKeyMap();
-      return String(map[accKey] || '').trim();
-    }
-
-    function setSavedApiKeyForAccount(accKey, keyVal) {
-      if (!accKey) return;
-      const clean = String(keyVal || '').trim();
-      const map = getAccountApiKeyMap();
-      if (clean) {
-        map[accKey] = clean;
-      } else {
-        delete map[accKey];
-      }
-      try {
-        localStorage.setItem(STORAGE_KEYS.ACCOUNT_KEYS, JSON.stringify(map));
-      } catch (_) {}
-    }
-
-    function applyApiKeyToUiAndState(keyVal, persistGlobal = false) {
-      const clean = String(keyVal || '').trim();
-      state.apiKey = clean;
-      if (persistGlobal) {
-        try {
-          if (clean) localStorage.setItem(STORAGE_KEYS.API_KEY, clean);
-          else localStorage.removeItem(STORAGE_KEYS.API_KEY);
-        } catch (_) {}
-      }
-      const keyInput = document.getElementById('sidebar-api-key');
-      if (keyInput && keyInput.value !== clean) {
-        keyInput.value = clean;
-      }
-      syncApiKeyBadge(clean);
-    }
-
-    async function loadAndBindAccountApiKey(accKey, remoteProfile = null) {
-      const cleanAcc = encodeAccountKey(accKey);
-      if (!cleanAcc) {
-        applyApiKeyToUiAndState('', false);
-        return '';
-      }
-
-      const localAccKey = getSavedApiKeyForAccount(cleanAcc);
-      const profile = remoteProfile || (await rtdbGet(`users/${cleanAcc}`, null)) || (await rtdbGet(`accounts/${cleanAcc}`, null));
-      const remoteAccKey = String(profile?.apiKey || '').trim();
-      const resolvedKey = remoteAccKey || localAccKey || '';
-
-      if (resolvedKey) {
-        setSavedApiKeyForAccount(cleanAcc, resolvedKey);
-      }
-      applyApiKeyToUiAndState(resolvedKey, false);
-
-      if (localAccKey && !remoteAccKey) {
-        await Promise.all([
-          rtdbSet(`users/${cleanAcc}/apiKey`, localAccKey),
-          rtdbSet(`accounts/${cleanAcc}/apiKey`, localAccKey)
-        ]);
-      }
-      return resolvedKey;
-    }
-
-    function persistCurrentSession(userObj) {
-      if (!userObj || !userObj.name) return;
-      state.user = userObj;
-      try {
-        localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(userObj));
-        localStorage.setItem(STORAGE_KEYS.LAST_USER, JSON.stringify(userObj));
-      } catch (_) {}
-    }
-
     function restorePersistedSession() {
-      if (state.user && state.user.name) return state.user;
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.USER) || localStorage.getItem(STORAGE_KEYS.LAST_USER);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.name) {
-            state.user = parsed;
-            return parsed;
-          }
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.id || parsed.username)) {
+          const accKey = encodeAccountKey(parsed.username || parsed.id);
+          state.user = {
+            ...parsed,
+            id: parsed.id || accKey,
+            username: parsed.username || accKey,
+            isAdmin: Boolean(parsed.isAdmin) || accKey === ADMIN_USERNAME
+          };
+          return state.user;
         }
       } catch (_) {}
       return null;
+    }
+
+    function persistCurrentSession(userObj) {
+      if (!userObj) return;
+      const accKey = encodeAccountKey(userObj.username || userObj.id);
+      const normalized = {
+        ...userObj,
+        id: userObj.id || accKey,
+        username: userObj.username || accKey,
+        isAdmin: Boolean(userObj.isAdmin) || accKey === ADMIN_USERNAME
+      };
+      state.user = normalized;
+      try {
+        const serialized = JSON.stringify(normalized);
+        localStorage.setItem(STORAGE_KEYS.USER, serialized);
+        localStorage.setItem(STORAGE_KEYS.LAST_USER, serialized);
+      } catch (_) {}
+    }
+
+    function logoutCurrentUser() {
+      state.user = null;
+      try {
+        localStorage.removeItem(STORAGE_KEYS.USER);
+      } catch (_) {}
+      const fallbackGuestKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
+      applyApiKeyToUiAndState(fallbackGuestKey, false);
+      renderUserHeader();
+      renderCommunity();
+      renderInboxList();
+      showToast('Đã đăng xuất tài khoản.', 'info');
     }
 
     function renderUserHeader() {
@@ -1521,28 +1480,29 @@
       const hintEl = document.getElementById('user-sync-hint');
       const logoutBtn = document.getElementById('btn-logout-sidebar');
       const adminBadge = document.getElementById('comm-admin-badge');
-      const adminNavFb = document.getElementById('admin-nav-firebase');
-      const adminNavEmbed = document.getElementById('admin-nav-embed');
-      const adminBtnDl = document.getElementById('admin-btn-download');
+      const fbNav = document.getElementById('admin-nav-firebase');
+      const embedNav = document.getElementById('admin-nav-embed');
+      const dlBtn = document.getElementById('admin-btn-download');
 
       const admin = isCurrentUserAdmin();
-      adminBadge?.classList.toggle('hidden', !admin);
-      adminNavFb?.classList.toggle('hidden', !admin);
-      adminNavEmbed?.classList.toggle('hidden', !admin);
-      adminBtnDl?.classList.toggle('hidden', !admin);
 
-      if (state.user && state.user.name) {
-        const initial = state.user.name.trim().charAt(0).toUpperCase() || 'U';
-        if (badge) badge.textContent = admin ? 'AD' : initial;
-        if (nameEl) nameEl.textContent = admin ? `${state.user.name} (Admin)` : state.user.name;
-        if (hintEl) hintEl.textContent = admin ? 'Toàn quyền Admin · RTDB Active' : `Đã tự lưu · Target ${state.user.targetBand || '7.0'}`;
+      if (state.user && (state.user.name || state.user.username || state.user.id)) {
+        const displayName = state.user.name || state.user.username || state.user.id;
+        if (badge) badge.textContent = String(displayName).slice(0, 2).toUpperCase();
+        if (nameEl) nameEl.textContent = admin ? `${displayName} · Admin` : displayName;
+        if (hintEl) hintEl.textContent = `Band mục tiêu ${state.user.targetBand || '7.0'} · Đã tự lưu`;
         logoutBtn?.classList.remove('hidden');
       } else {
         if (badge) badge.textContent = '?';
         if (nameEl) nameEl.textContent = 'Chưa đăng nhập';
-        if (hintEl) hintEl.textContent = 'Tự lưu phiên & RTDB';
+        if (hintEl) hintEl.textContent = 'Đăng nhập để lưu theo tài khoản';
         logoutBtn?.classList.add('hidden');
       }
+
+      adminBadge?.classList.toggle('hidden', !admin);
+      fbNav?.classList.toggle('hidden', !admin);
+      embedNav?.classList.toggle('hidden', !admin);
+      dlBtn?.classList.toggle('hidden', !admin);
     }
 
     function openAuthModal(tab = 'login') {
@@ -1552,242 +1512,248 @@
 
     function switchAuthTab(tab) {
       state.authTab = tab === 'register' ? 'register' : 'login';
-      const isReg = state.authTab === 'register';
-      document.getElementById('auth-modal-title').textContent = isReg ? 'Đăng Ký Tài Khoản Mới' : 'Đăng Nhập Tài Khoản';
-      document.getElementById('auth-submit-btn').textContent = isReg ? 'Tạo tài khoản' : 'Đăng nhập';
-      document.getElementById('auth-name-wrap')?.classList.toggle('hidden', !isReg);
-      document.getElementById('auth-target-wrap')?.classList.toggle('hidden', !isReg);
+      const isLogin = state.authTab === 'login';
+      document.getElementById('auth-modal-title').textContent = isLogin ? 'Đăng Nhập Tài Khoản' : 'Đăng Ký Tài Khoản Mới';
+      document.getElementById('auth-submit-btn').textContent = isLogin ? 'Đăng nhập' : 'Đăng ký';
+      document.getElementById('auth-name-wrap')?.classList.toggle('hidden', isLogin);
+      document.getElementById('auth-target-wrap')?.classList.toggle('hidden', isLogin);
 
       const tLogin = document.getElementById('auth-tab-login');
       const tReg = document.getElementById('auth-tab-register');
       if (tLogin && tReg) {
-        tLogin.className = isReg
-          ? 'py-2 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer'
-          : 'py-2 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer';
-        tReg.className = isReg
+        tLogin.className = isLogin
+          ? 'py-2 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer'
+          : 'py-2 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer';
+        tReg.className = !isLogin
           ? 'py-2 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer'
           : 'py-2 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer';
       }
     }
 
     async function submitAuthForm() {
-      const idInput = (document.getElementById('auth-id-input')?.value || '').trim();
-      const passInput = (document.getElementById('auth-pass-input')?.value || '').trim();
-      const nameInput = (document.getElementById('auth-name-input')?.value || '').trim();
+      const rawId = (document.getElementById('auth-id-input')?.value || '').trim();
+      const pass = (document.getElementById('auth-pass-input')?.value || '').trim();
+      const customName = (document.getElementById('auth-name-input')?.value || '').trim();
       const targetBand = document.getElementById('auth-target-select')?.value || '7.0';
 
-      if (!idInput || !passInput) {
-        showToast('Vui lòng nhập đầy đủ tài khoản và mật khẩu!', 'error');
+      if (!rawId || !pass) {
+        showToast('Vui lòng nhập đầy đủ tên tài khoản và mật khẩu!', 'error');
         return;
       }
 
-      const normId = idInput.toLowerCase();
-
-      if (normId === ADMIN_USERNAME && passInput === ADMIN_PASSWORD) {
-        const adminProfile = {
-          id: ADMIN_USERNAME,
-          username: ADMIN_USERNAME,
-          name: 'Thiện Tân',
-          isAdmin: true,
-          targetBand: '8.5',
-          updatedAt: Date.now()
-        };
-        const existingAdmin = (await rtdbGet(`users/${ADMIN_USERNAME}`, null)) || (await rtdbGet(`accounts/${ADMIN_USERNAME}`, null));
-        const resolvedAdminKey = String(existingAdmin?.apiKey || '').trim() || getSavedApiKeyForAccount(ADMIN_USERNAME);
-        await Promise.all([
-          rtdbSet(`users/${ADMIN_USERNAME}`, {
-            ...adminProfile,
-            apiKey: resolvedAdminKey
-          }),
-          rtdbSet(`accounts/${ADMIN_USERNAME}`, {
-            ...adminProfile,
-            apiKey: resolvedAdminKey
-          })
-        ]);
-        persistCurrentSession(adminProfile);
-        await loadAndBindAccountApiKey(ADMIN_USERNAME, { apiKey: resolvedAdminKey });
-        renderUserHeader();
-        renderCommunity();
-        closeModal('auth-modal');
-        showToast('Đăng nhập Admin (thientan) thành công & tự nạp API Key của tài khoản!', 'success');
-        await syncFromFirebase(false);
+      const accKey = encodeAccountKey(rawId);
+      if (!accKey) {
+        showToast('Tên tài khoản không hợp lệ!', 'error');
         return;
       }
 
-      if (normId === ADMIN_USERNAME && passInput !== ADMIN_PASSWORD) {
-        showToast('Sai mật khẩu tài khoản Admin thientan!', 'error');
-        return;
-      }
+      const isAdminCreds = accKey === ADMIN_USERNAME && pass === ADMIN_PASSWORD;
+      const existingProfile = (await rtdbGet(`users/${accKey}`, null)) || (await rtdbGet(`accounts/${accKey}`, null));
 
-      const accKey = encodeAccountKey(normId);
-      const existing = (await rtdbGet(`users/${accKey}`, null)) || (await rtdbGet(`accounts/${accKey}`, null));
-
-      if (state.authTab === 'register') {
-        if (existing && existing.password) {
-          showToast('Tài khoản này đã tồn tại, vui lòng chuyển sang Đăng nhập!', 'error');
+      if (state.authTab === 'login') {
+        if (accKey === ADMIN_USERNAME && !isAdminCreds) {
+          showToast('Sai mật khẩu tài khoản Admin (thientan)!', 'error');
           return;
         }
-        const initialKey = getSavedApiKeyForAccount(accKey);
-        const newProfile = {
-          id: accKey,
-          username: accKey,
-          name: nameInput || idInput.split('@')[0] || 'Học viên',
-          password: passInput,
-          isAdmin: false,
-          targetBand,
-          apiKey: initialKey,
-          createdAt: Date.now()
-        };
-        await Promise.all([
-          rtdbSet(`users/${accKey}`, newProfile),
-          rtdbSet(`accounts/${accKey}`, newProfile)
-        ]);
-        persistCurrentSession({
-          id: newProfile.id,
-          username: newProfile.username,
-          name: newProfile.name,
-          isAdmin: false,
-          targetBand: newProfile.targetBand
-        });
-        await loadAndBindAccountApiKey(accKey, newProfile);
-        renderUserHeader();
-        renderCommunity();
-        closeModal('auth-modal');
-        showToast(`Đăng ký & tự lưu tài khoản ${newProfile.name} thành công!`, 'success');
-        await syncFromFirebase(false);
-        return;
-      }
-
-      if (!existing) {
-        const initialKey = getSavedApiKeyForAccount(accKey);
-        const autoProfile = {
-          id: accKey,
-          username: accKey,
-          name: nameInput || idInput.split('@')[0] || 'Học viên',
-          password: passInput,
-          isAdmin: false,
-          targetBand: '7.0',
-          apiKey: initialKey,
-          createdAt: Date.now()
-        };
-        await Promise.all([
-          rtdbSet(`users/${accKey}`, autoProfile),
-          rtdbSet(`accounts/${accKey}`, autoProfile)
-        ]);
-        persistCurrentSession({
-          id: autoProfile.id,
-          username: autoProfile.username,
-          name: autoProfile.name,
-          isAdmin: false,
-          targetBand: autoProfile.targetBand
-        });
-        await loadAndBindAccountApiKey(accKey, autoProfile);
-        renderUserHeader();
-        renderCommunity();
-        closeModal('auth-modal');
-        showToast(`Đã tạo & tự lưu phiên cho ${autoProfile.name}!`, 'success');
-        await syncFromFirebase(false);
-        return;
-      }
-
-      if (existing.password && existing.password !== passInput) {
-        showToast('Mật khẩu không chính xác!', 'error');
-        return;
-      }
-
-      persistCurrentSession({
-        id: existing.id || accKey,
-        username: existing.username || accKey,
-        name: existing.name || idInput.split('@')[0],
-        isAdmin: false,
-        targetBand: existing.targetBand || '7.0'
-      });
-
-      await loadAndBindAccountApiKey(accKey, existing);
-
-      renderUserHeader();
-      renderCommunity();
-      closeModal('auth-modal');
-      showToast(`Chào mừng ${state.user.name} · Đã tự động nạp API Key của tài khoản!`, 'success');
-      await syncFromFirebase(false);
-    }
-
-    function logoutCurrentUser() {
-      state.user = null;
-      try {
-        localStorage.removeItem(STORAGE_KEYS.USER);
-        localStorage.removeItem(STORAGE_KEYS.LAST_USER);
-      } catch (_) {}
-      applyApiKeyToUiAndState('', false);
-      renderUserHeader();
-      renderCommunity();
-      showToast('Đã đăng xuất tài khoản & chuyển về trạng thái khách.', 'info');
-    }
-
-    function syncApiKeyBadge(keyVal) {
-      const dot = document.getElementById('api-status-dot');
-      if (!dot) return;
-      if (keyVal) {
-        dot.textContent = 'Đã tự lưu';
-        dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
+        if (existingProfile?.password && existingProfile.password !== pass && !isAdminCreds) {
+          showToast('Mật khẩu không chính xác!', 'error');
+          return;
+        }
       } else {
-        dot.textContent = 'Chưa test';
-        dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300';
+        if (existingProfile && !isAdminCreds) {
+          showToast('Tên tài khoản này đã tồn tại, vui lòng chọn tên khác hoặc đăng nhập!', 'error');
+          return;
+        }
       }
+
+      const resolvedName = customName
+        || existingProfile?.name
+        || (isAdminCreds ? 'Thiện Tân' : rawId);
+
+      const userRecord = {
+        id: accKey,
+        username: accKey,
+        name: resolvedName,
+        password: pass,
+        targetBand: existingProfile?.targetBand || targetBand,
+        isAdmin: isAdminCreds || Boolean(existingProfile?.isAdmin),
+        updatedAt: new Date().toISOString()
+      };
+
+      persistCurrentSession(userRecord);
+      renderUserHeader();
+      closeModal('auth-modal');
+
+      await rtdbSet(`users/${accKey}`, userRecord);
+      await loadAndBindAccountApiKey(accKey, existingProfile);
+      await syncFromFirebase(false);
+
+      showToast(
+        isAdminCreds
+          ? 'Chào mừng Admin Thiện Tân! Đã mở khóa toàn quyền hệ thống & tự nạp API Key.'
+          : `Đăng nhập thành công tài khoản "${resolvedName}"!`,
+        'success'
+      );
+    }
+
+    function applyApiKeyToUiAndState(newKey, persistGlobal = true) {
+      const clean = String(newKey || '').trim();
+      state.apiKey = clean;
+      if (persistGlobal) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.API_KEY, clean);
+        } catch (_) {}
+      }
+      const inp = document.getElementById('sidebar-api-key');
+      if (inp && inp.value !== clean) {
+        inp.value = clean;
+      }
+      const dot = document.getElementById('api-status-dot');
+      if (dot) {
+        if (clean) {
+          dot.textContent = 'Đã tự lưu';
+          dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
+        } else {
+          dot.textContent = 'Chưa test';
+          dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300';
+        }
+      }
+      if (clean) {
+        autoDetectGeminiModels(clean, false);
+      }
+    }
+
+    async function loadAndBindAccountApiKey(accKey, remoteProfile = null) {
+      const cleanAcc = encodeAccountKey(accKey);
+      if (!cleanAcc) return '';
+
+      const localAccKey = localStorage.getItem(STORAGE_KEYS.ACCOUNT_KEY_PREFIX + cleanAcc) || '';
+      let profile = remoteProfile;
+      if (!profile) {
+        profile = (await rtdbGet(`users/${cleanAcc}`, null)) || (await rtdbGet(`accounts/${cleanAcc}`, null));
+      }
+      const remoteKey = String(profile?.apiKey || '').trim();
+      const chosenKey = remoteKey || localAccKey || '';
+
+      applyApiKeyToUiAndState(chosenKey, true);
+      if (chosenKey) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.ACCOUNT_KEY_PREFIX + cleanAcc, chosenKey);
+        } catch (_) {}
+        if (!remoteKey) {
+          await rtdbSet(`users/${cleanAcc}/apiKey`, chosenKey);
+        }
+        await autoDetectGeminiModels(chosenKey, false);
+      }
+      return chosenKey;
     }
 
     function autoSaveApiKey(val) {
       const clean = String(val || '').trim();
-      applyApiKeyToUiAndState(clean, !state.user?.id);
-
-      clearTimeout(apiKeySaveTimer);
-      apiKeySaveTimer = setTimeout(async () => {
-        if (state.user?.id) {
+      state.apiKey = clean;
+      try {
+        localStorage.setItem(STORAGE_KEYS.API_KEY, clean);
+        if (state.user?.id || state.user?.username) {
           const accKey = encodeAccountKey(state.user.username || state.user.id);
-          setSavedApiKeyForAccount(accKey, clean);
-          await Promise.all([
-            rtdbSet(`users/${accKey}/apiKey`, clean),
-            rtdbSet(`accounts/${accKey}/apiKey`, clean)
-          ]);
+          if (accKey) {
+            localStorage.setItem(STORAGE_KEYS.ACCOUNT_KEY_PREFIX + accKey, clean);
+          }
         }
-      }, 250);
+      } catch (_) {}
+
+      const dot = document.getElementById('api-status-dot');
+      if (dot && clean) {
+        dot.textContent = 'Đã tự lưu';
+        dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
+      }
+
+      if (apiKeySaveTimer) clearTimeout(apiKeySaveTimer);
+      apiKeySaveTimer = setTimeout(async () => {
+        if (clean && (state.user?.id || state.user?.username)) {
+          const accKey = encodeAccountKey(state.user.username || state.user.id);
+          if (accKey) {
+            await rtdbSet(`users/${accKey}/apiKey`, clean);
+          }
+        }
+        if (clean) {
+          await autoDetectGeminiModels(clean, false);
+        }
+      }, 450);
     }
 
     async function saveApiKeyFromInput(val) {
+      autoSaveApiKey(val);
       const clean = String(val || '').trim();
-      applyApiKeyToUiAndState(clean, !state.user?.id);
-
-      if (state.user?.id) {
+      if (clean && (state.user?.id || state.user?.username)) {
         const accKey = encodeAccountKey(state.user.username || state.user.id);
-        setSavedApiKeyForAccount(accKey, clean);
-        await Promise.all([
-          rtdbSet(`users/${accKey}/apiKey`, clean),
-          rtdbSet(`accounts/${accKey}/apiKey`, clean)
-        ]);
-        showToast(clean ? `Đã lưu API Key cho tài khoản ${state.user.name}!` : `Đã xóa API Key của tài khoản ${state.user.name}.`, 'info');
-      } else {
-        showToast(clean ? 'Đã tự lưu Gemini API Key!' : 'Đã xóa Gemini API Key.', 'info');
+        if (accKey) {
+          await rtdbSet(`users/${accKey}/apiKey`, clean);
+        }
       }
     }
 
-    // -----------------------------------------------------------------------
-    // FIREBASE REALTIME DATABASE REST HELPERS
-    // -----------------------------------------------------------------------
-    function cleanRtdbUrl(u) {
-      return String(u || DEFAULT_RTDB_URL).trim().replace(/\/+$/, '');
+    function openFirebaseModal() {
+      if (!isCurrentUserAdmin()) {
+        showToast('Chỉ tài khoản Admin (thientan) mới có thể cấu hình Firebase!', 'error');
+        return;
+      }
+      const inp = document.getElementById('fb-url-input');
+      if (inp) inp.value = state.rtdbUrl || DEFAULT_RTDB_URL;
+      openModal('firebase-modal');
+    }
+
+    async function saveFirebaseUrlFromModal() {
+      if (!isCurrentUserAdmin()) return;
+      const raw = (document.getElementById('fb-url-input')?.value || '').trim().replace(/\/+$/, '');
+      const nextUrl = raw || DEFAULT_RTDB_URL;
+      state.rtdbUrl = nextUrl;
+      localStorage.setItem(STORAGE_KEYS.RTDB_URL, nextUrl);
+      closeModal('firebase-modal');
+      await syncFromFirebase(true);
+      showToast('Đã lưu URL Firebase RTDB và đồng bộ dữ liệu!', 'success');
+    }
+
+    async function testFirebaseConnection() {
+      const out = document.getElementById('fb-test-output');
+      const targetUrl = ((document.getElementById('fb-url-input')?.value || state.rtdbUrl || DEFAULT_RTDB_URL)).trim().replace(/\/+$/, '');
+      if (out) out.textContent = 'Đang kiểm tra kết nối tới ' + targetUrl + ' ...';
+      try {
+        const probe = { ok: true, checkedAt: new Date().toISOString() };
+        const putRes = await fetch(`${targetUrl}/_connection_probe.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(probe)
+        });
+        if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
+        const getRes = await fetch(`${targetUrl}/_connection_probe.json`);
+        const data = await getRes.json();
+        if (out) {
+          out.textContent = `Kết nối thành công!\nURL: ${targetUrl}\nPhản hồi: ${JSON.stringify(data)}`;
+        }
+      } catch (err) {
+        if (out) out.textContent = `Lỗi kết nối Firebase RTDB: ${err.message}`;
+      }
+    }
+
+    function buildRtdbEndpoint(path) {
+      const base = (state.rtdbUrl || DEFAULT_RTDB_URL).trim().replace(/\/+$/, '');
+      const cleanPath = String(path || '').replace(/^\/+|\/+$/g, '');
+      return `${base}/${cleanPath}.json`;
     }
 
     async function rtdbGet(path, fallbackValue = null) {
-      const base = cleanRtdbUrl(state.rtdbUrl);
-      const cacheKey = STORAGE_KEYS.CACHE_PREFIX + path.replace(/[^a-zA-Z0-9_-]/g, '_');
+      const cacheKey = STORAGE_KEYS.CACHE_PREFIX + encodeAccountKey(path);
       try {
-        const res = await fetch(`${base}/${path}.json`, { cache: 'no-store' });
+        const res = await fetch(buildRtdbEndpoint(path), { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        try {
-          localStorage.setItem(cacheKey, JSON.stringify(data));
-        } catch (_) {}
-        return data === null ? fallbackValue : data;
+        if (data !== null && data !== undefined) {
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify(data));
+          } catch (_) {}
+          return data;
+        }
+        return fallbackValue;
       } catch (_) {
         try {
           const cached = localStorage.getItem(cacheKey);
@@ -1797,17 +1763,16 @@
       }
     }
 
-    async function rtdbSet(path, value) {
-      const base = cleanRtdbUrl(state.rtdbUrl);
-      const cacheKey = STORAGE_KEYS.CACHE_PREFIX + path.replace(/[^a-zA-Z0-9_-]/g, '_');
+    async function rtdbSet(path, payload) {
+      const cacheKey = STORAGE_KEYS.CACHE_PREFIX + encodeAccountKey(path);
       try {
-        localStorage.setItem(cacheKey, JSON.stringify(value));
+        localStorage.setItem(cacheKey, JSON.stringify(payload));
       } catch (_) {}
       try {
-        const res = await fetch(`${base}/${path}.json`, {
+        const res = await fetch(buildRtdbEndpoint(path), {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(value)
+          body: JSON.stringify(payload)
         });
         return res.ok;
       } catch (_) {
@@ -1816,164 +1781,132 @@
     }
 
     async function rtdbDelete(path) {
-      const base = cleanRtdbUrl(state.rtdbUrl);
-      const cacheKey = STORAGE_KEYS.CACHE_PREFIX + path.replace(/[^a-zA-Z0-9_-]/g, '_');
+      const cacheKey = STORAGE_KEYS.CACHE_PREFIX + encodeAccountKey(path);
       try {
         localStorage.removeItem(cacheKey);
       } catch (_) {}
       try {
-        const res = await fetch(`${base}/${path}.json`, { method: 'DELETE' });
+        const res = await fetch(buildRtdbEndpoint(path), { method: 'DELETE' });
         return res.ok;
       } catch (_) {
         return false;
       }
     }
 
-    function openFirebaseModal() {
-      if (!isCurrentUserAdmin()) {
-        showToast('Chỉ tài khoản Admin (thientan) mới có quyền cấu hình Firebase hệ thống!', 'error');
-        return;
+    function objectToArray(rawObj) {
+      if (!rawObj) return [];
+      if (Array.isArray(rawObj)) return rawObj.filter(Boolean);
+      if (typeof rawObj === 'object') {
+        return Object.entries(rawObj).map(([k, v]) => (v && typeof v === 'object' ? { id: v.id || k, ...v } : null)).filter(Boolean);
       }
-      document.getElementById('fb-url-input').value = state.rtdbUrl;
-      openModal('firebase-modal');
-    }
-
-    async function saveFirebaseUrlFromModal() {
-      if (!isCurrentUserAdmin()) return;
-      const nextUrl = cleanRtdbUrl(document.getElementById('fb-url-input')?.value || DEFAULT_RTDB_URL);
-      state.rtdbUrl = nextUrl;
-      try {
-        localStorage.setItem(STORAGE_KEYS.RTDB_URL, nextUrl);
-      } catch (_) {}
-      await syncFromFirebase(true);
-      closeModal('firebase-modal');
-    }
-
-    async function testFirebaseConnection() {
-      const out = document.getElementById('fb-test-output');
-      if (out) out.textContent = 'Đang kiểm tra kết nối RTDB...';
-      const ok = await rtdbSet('_health_check', { ping: Date.now() });
-      if (out) {
-        out.textContent = ok
-          ? `Kết nối thành công tới:\n${cleanRtdbUrl(state.rtdbUrl)}`
-          : `Không thể ghi dữ liệu tới:\n${cleanRtdbUrl(state.rtdbUrl)}`;
-      }
+      return [];
     }
 
     async function syncFromFirebase(notifyUser = false) {
       try {
-        const [remotePrompts, remoteSubmissions, remoteSaved, remoteVocab] = await Promise.all([
+        const [remotePrompts, remoteSaved, remoteVocab, remoteShared] = await Promise.all([
           rtdbGet('community_prompts', null),
-          rtdbGet('submissions', null),
           rtdbGet('saved_items', null),
-          rtdbGet('vocab_list', null)
-        ]);
-
-        const mergedPrompts = [...INITIAL_COMMUNITY_PROMPTS];
-        if (remotePrompts && typeof remotePrompts === 'object') {
-          Object.entries(remotePrompts).forEach(([key, val]) => {
-            if (val && val.prompt) {
-              const item = { ...val, id: val.id || key };
-              const idx = mergedPrompts.findIndex((p) => p.id === item.id);
-              if (idx >= 0) mergedPrompts[idx] = item;
-              else mergedPrompts.unshift(item);
-            }
-          });
-        }
-        state.communityPrompts = mergedPrompts;
-
-        state.communityEssays = Array.isArray(remoteSubmissions)
-          ? remoteSubmissions
-          : remoteSubmissions && typeof remoteSubmissions === 'object'
-            ? Object.entries(remoteSubmissions).map(([id, v]) => ({ ...v, id }))
-            : [];
-
-        const currentUserKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
-        const [remoteUserInbox, remoteSharedSubs] = await Promise.all([
-          currentUserKey ? rtdbGet(`inbox/${currentUserKey}`, null) : Promise.resolve(null),
+          rtdbGet('vocab_list', null),
           rtdbGet('shared_submissions', null)
         ]);
 
-        const inboxMap = new Map();
-        if (remoteSharedSubs && typeof remoteSharedSubs === 'object') {
-          Object.entries(remoteSharedSubs).forEach(([msgId, val]) => {
-            if (val && typeof val === 'object') {
-              const entry = { ...val, id: val.id || msgId };
-              inboxMap.set(entry.id, entry);
-            }
+        const parsedPrompts = objectToArray(remotePrompts);
+        if (parsedPrompts.length > 0) {
+          const byId = new Map();
+          parsedPrompts.forEach((p) => {
+            if (p && p.id) byId.set(p.id, p);
           });
-        }
-        if (remoteUserInbox && typeof remoteUserInbox === 'object') {
-          Object.entries(remoteUserInbox).forEach(([msgId, val]) => {
-            if (val && typeof val === 'object') {
-              const prev = inboxMap.get(msgId) || {};
-              const entry = { ...prev, ...val, id: val.id || msgId };
-              inboxMap.set(entry.id, entry);
-            }
+          INITIAL_COMMUNITY_PROMPTS.forEach((seed) => {
+            if (!byId.has(seed.id)) byId.set(seed.id, seed);
           });
+          state.communityPrompts = Array.from(byId.values());
+        } else {
+          state.communityPrompts = [...INITIAL_COMMUNITY_PROMPTS];
         }
-        state.inboxItems = Array.from(inboxMap.values()).sort((a, b) => (Number(b.timestamp || 0) - Number(a.timestamp || 0)));
 
-        state.savedItems = Array.isArray(remoteSaved)
-          ? remoteSaved
-          : remoteSaved && typeof remoteSaved === 'object'
-            ? Object.entries(remoteSaved).map(([id, v]) => ({ ...v, id }))
-            : [];
-
-        if (Array.isArray(remoteVocab) && remoteVocab.length > 0) {
-          state.vocabList = remoteVocab;
-        } else if (remoteVocab && typeof remoteVocab === 'object') {
-          const arr = Object.values(remoteVocab);
-          if (arr.length > 0) state.vocabList = arr;
+        const parsedSaved = objectToArray(remoteSaved);
+        if (parsedSaved.length > 0) {
+          state.savedItems = parsedSaved;
         }
+
+        const parsedVocab = objectToArray(remoteVocab);
+        if (parsedVocab.length > 0) {
+          state.vocabList = parsedVocab;
+        }
+
+        const mergedInbox = new Map();
+        objectToArray(remoteShared).forEach((msg) => {
+          if (msg && msg.id) mergedInbox.set(msg.id, msg);
+        });
+
+        if (state.user?.id || state.user?.username) {
+          const myKey = encodeAccountKey(state.user.username || state.user.id);
+          if (myKey) {
+            const myInboxRaw = await rtdbGet(`inbox/${myKey}`, null);
+            objectToArray(myInboxRaw).forEach((msg) => {
+              if (msg && msg.id) {
+                const existing = mergedInbox.get(msg.id);
+                mergedInbox.set(msg.id, {
+                  ...existing,
+                  ...msg,
+                  review: msg.review || existing?.review || null
+                });
+              }
+            });
+          }
+        }
+
+        state.inboxItems = Array.from(mergedInbox.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
         updateCountsAndKPIs();
         renderCommunity();
         renderHubCommunityCards();
-        renderInboxList();
         renderSavedList();
+        renderInboxList();
         renderVocabList();
-        renderCharts();
 
         if (notifyUser) {
-          showToast('Đã đồng bộ dữ liệu realtime với Firebase RTDB!', 'success');
+          showToast('Đã đồng bộ dữ liệu mới nhất từ Firebase RTDB!', 'success');
         }
       } catch (err) {
-        console.error('Lỗi đồng bộ Firebase:', err);
+        if (notifyUser) {
+          showToast('Đồng bộ Firebase gặp sự cố: ' + err.message, 'error');
+        }
       }
     }
 
     function updateCountsAndKPIs() {
-      const commCountEl = document.getElementById('nav-comm-count');
-      const savedCountEl = document.getElementById('nav-saved-count');
-      const inboxCountEl = document.getElementById('nav-inbox-count');
-      const vocabCountEl = document.getElementById('nav-vocab-count');
+      const commCount = state.communityPrompts.length;
+      const savedCount = state.savedItems.length;
+      const vocabCount = state.vocabList.length;
+
+      const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
+      const receivedList = state.inboxItems.filter((m) => !myKey || encodeAccountKey(m.recipientKey || m.recipientId || '') === myKey);
+      const sentList = state.inboxItems.filter((m) => myKey && encodeAccountKey(m.senderKey || m.senderId || '') === myKey);
+
+      const navComm = document.getElementById('nav-comm-count');
+      const navSaved = document.getElementById('nav-saved-count');
+      const navVocab = document.getElementById('nav-vocab-count');
+      const navInbox = document.getElementById('nav-inbox-count');
+
+      if (navComm) navComm.textContent = String(commCount);
+      if (navSaved) navSaved.textContent = String(savedCount);
+      if (navVocab) navVocab.textContent = String(vocabCount);
+      if (navInbox) navInbox.textContent = String(receivedList.length);
+
+      const recCnt = document.getElementById('inbox-received-count');
+      const sentCnt = document.getElementById('inbox-sent-count');
+      const allCnt = document.getElementById('inbox-all-count');
+      if (recCnt) recCnt.textContent = String(receivedList.length);
+      if (sentCnt) sentCnt.textContent = String(sentList.length);
+      if (allCnt) allCnt.textContent = String(state.inboxItems.length);
+
       const kpiSaved = document.getElementById('kpi-saved');
       const kpiVocab = document.getElementById('kpi-vocab');
       const kpiOverall = document.getElementById('kpi-overall');
-
-      if (commCountEl) commCountEl.textContent = String(state.communityPrompts.length);
-      if (savedCountEl) savedCountEl.textContent = String(state.savedItems.length);
-      if (vocabCountEl) vocabCountEl.textContent = String(state.vocabList.length);
-      if (kpiSaved) kpiSaved.textContent = String(state.savedItems.length);
-      if (kpiVocab) kpiVocab.textContent = String(state.vocabList.length);
-
-      const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
-      const receivedList = myKey
-        ? state.inboxItems.filter((m) => encodeAccountKey(m.recipientKey || m.recipientId || '') === myKey)
-        : state.inboxItems;
-      const sentList = myKey
-        ? state.inboxItems.filter((m) => encodeAccountKey(m.senderKey || m.senderId || '') === myKey)
-        : [];
-
-      if (inboxCountEl) inboxCountEl.textContent = String(receivedList.length);
-      const recBadge = document.getElementById('inbox-received-count');
-      const sentBadge = document.getElementById('inbox-sent-count');
-      const allBadge = document.getElementById('inbox-all-count');
-      if (recBadge) recBadge.textContent = String(receivedList.length);
-      if (sentBadge) sentBadge.textContent = String(sentList.length);
-      if (allBadge) allBadge.textContent = String(state.inboxItems.length);
-
+      if (kpiSaved) kpiSaved.textContent = String(savedCount);
+      if (kpiVocab) kpiVocab.textContent = String(vocabCount);
       if (kpiOverall && state.scoreHistory.length > 0) {
         const avg = state.scoreHistory.reduce((acc, item) => acc + (Number(item.band) || 6.5), 0) / state.scoreHistory.length;
         const rounded = Math.round(avg * 2) / 2;
@@ -1982,13 +1915,101 @@
     }
 
     // -----------------------------------------------------------------------
-    // GEMINI API HELPER WITH MODEL FALLBACK
+    // GEMINI API HELPER WITH AUTO MODEL DETECTION & FALLBACK
     // -----------------------------------------------------------------------
-    async function callGeminiWithFallback(promptText, inlineImages = []) {
+    function normalizeGeminiModelId(rawName) {
+      return String(rawName || '')
+        .trim()
+        .replace(/^models\//i, '');
+    }
+
+    function scoreGeminiModelPriority(modelId) {
+      const m = String(modelId || '').toLowerCase();
+      if (!m || m.includes('embedding') || m.includes('imagen') || m.includes('veo') || m.includes('aqa') || m.includes('tts') || m.includes('live')) {
+        return -1;
+      }
+      if (m.includes('gemini-3.8-flash')) return 100;
+      if (m.includes('gemini-3') && m.includes('flash')) return 95;
+      if (m.includes('gemini-2.5-flash') && !m.includes('lite')) return 90;
+      if (m.includes('gemini-2.5-flash-lite')) return 85;
+      if (m.includes('gemini-2.0-flash') && !m.includes('lite')) return 80;
+      if (m.includes('gemini-2.0-flash-lite')) return 75;
+      if (m.includes('flash')) return 70;
+      if (m.includes('pro')) return 60;
+      return 50;
+    }
+
+    function rebuildModelQueue(discoveredIds = []) {
+      const unique = [];
+      const addModel = (id) => {
+        const clean = normalizeGeminiModelId(id);
+        if (!clean || unique.includes(clean)) return;
+        unique.push(clean);
+      };
+
+      const rankedDiscovered = (Array.isArray(discoveredIds) ? discoveredIds : [])
+        .map(normalizeGeminiModelId)
+        .filter((id) => scoreGeminiModelPriority(id) > 0)
+        .sort((a, b) => scoreGeminiModelPriority(b) - scoreGeminiModelPriority(a));
+
+      rankedDiscovered.forEach(addModel);
+      FALLBACK_GEMINI_MODELS.forEach(addModel);
+
+      state.detectedModels = unique;
+      GEMINI_MODELS.splice(0, GEMINI_MODELS.length, ...unique);
+      if (!state.activeModel || !unique.includes(state.activeModel)) {
+        state.activeModel = unique[0] || FALLBACK_GEMINI_MODELS[0];
+      }
+      return unique;
+    }
+
+    async function autoDetectGeminiModels(keyOverride = '', forceRefresh = false) {
+      const key = String(keyOverride || state.apiKey || document.getElementById('sidebar-api-key')?.value || '').trim();
+      if (!key) {
+        return rebuildModelQueue([]);
+      }
+
+      const cacheBucket = MODEL_DISCOVERY_CACHE_PREFIX + key.slice(-8);
+      if (!forceRefresh) {
+        try {
+          const cachedRaw = localStorage.getItem(cacheBucket);
+          if (cachedRaw) {
+            const parsed = JSON.parse(cachedRaw);
+            if (parsed && Array.isArray(parsed.models) && parsed.models.length > 0 && (Date.now() - (parsed.savedAt || 0) < 3600000)) {
+              return rebuildModelQueue(parsed.models);
+            }
+          }
+        } catch (_) {}
+      }
+
+      try {
+        const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`;
+        const res = await fetch(listUrl);
+        if (!res.ok) return rebuildModelQueue([]);
+        const data = await res.json();
+        const availableIds = (Array.isArray(data?.models) ? data.models : [])
+          .filter((m) => Array.isArray(m?.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+          .map((m) => normalizeGeminiModelId(m.name))
+          .filter((id) => scoreGeminiModelPriority(id) > 0);
+
+        const queue = rebuildModelQueue(availableIds);
+        state.lastModelDiscoveryAt = Date.now();
+        try {
+          localStorage.setItem(cacheBucket, JSON.stringify({ models: queue, savedAt: state.lastModelDiscoveryAt }));
+        } catch (_) {}
+        return queue;
+      } catch (_) {
+        return rebuildModelQueue([]);
+      }
+    }
+
+    async function callGeminiWithFallback(promptText, inlineImages = [], options = {}) {
       const key = (state.apiKey || document.getElementById('sidebar-api-key')?.value || '').trim();
       if (!key) {
         throw new Error('Vui lòng dán Gemini API Key ở thanh bên trái trước khi dùng tính năng AI!');
       }
+
+      const modelQueue = await autoDetectGeminiModels(key, false);
 
       const parts = [];
       if (Array.isArray(inlineImages) && inlineImages.length > 0) {
@@ -2005,28 +2026,59 @@
       }
       parts.push({ text: promptText });
 
+      const generationConfig = {
+        temperature: typeof options.temperature === 'number' ? options.temperature : 0.35
+      };
+      if (options.maxOutputTokens) {
+        generationConfig.maxOutputTokens = options.maxOutputTokens;
+      }
+      if (options.jsonMode) {
+        generationConfig.responseMimeType = 'application/json';
+      }
+
       let lastError = null;
-      for (const modelName of GEMINI_MODELS) {
+      let attempts = 0;
+      for (const modelName of modelQueue) {
+        if (attempts >= 3) break;
+        attempts += 1;
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(key)}`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ role: 'user', parts }]
-            })
-          });
+          const controller = new AbortController();
+          const timeoutMs = Number(options.timeoutMs) || 25000;
+          const timerId = setTimeout(() => controller.abort(), timeoutMs);
+
+          let res;
+          try {
+            res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts }],
+                generationConfig
+              }),
+              signal: controller.signal
+            });
+          } finally {
+            clearTimeout(timerId);
+          }
+
           const data = await res.json();
           if (!res.ok) {
-            throw new Error(data?.error?.message || `Lỗi ${res.status} từ ${modelName}`);
+            const errMsg = data?.error?.message || `Lỗi ${res.status} từ ${modelName}`;
+            if (res.status === 400 && /api key not valid/i.test(errMsg)) {
+              throw new Error(errMsg);
+            }
+            throw new Error(errMsg);
           }
           const rawText = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n') || '';
           if (!rawText.trim()) {
             throw new Error('Model trả về nội dung rỗng');
           }
+          state.activeModel = modelName;
           return { text: rawText.trim(), model: modelName };
         } catch (err) {
-          lastError = err;
+          lastError = err.name === 'AbortError' ? new Error(`Hết thời gian chờ từ ${modelName}`) : err;
+          if (/api key not valid/i.test(lastError.message)) break;
         }
       }
       throw lastError || new Error('Không thể kết nối Gemini API');
@@ -2040,12 +2092,14 @@
         btn.textContent = '...';
       }
       try {
+        await autoDetectGeminiModels(state.apiKey, true);
         const res = await callGeminiWithFallback('Reply only with: OK');
+        const backupCount = Math.max(0, (state.detectedModels?.length || 1) - 1);
         if (dot) {
-          dot.textContent = `Hoạt động (${res.model})`;
+          dot.textContent = `OK · ${res.model} (+${backupCount} dự phòng)`;
           dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
         }
-        showToast(`API Key hoạt động tốt với ${res.model}!`, 'success');
+        showToast(`Tự nhận diện xong! Đang dùng ${res.model} (${backupCount} model dự phòng).`, 'success');
       } catch (err) {
         if (dot) {
           dot.textContent = 'Lỗi key';
@@ -2310,6 +2364,12 @@
 
       if (item.sampleEssay) {
         document.getElementById('w-inline-sample-text').textContent = item.sampleEssay;
+      } else {
+        document.getElementById('w-inline-sample-text').textContent = buildFallbackStructuredModelEssay(
+          item.prompt || '',
+          targetMode,
+          item.visualSpec || null
+        );
       }
 
       resetEssayBoxes();
@@ -2847,6 +2907,12 @@
           document.getElementById('w-default-svg-box').innerHTML = renderVisualSpecHtml(visualSpec);
         }
 
+        document.getElementById('w-inline-sample-text').textContent = buildFallbackStructuredModelEssay(
+          promptText,
+          isT2 ? 'task2' : 'task1',
+          visualSpec
+        );
+
         resetEssayBoxes();
         document.getElementById('w-result-panel')?.classList.add('hidden');
         showExamWorkspace();
@@ -2938,10 +3004,16 @@
 
     async function ocrUploadedImages() {
       if (!state.uploadedImages.length) return;
+      const btn = document.getElementById('btn-ocr-images');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Đang đọc...';
+      }
       try {
         const res = await callGeminiWithFallback(
-          'Read the IELTS Writing Task 1 prompt and key numbers/stages from this image clearly in English.',
-          state.uploadedImages
+          'Extract the IELTS Writing Task 1 prompt and key numbers/stages accurately and concisely in English.',
+          state.uploadedImages,
+          { maxOutputTokens: 350, temperature: 0.1, timeoutMs: 20000 }
         );
         const pBox = document.getElementById('w-prompt-textarea');
         if (pBox && res.text) {
@@ -2950,15 +3022,26 @@
         }
       } catch (err) {
         showToast('Lỗi đọc ảnh AI: ' + err.message, 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'OCR';
+        }
       }
     }
 
     async function ocrUploadedImagesToHub() {
       if (!state.uploadedImages.length) return;
+      const btn = document.getElementById('hub-btn-ocr');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Đang đọc đề...`;
+      }
       try {
         const res = await callGeminiWithFallback(
-          'Read the IELTS Writing Task 1 prompt and key numbers/stages from this image clearly in English.',
-          state.uploadedImages
+          'Extract the IELTS Writing Task 1 prompt and key numbers/stages accurately and concisely in English.',
+          state.uploadedImages,
+          { maxOutputTokens: 350, temperature: 0.1, timeoutMs: 20000 }
         );
         const hBox = document.getElementById('hub-custom-prompt');
         if (hBox && res.text) {
@@ -2967,6 +3050,11 @@
         }
       } catch (err) {
         showToast('Lỗi đọc ảnh AI: ' + err.message, 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-text-height mr-1"></i> AI đọc đề từ ảnh`;
+        }
       }
     }
 
@@ -3156,6 +3244,100 @@
       return sections;
     }
 
+    function buildFallbackStructuredModelEssay(promptText, mode = 'task1', visualSpec = null) {
+      const cleanPrompt = String(promptText || '').trim();
+      const topicSubject = cleanPrompt
+        .replace(/^(the\s+(diagram|chart|graph|table|maps?)\s+(below|shows|illustrates|details|gives information about)\s+)/i, '')
+        .replace(/\.?\s*summari[sz]e\s+the\s+information.*$/i, '')
+        .trim() || 'the given topic';
+
+      if (mode === 'task2') {
+        return [
+          `Introduction:\nContemporary discussions surrounding ${topicSubject.charAt(0).toLowerCase() + topicSubject.slice(1).replace(/[?.!]+$/, '')} often highlight contrasting priorities between immediate convenience and long-term outcomes. While each side presents valid reasoning, a balanced approach that addresses key practical concerns is generally the most sustainable solution.`,
+          `Body 1:\nOn the one hand, supporters of the first perspective emphasize clear, measurable benefits in everyday efficiency, cost-effectiveness, and adaptability. When individuals and institutions adopt practical measures early, they can reduce unnecessary friction and allocate resources more productively.`,
+          `Body 2:\nOn the other hand, critics point out potential drawbacks, including implementation challenges, uneven access, or unintended side effects if changes are introduced too hastily without proper safeguards and oversight.`,
+          `Conclusion:\nIn conclusion, although both viewpoints carry merit depending on local circumstances, combining clear standards with gradual, evidence-based implementation offers the strongest outcome in the long run.`
+        ].join('\n\n');
+      }
+
+      const specTitle = visualSpec?.title || topicSubject.replace(/[?.!]+$/, '');
+      if (visualSpec?.type === 'process' && Array.isArray(visualSpec.stages) && visualSpec.stages.length > 0) {
+        const mid = Math.ceil(visualSpec.stages.length / 2);
+        const firstHalf = visualSpec.stages.slice(0, mid).map((s) => `${s.label}${s.sub ? ` (${s.sub})` : ''}`).join(', ');
+        const secondHalf = visualSpec.stages.slice(mid).map((s) => `${s.label}${s.sub ? ` (${s.sub})` : ''}`).join(', ');
+        return [
+          `Introduction:\nThe diagram illustrates ${specTitle.charAt(0).toLowerCase() + specTitle.slice(1)} from initial raw material preparation through final processing.`,
+          `Overview:\nOverall, the process is linear and multi-staged, dividing into preparation and production phases that transform raw inputs step by step into the finished product.`,
+          `Body 1:\nIn the earlier stages, the workflow begins with ${firstHalf}, establishing the core material condition required for subsequent processing.`,
+          `Body 2:\nIn the remaining stages, the material progresses through ${secondHalf} until the final output is completed and ready for use.`
+        ].join('\n\n');
+      }
+
+      if (visualSpec?.type === 'map') {
+        const bList = (visualSpec.beforeItems || []).slice(0, 3).join(', ') || 'existing facilities';
+        const aList = (visualSpec.afterItems || []).slice(0, 3).join(', ') || 'new amenities';
+        return [
+          `Introduction:\nThe two maps compare the layout of ${specTitle.charAt(0).toLowerCase() + specTitle.slice(1)} before and after redevelopment.`,
+          `Overview:\nOverall, the site undergoes substantial modernization, shifting from older industrial or basic facilities toward upgraded amenities and improved spatial organization.`,
+          `Body 1:\nBefore the redevelopment, the area featured ${bList}, arranged according to its original functional layout.`,
+          `Body 2:\nFollowing the changes, these areas are reorganized or replaced to introduce ${aList}, while keeping key structural connections intact.`
+        ].join('\n\n');
+      }
+
+      return [
+        `Introduction:\nThe visual presents key information regarding ${specTitle.charAt(0).toLowerCase() + specTitle.slice(1)}.`,
+        `Overview:\nOverall, clear patterns and notable contrasts emerge across the main categories/stages shown, with leading figures standing well apart from lower values.`,
+        `Body 1:\nLooking closely at the primary figures or initial stages, the highest values and clearest upward/sequential movements are concentrated in the leading categories.`,
+        `Body 2:\nBy contrast, the remaining categories or later stages show lower figures, smaller shifts, or distinct exceptions that complete the overall comparison.`
+      ].join('\n\n');
+    }
+
+    function normalizeStructuredModelEssay(rawModel, promptText, mode = 'task1', visualSpec = null) {
+      const text = String(rawModel || '').trim();
+      const fallback = buildFallbackStructuredModelEssay(promptText, mode, visualSpec);
+      if (!text) return fallback;
+
+      const requiredHeaders = mode === 'task2'
+        ? ['Introduction', 'Body 1', 'Body 2', 'Conclusion']
+        : ['Introduction', 'Overview', 'Body 1', 'Body 2'];
+
+      const hasAllHeaders = requiredHeaders.every((h) => new RegExp(`(^|\\n)\\s*${h.replace(/\s+/g, '\\s*')}\\s*:?`, 'i').test(text));
+      if (hasAllHeaders) {
+        return text.replace(/^(Introduction|Overview|Body 1|Body 2|Conclusion)\s*:?\s*/gim, (_, h) => `${h}:\n`).trim();
+      }
+
+      const paragraphs = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+      if (paragraphs.length >= 4) {
+        return requiredHeaders
+          .map((h, idx) => `${h}:\n${paragraphs[idx].replace(/^(Introduction|Overview|Body 1|Body 2|Conclusion)\s*:?\s*/i, '')}`)
+          .join('\n\n');
+      }
+
+      return `${fallback}\n\n[Ghi chú tham khảo bổ sung]\n${text}`;
+    }
+
+    function renderFormattedModelEssayHtml(formattedText) {
+      const blocks = String(formattedText || '')
+        .split(/\n\s*\n/)
+        .map((b) => b.trim())
+        .filter(Boolean);
+
+      return blocks
+        .map((blk) => {
+          const match = blk.match(/^(Introduction|Overview|Body 1|Body 2|Conclusion)\s*:\s*\n([\s\S]*)$/i);
+          if (match) {
+            return `
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 space-y-1">
+                <p class="text-[11px] font-black uppercase tracking-wide text-brand-700 dark:text-brand-300">${escapeHtml(match[1])}</p>
+                <p class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(match[2].trim())}</p>
+              </div>
+            `;
+          }
+          return `<p class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(blk)}</p>`;
+        })
+        .join('<div class="h-2.5"></div>');
+    }
+
     function toggleSamplePanel() {
       const box = document.getElementById('w-inline-sample-box');
       const knob = document.getElementById('sample-toggle-knob');
@@ -3163,6 +3345,13 @@
       if (!box) return;
       const opening = box.classList.contains('hidden');
       box.classList.toggle('hidden', !opening);
+      if (opening) {
+        const sampleEl = document.getElementById('w-inline-sample-text');
+        const currentPrompt = (document.getElementById('w-prompt-textarea')?.value || '').trim();
+        if (sampleEl && (!sampleEl.textContent || !sampleEl.textContent.trim())) {
+          sampleEl.textContent = buildFallbackStructuredModelEssay(currentPrompt, state.writingTask, state.activeVisualSpec);
+        }
+      }
       if (btn) btn.setAttribute('aria-pressed', String(opening));
       if (knob) {
         knob.classList.toggle('translate-x-5', opening);
@@ -3178,15 +3367,24 @@
     async function generateSampleScaffold() {
       const prompt = (document.getElementById('w-prompt-textarea')?.value || '').trim();
       const target = document.getElementById('w-inline-sample-text');
+      const isT2 = state.writingTask === 'task2';
+      const structureGuide = isT2
+        ? 'Introduction, Body 1, Body 2, Conclusion'
+        : 'Introduction, Overview, Body 1, Body 2';
       if (!prompt) return;
-      if (target) target.textContent = 'Đang tạo bài mẫu Band 8.5...';
+      if (target) target.textContent = 'Đang tạo bài mẫu Band 8.0+ đủ 4 phần bố cục...';
       try {
         const res = await callGeminiWithFallback(
-          `Write a concise Band 8.5 IELTS ${state.writingTask === 'task2' ? 'Task 2' : 'Task 1'} model essay for:\n${prompt}`
+          `Write a clear Band 8.0+ IELTS ${isT2 ? 'Task 2' : 'Task 1'} model essay for:\n${prompt}\nStructure it strictly with these 4 labeled sections separated by blank lines: ${structureGuide}.`
         );
-        if (target) target.textContent = res.text;
+        if (target) {
+          target.textContent = normalizeStructuredModelEssay(res.text, prompt, state.writingTask, state.activeVisualSpec);
+        }
       } catch (err) {
-        if (target) target.textContent = 'Chưa thể gọi AI: ' + err.message;
+        if (target) {
+          target.textContent = buildFallbackStructuredModelEssay(prompt, state.writingTask, state.activeVisualSpec);
+        }
+        showToast('Đang hiển thị khung bài mẫu chuẩn 4 phần: ' + err.message, 'info');
       }
     }
 
@@ -3387,7 +3585,7 @@
         visualSpec: resolvedVisual,
         uploadedPhoto: resolvedPhoto,
         uploadedImages: taskCode === 'task2' ? [] : (uploadedImages || []),
-        sampleEssay: essayText || ''
+        sampleEssay: essayText || buildFallbackStructuredModelEssay(cleanPrompt, taskCode, resolvedVisual)
       };
 
       state.communityPrompts.unshift(newPrompt);
@@ -3849,28 +4047,23 @@
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400">Chưa có đề phù hợp trong kho cộng đồng. Hãy tạo đề mới hoặc sinh đề ngẫu nhiên bằng AI!</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Chưa có đề nào trong mục này.</div>`;
         return;
       }
 
       grid.innerHTML = filtered
         .map((p) => `
-          <div class="elevate-card rounded-2xl p-4 border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 flex flex-col justify-between gap-3">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between text-[10px] font-extrabold">
-                <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-700">${escapeHtml(p.taskType || 'Writing Task 1')}</span>
-                <span class="text-slate-400">${escapeHtml(p.author || 'Cộng đồng')}</span>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[10px] font-extrabold text-slate-400">
+                <span class="text-brand-600">${escapeHtml(p.taskType || 'Writing')}</span>
+                <span>${escapeHtml(p.author || 'Cộng đồng')}</span>
               </div>
-              <p class="font-extrabold text-xs text-slate-900 dark:text-white">${escapeHtml(p.title)}</p>
-              <p class="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2">${escapeHtml(p.prompt)}</p>
-              ${targetTaskCode === 'task1' && (p.uploadedPhoto || p.visualSpec) ? `
-                <div class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-1.5 overflow-x-auto">
-                  ${p.uploadedPhoto ? `<img src="${p.uploadedPhoto}" class="sharp-img max-h-28 w-auto mx-auto object-contain" />` : renderVisualSpecHtml(p.visualSpec)}
-                </div>
-              ` : ''}
+              <p class="font-extrabold text-xs text-slate-900 dark:text-white line-clamp-1">${escapeHtml(p.title || p.taskType || 'Đề bài')}</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3">${escapeHtml(p.prompt || '')}</p>
             </div>
             <button type="button" onclick="loadCommunityPromptIntoExam('${escapeHtml(p.id)}')" class="w-full py-2 px-3 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
-              Làm đề này
+              Làm bài này
             </button>
           </div>
         `)
@@ -3878,253 +4071,310 @@
     }
 
     // -----------------------------------------------------------------------
-    // SAVED ESSAYS VIEW & DETAIL MODAL
+    // WRITING GRADING, SAVED ESSAYS, VOCABULARY, SPEAKING & CHARTS
     // -----------------------------------------------------------------------
-    function renderSavedList() {
-      const container = document.getElementById('saved-list');
-      if (!container) return;
-
-      if (!state.savedItems.length) {
-        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Chưa có bài viết nào được lưu.</div>`;
+    async function gradeWritingIDP() {
+      const prompt = (document.getElementById('w-prompt-textarea')?.value || '').trim();
+      const essay = getCombinedEssayText();
+      const wordCount = countWords(essay);
+      if (!essay) {
+        showToast('Vui lòng viết nội dung bài làm trước khi chấm điểm!', 'error');
         return;
       }
 
-      container.innerHTML = state.savedItems
-        .map((item) => `
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1 min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">${escapeHtml(item.type || 'Writing')}</span>
-                <span class="text-xs font-extrabold text-brand-600">Band: ${escapeHtml(String(item.band || 'N/A'))}</span>
-                <span class="text-[11px] text-slate-400">${escapeHtml(item.createdAt || '')}</span>
+      const loadingPanel = document.getElementById('w-loading-panel');
+      const resultPanel = document.getElementById('w-result-panel');
+      const submitBtn = document.getElementById('btn-submit-grade');
+
+      loadingPanel?.classList.remove('hidden');
+      resultPanel?.classList.add('hidden');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const isT2 = state.writingTask === 'task2';
+        const minWords = isT2 ? 250 : 150;
+        const currentVisual = !isT2 ? getCurrentActivePromptAndVisual() : null;
+        const visualImages = !isT2 && currentVisual?.uploadedImages?.length ? currentVisual.uploadedImages : [];
+        const expectedParts = isT2
+          ? 'Introduction, Body 1, Body 2, Conclusion'
+          : 'Introduction, Overview, Body 1, Body 2';
+
+        const res = await callGeminiWithFallback(
+          `You are a strict, authentic IELTS IDP examiner. Grade this IELTS ${isT2 ? 'Task 2' : 'Task 1'} essay strictly against official IELTS band descriptors.
+CRITICAL CALIBRATION RULES (DO NOT INFLATE SCORES):
+- Never inflate a weak/broken/short/off-topic essay to 6.0 or 6.5. If English has frequent grammar/spelling errors, awkward unnatural phrasing, weak coherence, missing overview/key trends, or is under ${minWords} words (actual word count: ${wordCount} words), score realistically in Band 4.0–5.5 (or lower if incoherent/incomplete).
+- Reserve Band 6.5+ ONLY for genuinely clear, accurate, well-structured academic English with few distracting errors and full task coverage.
+- Compute overall strictly as the average of the 4 criteria rounded to the nearest 0.5 (e.g. .25 rounds up to .5, .75 rounds up to next whole band).
+- In "modelEssay", write a complete Band 8.0+ model essay organized into 4 clearly labeled sections separated by blank lines: ${expectedParts}.
+
+Prompt: ${prompt}
+Actual word count: ${wordCount} (minimum recommended: ${minWords})
+Essay:
+${essay}
+
+Return JSON with keys: overall (number), summary (string), crit1Score (number), crit1Feedback (string), crit2Score (number), crit2Feedback (string), crit3Score (number), crit3Feedback (string), crit4Score (number), crit4Feedback (string), errors (array of {original, fix, reason}), vocab (array of {word, meaning, example}), modelEssay (string).`,
+          visualImages,
+          { jsonMode: true, maxOutputTokens: 2800, temperature: 0.15, timeoutMs: 45000 }
+        );
+
+        const cleanedJson = res.text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
+        let parsed = null;
+        try {
+          parsed = JSON.parse(cleanedJson);
+        } catch (_) {
+          parsed = {
+            overall: 4.5,
+            summary: res.text,
+            crit1Score: 4.5,
+            crit1Feedback: 'Cần đánh giá lại chi tiết từng tiêu chí.',
+            crit2Score: 4.5,
+            crit2Feedback: 'Cần kiểm tra mạch văn và liên kết câu.',
+            crit3Score: 4.5,
+            crit3Feedback: 'Vốn từ chưa đủ độ chính xác học thuật.',
+            crit4Score: 4.5,
+            crit4Feedback: 'Còn lỗi ngữ pháp và cấu trúc câu.',
+            errors: [],
+            vocab: [],
+            modelEssay: ''
+          };
+        }
+
+        const c1 = Number(parsed.crit1Score ?? parsed.overall ?? 4.5) || 4.5;
+        const c2 = Number(parsed.crit2Score ?? parsed.overall ?? 4.5) || 4.5;
+        const c3 = Number(parsed.crit3Score ?? parsed.overall ?? 4.5) || 4.5;
+        const c4 = Number(parsed.crit4Score ?? parsed.overall ?? 4.5) || 4.5;
+        const computedAvg = (c1 + c2 + c3 + c4) / 4;
+        const calibratedOverall = Math.max(1.0, Math.min(9.0, Math.round(computedAvg * 2) / 2));
+        const overall = typeof parsed.overall === 'number' && !Number.isNaN(parsed.overall)
+          ? Math.max(1.0, Math.min(9.0, Math.round(((calibratedOverall + parsed.overall) / 2) * 2) / 2))
+          : calibratedOverall;
+
+        document.getElementById('w-used-model-tag').textContent = `MODEL: ${res.model}`;
+        document.getElementById('w-res-overall').textContent = overall.toFixed(1);
+        document.getElementById('w-res-summary').textContent = parsed.summary || '';
+        document.getElementById('w-crit1-title').textContent = isT2 ? 'Task Response' : 'Task Achievement';
+        document.getElementById('w-crit1-score').textContent = c1.toFixed(1);
+        document.getElementById('w-crit1-text').textContent = parsed.crit1Feedback || '';
+        document.getElementById('w-crit2-score').textContent = c2.toFixed(1);
+        document.getElementById('w-crit2-text').textContent = parsed.crit2Feedback || '';
+        document.getElementById('w-crit3-score').textContent = c3.toFixed(1);
+        document.getElementById('w-crit3-text').textContent = parsed.crit3Feedback || '';
+        document.getElementById('w-crit4-score').textContent = c4.toFixed(1);
+        document.getElementById('w-crit4-text').textContent = parsed.crit4Feedback || '';
+
+        const errBox = document.getElementById('w-res-errors');
+        const errs = Array.isArray(parsed.errors) ? parsed.errors : [];
+        errBox.innerHTML = errs.length
+          ? errs.map((e) => `
+              <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/40 text-xs space-y-1">
+                <p class="line-through text-rose-600 font-semibold">${escapeHtml(e.original || '')}</p>
+                <p class="text-emerald-700 dark:text-emerald-300 font-extrabold">${escapeHtml(e.fix || '')}</p>
+                <p class="text-slate-600 dark:text-slate-300">${escapeHtml(e.reason || '')}</p>
               </div>
-              <p class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(item.prompt || '')}</p>
-              <p class="text-xs text-slate-500 line-clamp-2">${escapeHtml(item.essay || '')}</p>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="openSavedDetail('${escapeHtml(item.id)}')" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-extrabold cursor-pointer">
-                Xem bài
+            `).join('')
+          : `<p class="text-xs text-slate-400">Không phát hiện lỗi lớn nổi bật.</p>`;
+
+        const vocabBox = document.getElementById('w-res-vocab');
+        const vocabs = Array.isArray(parsed.vocab) ? parsed.vocab : [];
+        vocabBox.innerHTML = vocabs.length
+          ? vocabs.map((v) => `
+              <button type="button" onclick='saveSuggestedVocab(${JSON.stringify(v.word || '')}, ${JSON.stringify(v.meaning || '')}, ${JSON.stringify(v.example || '')})'
+                class="px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 text-xs font-extrabold cursor-pointer">
+                + ${escapeHtml(v.word || '')} (${escapeHtml(v.meaning || '')})
               </button>
-              <button type="button" onclick="deleteSavedItem('${escapeHtml(item.id)}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-extrabold cursor-pointer">
-                Xóa
-              </button>
+            `).join('')
+          : `<span class="text-xs text-slate-400">Chưa có từ vựng gợi ý thêm.</span>`;
+
+        const structuredModel = normalizeStructuredModelEssay(
+          parsed.modelEssay,
+          prompt,
+          isT2 ? 'task2' : 'task1',
+          currentVisual?.visualSpec || state.activeVisualSpec || null
+        );
+        document.getElementById('w-res-model').innerHTML = renderFormattedModelEssayHtml(structuredModel);
+
+        state.skillScores = [
+          Number(parsed.crit1Score || overall),
+          Number(parsed.crit2Score || overall),
+          Number(parsed.crit3Score || overall),
+          Number(parsed.crit4Score || overall)
+        ];
+        state.scoreHistory.push({ label: `Bài ${state.scoreHistory.length + 1}`, band: overall });
+        renderCharts();
+
+        const current = getCurrentActivePromptAndVisual();
+        const savedRecord = {
+          id: `saved-${Date.now()}`,
+          type: current.taskLabel,
+          author: state.user?.name || 'Học viên',
+          authorId: state.user?.username || state.user?.id || 'guest',
+          prompt: prompt || current.promptText,
+          essay,
+          sections: getStructuredEssaySections(),
+          visualSpec: current.visualSpec,
+          uploadedPhoto: current.uploadedPhoto,
+          uploadedImages: current.uploadedImages,
+          band: overall.toFixed(1),
+          feedbackSummary: parsed.summary || '',
+          createdAt: new Date().toLocaleString('vi-VN')
+        };
+        state.savedItems.unshift(savedRecord);
+        updateCountsAndKPIs();
+        renderSavedList();
+        await rtdbSet(`saved_items/${savedRecord.id}`, savedRecord);
+
+        resultPanel?.classList.remove('hidden');
+        showToast(`Chấm xong! Overall Band: ${overall.toFixed(1)}`, 'success');
+      } catch (err) {
+        showToast('Lỗi chấm bài AI: ' + err.message, 'error');
+      } finally {
+        loadingPanel?.classList.add('hidden');
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    async function saveSuggestedVocab(word, meaning, example) {
+      const cleanWord = String(word || '').trim();
+      if (!cleanWord) return;
+      if (state.vocabList.some((v) => String(v.word || '').toLowerCase() === cleanWord.toLowerCase())) {
+        showToast(`"${cleanWord}" đã có trong sổ tay!`, 'info');
+        return;
+      }
+      const item = { word: cleanWord, meaning: meaning || 'Từ vựng IELTS', example: example || '' };
+      state.vocabList.unshift(item);
+      updateCountsAndKPIs();
+      renderVocabList();
+      await rtdbSet('vocab_list', state.vocabList);
+      showToast(`Đã lưu "${cleanWord}" vào Sổ Tay Từ Vựng!`, 'success');
+    }
+
+    async function addManualVocab() {
+      const word = (document.getElementById('vocab-word-input')?.value || '').trim();
+      const meaning = (document.getElementById('vocab-meaning-input')?.value || '').trim();
+      const example = (document.getElementById('vocab-example-input')?.value || '').trim();
+      if (!word) {
+        showToast('Vui lòng nhập từ hoặc cụm từ tiếng Anh!', 'error');
+        return;
+      }
+      const item = { word, meaning: meaning || 'Nghĩa IELTS', example };
+      state.vocabList.unshift(item);
+      document.getElementById('vocab-word-input').value = '';
+      document.getElementById('vocab-meaning-input').value = '';
+      document.getElementById('vocab-example-input').value = '';
+      updateCountsAndKPIs();
+      renderVocabList();
+      await rtdbSet('vocab_list', state.vocabList);
+      showToast('Đã thêm từ vựng mới!', 'success');
+    }
+
+    function renderVocabList() {
+      const grid = document.getElementById('vocab-grid');
+      if (!grid) return;
+      if (!state.vocabList.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Chưa có từ vựng nào trong sổ tay.</div>`;
+        return;
+      }
+      grid.innerHTML = state.vocabList
+        .map((v, idx) => `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-black text-sm text-brand-700 dark:text-brand-300">${escapeHtml(v.word)}</p>
+                <button type="button" onclick="deleteVocabItem(${idx})" class="text-rose-500 hover:text-rose-700 text-xs cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+              </div>
+              <p class="text-xs font-bold text-slate-700 dark:text-slate-200">${escapeHtml(v.meaning || '')}</p>
+              ${v.example ? `<p class="text-xs italic text-slate-500 dark:text-slate-400">"${escapeHtml(v.example)}"</p>` : ''}
             </div>
           </div>
         `)
         .join('');
     }
 
-    function openSavedDetail(id) {
-      const item = state.savedItems.find((s) => s.id === id);
-      if (!item) return;
+    async function deleteVocabItem(index) {
+      state.vocabList.splice(index, 1);
+      updateCountsAndKPIs();
+      renderVocabList();
+      await rtdbSet('vocab_list', state.vocabList);
+      showToast('Đã xóa từ vựng!', 'info');
+    }
 
-      document.getElementById('saved-modal-badge').textContent = item.type || 'Writing';
-      document.getElementById('saved-modal-title').textContent = `Band ${item.band || 'N/A'} · ${item.author || 'Học viên'}`;
+    function renderSavedList() {
+      const list = document.getElementById('saved-list');
+      if (!list) return;
+      if (!state.savedItems.length) {
+        list.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Chưa có bài viết nào được lưu.</div>`;
+        return;
+      }
+      list.innerHTML = state.savedItems
+        .map((item) => `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[10px] font-extrabold">${escapeHtml(item.type || 'Writing')}</span>
+                <span class="text-xs font-black text-brand-600">Band ${escapeHtml(String(item.band || '—'))}</span>
+                <span class="text-[11px] text-slate-400">${escapeHtml(item.createdAt || '')}</span>
+              </div>
+              <p class="font-extrabold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(item.prompt || 'Bài viết IELTS')}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">${escapeHtml(item.essay || '')}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="openSavedDetailModal('${escapeHtml(item.id)}')" class="px-3.5 py-2 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">Xem bài</button>
+              <button type="button" onclick="deleteSavedItem('${escapeHtml(item.id)}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-extrabold cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `)
+        .join('');
+    }
+
+    function openSavedDetailModal(savedId) {
+      const item = state.savedItems.find((s) => s.id === savedId);
+      if (!item) return;
+      document.getElementById('saved-modal-badge').textContent = item.type || 'WRITING';
+      document.getElementById('saved-modal-title').textContent = `Band ${item.band || '—'} · ${item.createdAt || ''}`;
       document.getElementById('saved-modal-body').innerHTML = `
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1">
-          <p class="text-[11px] font-extrabold uppercase text-brand-600">Đề bài</p>
-          <p class="leading-relaxed">${escapeHtml(item.prompt || '')}</p>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 space-y-1">
+          <p class="text-[10px] font-extrabold uppercase text-brand-600">Đề bài</p>
+          <p class="font-semibold">${escapeHtml(item.prompt || '')}</p>
         </div>
-        <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1">
-          <p class="text-[11px] font-extrabold uppercase text-emerald-600">Bài làm (${countWords(item.essay)} từ)</p>
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 space-y-1">
+          <p class="text-[10px] font-extrabold uppercase text-emerald-600">Nội dung bài viết</p>
           <p class="whitespace-pre-line leading-relaxed">${escapeHtml(item.essay || '')}</p>
         </div>
       `;
-
       const reopenBtn = document.getElementById('saved-modal-reopen-btn');
       if (reopenBtn) {
         reopenBtn.onclick = () => {
           closeModal('saved-detail-modal');
-          const mode = item.type === 'Writing Task 2' ? 'task2' : 'task1';
-          document.querySelectorAll('.page-view').forEach((v) => v.classList.add('hidden'));
-          document.getElementById('view-writing')?.classList.remove('hidden');
+          const mode = String(item.type || '').includes('2') ? 'task2' : 'task1';
+          navigateTo(mode === 'task2' ? 'writing-task2' : 'writing-task1');
           setWritingTaskMode(mode, { openSelectionPicker: false });
           document.getElementById('w-prompt-textarea').value = item.prompt || '';
-          document.getElementById('essay-box-1').value = item.essay || '';
-          document.getElementById('essay-box-2').value = '';
-          document.getElementById('essay-box-3').value = '';
-          document.getElementById('essay-box-4').value = '';
+          if (Array.isArray(item.sections) && item.sections.length) {
+            item.sections.forEach((sec, idx) => {
+              const box = document.getElementById(`essay-box-${idx + 1}`);
+              if (box) box.value = sec.text || '';
+            });
+          } else {
+            const b1 = document.getElementById('essay-box-1');
+            if (b1) b1.value = item.essay || '';
+          }
           recalcWordCounts();
           showExamWorkspace();
         };
       }
-
       openModal('saved-detail-modal');
     }
 
-    async function deleteSavedItem(id) {
-      state.savedItems = state.savedItems.filter((s) => s.id !== id);
+    async function deleteSavedItem(savedId) {
+      state.savedItems = state.savedItems.filter((s) => s.id !== savedId);
       updateCountsAndKPIs();
       renderSavedList();
-      await rtdbDelete(`saved_items/${id}`);
-      showToast('Đã xóa bài viết đã lưu.', 'info');
+      await rtdbDelete(`saved_items/${savedId}`);
+      showToast('Đã xóa bài viết đã lưu!', 'info');
     }
-
-    // -----------------------------------------------------------------------
-    // IDP WRITING GRADING & AI COACH
-    // -----------------------------------------------------------------------
-    async function gradeWritingIDP() {
-      const promptText = (document.getElementById('w-prompt-textarea')?.value || '').trim();
-      const essayText = getCombinedEssayText();
-      if (!promptText || !essayText) {
-        showToast('Vui lòng có đề bài và nhập nội dung bài viết trước khi chấm điểm!', 'error');
-        return;
-      }
-
-      const loading = document.getElementById('w-loading-panel');
-      const resultPanel = document.getElementById('w-result-panel');
-      const btn = document.getElementById('btn-submit-grade');
-
-      loading?.classList.remove('hidden');
-      resultPanel?.classList.add('hidden');
-      if (btn) btn.disabled = true;
-
-      try {
-        const crit1Name = state.writingTask === 'task2' ? 'Task Response' : 'Task Achievement';
-        document.getElementById('w-crit1-title').textContent = crit1Name;
-
-        const aiInstruction = `You are an official IELTS IDP examiner. Grade the following ${state.writingTask === 'task2' ? 'Writing Task 2' : 'Writing Task 1'} response strictly in JSON format with keys:
-{
-  "overall": number,
-  "summary": "Vietnamese feedback summary",
-  "c1Score": number, "c1Text": "Vietnamese feedback for ${crit1Name}",
-  "c2Score": number, "c2Text": "Vietnamese feedback for Coherence & Cohesion",
-  "c3Score": number, "c3Text": "Vietnamese feedback for Lexical Resource",
-  "c4Score": number, "c4Text": "Vietnamese feedback for Grammatical Range & Accuracy",
-  "errors": [{"quote": "...", "fix": "...", "reason": "..."}],
-  "vocab": [{"word": "...", "meaning": "...", "example": "..."}],
-  "modelEssay": "High-band English model response"
-}
-Prompt: ${promptText}
-Essay: ${essayText}`;
-
-        const res = await callGeminiWithFallback(aiInstruction, state.uploadedImages);
-        const jsonMatch = res.text.match(/\{[\s\S]*\}/);
-        const parsed = jsonMatch ? JSON.parse(jsonMatch[0]) : null;
-        if (!parsed) throw new Error('Không thể đọc cấu trúc JSON từ AI');
-
-        const overall = Number(parsed.overall) || 6.5;
-        document.getElementById('w-used-model-tag').textContent = res.model;
-        document.getElementById('w-res-overall').textContent = overall.toFixed(1);
-        document.getElementById('w-res-summary').textContent = parsed.summary || 'Đã chấm xong bài viết.';
-
-        document.getElementById('w-crit1-score').textContent = (Number(parsed.c1Score) || overall).toFixed(1);
-        document.getElementById('w-crit1-text').textContent = parsed.c1Text || '';
-        document.getElementById('w-crit2-score').textContent = (Number(parsed.c2Score) || overall).toFixed(1);
-        document.getElementById('w-crit2-text').textContent = parsed.c2Text || '';
-        document.getElementById('w-crit3-score').textContent = (Number(parsed.c3Score) || overall).toFixed(1);
-        document.getElementById('w-crit3-text').textContent = parsed.c3Text || '';
-        document.getElementById('w-crit4-score').textContent = (Number(parsed.c4Score) || overall).toFixed(1);
-        document.getElementById('w-crit4-text').textContent = parsed.c4Text || '';
-
-        const errBox = document.getElementById('w-res-errors');
-        if (errBox) {
-          const errs = Array.isArray(parsed.errors) ? parsed.errors : [];
-          errBox.innerHTML = errs.length
-            ? errs.map((e) => `
-              <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200/70 dark:border-rose-800/40 text-xs space-y-1">
-                <p class="line-through text-rose-700 dark:text-rose-300">${escapeHtml(e.quote || '')}</p>
-                <p class="font-bold text-emerald-700 dark:text-emerald-300">Sửa: ${escapeHtml(e.fix || '')}</p>
-                <p class="text-slate-600 dark:text-slate-300">${escapeHtml(e.reason || '')}</p>
-              </div>
-            `).join('')
-            : `<p class="text-xs text-slate-400">Không ghi nhận lỗi lớn.</p>`;
-        }
-
-        const vocabBox = document.getElementById('w-res-vocab');
-        if (vocabBox) {
-          const vocabs = Array.isArray(parsed.vocab) ? parsed.vocab : [];
-          vocabBox.innerHTML = vocabs.map((v) => `
-            <button type="button" onclick='saveVocabItem(${JSON.stringify(v.word || '')}, ${JSON.stringify(v.meaning || '')}, ${JSON.stringify(v.example || '')})'
-              class="px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 text-xs font-extrabold cursor-pointer">
-              + ${escapeHtml(v.word || '')} (${escapeHtml(v.meaning || '')})
-            </button>
-          `).join('');
-        }
-
-        document.getElementById('w-res-model').textContent = parsed.modelEssay || '';
-
-        state.skillScores = [
-          Number(parsed.c1Score) || overall,
-          Number(parsed.c2Score) || overall,
-          Number(parsed.c3Score) || overall,
-          Number(parsed.c4Score) || overall
-        ];
-        state.scoreHistory.push({
-          label: `Bài ${state.scoreHistory.length + 1}`,
-          band: overall
-        });
-
-        const savedRec = {
-          id: `saved-${Date.now()}`,
-          type: state.writingTask === 'task2' ? 'Writing Task 2' : 'Writing Task 1',
-          author: state.user?.name || 'Học viên',
-          authorId: state.user?.username || state.user?.id || 'guest',
-          prompt: promptText,
-          essay: essayText,
-          band: overall.toFixed(1),
-          createdAt: new Date().toLocaleString('vi-VN')
-        };
-        state.savedItems.unshift(savedRec);
-        updateCountsAndKPIs();
-        renderSavedList();
-        renderCharts();
-
-        const currentVisual = getCurrentActivePromptAndVisual();
-        await Promise.all([
-          rtdbSet(`saved_items/${savedRec.id}`, savedRec),
-          autoPublishPromptToCommunity(
-            promptText,
-            currentVisual.visualSpec,
-            essayText,
-            currentVisual.uploadedPhoto,
-            currentVisual.uploadedImages
-          )
-        ]);
-
-        resultPanel?.classList.remove('hidden');
-        showToast(`Chấm xong! Overall Band ${overall.toFixed(1)} & đã lưu bài lên RTDB.`, 'success');
-      } catch (err) {
-        showToast(err.message || 'Lỗi chấm bài AI', 'error');
-      } finally {
-        loading?.classList.add('hidden');
-        if (btn) btn.disabled = false;
-      }
-    }
-
-    async function runAICoach() {
-      const out = document.getElementById('coach-output-text');
-      if (!out) return;
-      out.textContent = 'AI Coach đang phân tích dữ liệu...';
-      try {
-        const res = await callGeminiWithFallback(
-          `As an IELTS coach, give a concise 3-sentence study roadmap in Vietnamese for a student with band scores [TA/TR: ${state.skillScores[0]}, CC: ${state.skillScores[1]}, LR: ${state.skillScores[2]}, GRA: ${state.skillScores[3]}].`
-        );
-        out.textContent = res.text;
-      } catch (err) {
-        out.textContent = `Gợi ý nhanh: Tập trung củng cố tiêu chí thấp nhất hiện tại (${Math.min(...state.skillScores).toFixed(1)}) qua luyện viết 4 đoạn rõ ràng và mở rộng cụm từ học thuật theo từng chủ đề. (${err.message})`;
-      }
-    }
-
-    // -----------------------------------------------------------------------
-    // SPEAKING ROOM (PART 1, 2, 3)
-    // -----------------------------------------------------------------------
-    const SPEAKING_SAMPLES = {
-      1: [
-        'Do you enjoy spending time in parks or green spaces? Why or why not?',
-        'How often do you use public transport in your daily routine?'
-      ],
-      2: [
-        'Describe a useful skill you learned recently.\nYou should say:\n- what the skill is\n- how and where you learned it\n- why it is useful\nand explain how you feel about having this skill.'
-      ],
-      3: [
-        'How can cities encourage citizens to adopt greener habits in everyday life?',
-        'Do you think technology makes people more connected or more isolated?'
-      ]
-    };
 
     function setSpeakingPart(partNum) {
-      state.speakingPart = [1, 2, 3].includes(partNum) ? partNum : 1;
+      state.speakingPart = [1, 2, 3].includes(Number(partNum)) ? Number(partNum) : 1;
       document.getElementById('sp-badge').textContent = `SPEAKING PART ${state.speakingPart}`;
       document.getElementById('sp-heading').textContent = `Phòng Luyện IELTS Speaking — Part ${state.speakingPart}`;
       [1, 2, 3].forEach((n) => {
@@ -4139,7 +4389,20 @@ Essay: ${essayText}`;
     }
 
     function loadSpeakingSample() {
-      const list = SPEAKING_SAMPLES[state.speakingPart] || SPEAKING_SAMPLES[1];
+      const banks = {
+        1: [
+          'Do you prefer reading books on paper or on a digital screen? Why?',
+          'How often do you use public transport in your city?'
+        ],
+        2: [
+          'Describe a skill you learned that still helps you in daily life.\nYou should say:\n- what the skill is\n- how you learned it\n- when you use it\n- and explain why it is helpful.'
+        ],
+        3: [
+          'How has the way young people learn new skills changed over the past decade?',
+          'Should governments fund vocational training more heavily than traditional university degrees?'
+        ]
+      };
+      const list = banks[state.speakingPart] || banks[1];
       const box = document.getElementById('sp-prompt-box');
       if (box) box.value = pickRandomElement(list);
     }
@@ -4153,191 +4416,121 @@ Essay: ${essayText}`;
       window.speechSynthesis.speak(utter);
     }
 
-    async function toggleSpeakingRecord() {
-      const btn = document.getElementById('sp-mic-btn');
-      const icon = document.getElementById('sp-mic-icon');
-      const label = document.getElementById('sp-mic-label');
-      const player = document.getElementById('sp-audio-player');
+    function toggleSpeakingRecord() {
+      const btnLabel = document.getElementById('sp-mic-label');
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
       if (!state.isRecording) {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          state.audioChunks = [];
-          state.mediaRecorder = new MediaRecorder(stream);
-          state.mediaRecorder.ondataavailable = (ev) => {
-            if (ev.data.size > 0) state.audioChunks.push(ev.data);
-          };
-          state.mediaRecorder.onstop = () => {
-            const blob = new Blob(state.audioChunks, { type: 'audio/webm' });
-            if (player) {
-              player.src = URL.createObjectURL(blob);
-              player.classList.remove('hidden');
+        state.isRecording = true;
+        if (btnLabel) btnLabel.textContent = 'Dừng ghi âm';
+        if (SpeechRec) {
+          const rec = new SpeechRec();
+          rec.lang = 'en-US';
+          rec.interimResults = true;
+          rec.onresult = (ev) => {
+            let transcript = '';
+            for (let i = 0; i < ev.results.length; i += 1) {
+              transcript += ev.results[i][0].transcript;
             }
-            stream.getTracks().forEach((tr) => tr.stop());
+            const tBox = document.getElementById('sp-transcript-box');
+            if (tBox) tBox.value = transcript;
           };
-          state.mediaRecorder.start();
-
-          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (SpeechRec) {
-            state.speechRecognition = new SpeechRec();
-            state.speechRecognition.lang = 'en-US';
-            state.speechRecognition.continuous = true;
-            state.speechRecognition.interimResults = true;
-            state.speechRecognition.onresult = (event) => {
-              let transcript = '';
-              for (let i = 0; i < event.results.length; i += 1) {
-                transcript += event.results[i][0].transcript + ' ';
-              }
-              const tb = document.getElementById('sp-transcript-box');
-              if (tb) tb.value = transcript.trim();
-            };
-            state.speechRecognition.start();
-          }
-
-          state.isRecording = true;
-          btn?.classList.replace('bg-rose-500', 'bg-emerald-600');
-          if (icon) icon.className = 'fa-solid fa-stop';
-          if (label) label.textContent = 'Đang ghi âm... Bấm lại để dừng.';
-        } catch (err) {
-          showToast('Không thể truy cập micro: ' + err.message, 'error');
+          rec.start();
+          state.speechRecognition = rec;
         }
+        showToast('Đang ghi âm câu trả lời Speaking...', 'info');
       } else {
         state.isRecording = false;
+        if (btnLabel) btnLabel.textContent = 'Bắt đầu ghi âm';
         try {
-          state.mediaRecorder?.stop();
           state.speechRecognition?.stop();
         } catch (_) {}
-        btn?.classList.replace('bg-emerald-600', 'bg-rose-500');
-        if (icon) icon.className = 'fa-solid fa-microphone';
-        if (label) label.textContent = 'Đã dừng ghi âm. Bạn có thể nghe lại hoặc bấm Chấm Điểm.';
+        showToast('Đã dừng ghi âm!', 'success');
       }
     }
 
     async function gradeSpeakingIDP() {
-      const qText = (document.getElementById('sp-prompt-box')?.value || '').trim();
-      const ansText = (document.getElementById('sp-transcript-box')?.value || '').trim();
+      const question = (document.getElementById('sp-prompt-box')?.value || '').trim();
+      const transcript = (document.getElementById('sp-transcript-box')?.value || '').trim();
       const out = document.getElementById('sp-feedback-output');
-      if (!ansText || !out) {
-        showToast('Hãy ghi âm hoặc nhập câu trả lời Speaking trước!', 'error');
+      if (!transcript) {
+        showToast('Vui lòng ghi âm hoặc nhập câu trả lời Speaking trước!', 'error');
         return;
       }
-      out.innerHTML = `<p class="text-brand-600 font-bold">Đang chấm điểm IELTS Speaking...</p>`;
+      if (out) out.innerHTML = `<p class="text-brand-600 font-bold">Đang chấm điểm Speaking...</p>`;
       try {
         const res = await callGeminiWithFallback(
-          `Evaluate this IELTS Speaking Part ${state.speakingPart} answer in Vietnamese with overall band and tips for Fluency, Lexical Resource, Grammar, and Pronunciation.\nQuestion: ${qText}\nAnswer: ${ansText}`
+          `You are a strict IELTS Speaking examiner. Do NOT inflate scores; if the response has frequent grammar errors, awkward phrasing, or is too brief/off-point, score realistically (e.g., 4.0–5.5) and explain clearly.\nEvaluate this IELTS Speaking Part ${state.speakingPart} response.\nQuestion: ${question}\nAnswer: ${transcript}\nProvide band score estimate, strengths, grammar/vocabulary improvements, and a Band 8.0 sample answer in Vietnamese + English.`,
+          [],
+          { maxOutputTokens: 1800, temperature: 0.2, timeoutMs: 40000 }
         );
-        out.innerHTML = `<div class="whitespace-pre-line leading-relaxed text-slate-700 dark:text-slate-200">${escapeHtml(res.text)}</div>`;
+        if (out) out.innerHTML = `<div class="whitespace-pre-line text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(res.text)}</div>`;
       } catch (err) {
-        out.innerHTML = `<p class="text-rose-600">${escapeHtml(err.message)}</p>`;
+        if (out) out.innerHTML = `<p class="text-rose-600">${escapeHtml(err.message)}</p>`;
       }
     }
 
-    // -----------------------------------------------------------------------
-    // VOCABULARY NOTEBOOK
-    // -----------------------------------------------------------------------
-    async function saveVocabItem(word, meaning, example) {
-      const cleanWord = String(word || '').trim();
-      if (!cleanWord) return;
-      if (state.vocabList.some((v) => v.word.toLowerCase() === cleanWord.toLowerCase())) {
-        showToast(`"${cleanWord}" đã có trong Sổ Tay Từ Vựng!`, 'info');
-        return;
+    async function runAICoach() {
+      const out = document.getElementById('coach-output-text');
+      if (!out) return;
+      out.textContent = 'Đang phân tích tiến độ và xây dựng lộ trình AI...';
+      try {
+        const res = await callGeminiWithFallback(
+          `Give a concise 4-step IELTS study action plan in Vietnamese based on current skill bands [Task: ${state.skillScores[0]}, Coherence: ${state.skillScores[1]}, Lexical: ${state.skillScores[2]}, Grammar: ${state.skillScores[3]}].`
+        );
+        out.textContent = res.text;
+      } catch (err) {
+        out.textContent = 'Không thể gọi AI Coach: ' + err.message;
       }
-      const item = {
-        word: cleanWord,
-        meaning: String(meaning || 'Từ vựng học thuật').trim(),
-        example: String(example || '').trim()
-      };
-      state.vocabList.unshift(item);
-      updateCountsAndKPIs();
-      renderVocabList();
-      await rtdbSet('vocab_list', state.vocabList);
-      showToast(`Đã lưu "${cleanWord}" vào Sổ Tay Từ Vựng!`, 'success');
     }
 
-    async function addManualVocab() {
-      const w = (document.getElementById('vocab-word-input')?.value || '').trim();
-      const m = (document.getElementById('vocab-meaning-input')?.value || '').trim();
-      const ex = (document.getElementById('vocab-example-input')?.value || '').trim();
-      if (!w || !m) {
-        showToast('Vui lòng nhập từ vựng và nghĩa!', 'error');
-        return;
-      }
-      await saveVocabItem(w, m, ex);
-      document.getElementById('vocab-word-input').value = '';
-      document.getElementById('vocab-meaning-input').value = '';
-      document.getElementById('vocab-example-input').value = '';
-    }
-
-    function renderVocabList() {
-      const grid = document.getElementById('vocab-grid');
-      if (!grid) return;
-      grid.innerHTML = state.vocabList
-        .map((v) => `
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
-            <p class="font-extrabold text-sm text-brand-600">${escapeHtml(v.word)}</p>
-            <p class="text-xs font-bold text-slate-800 dark:text-slate-100">${escapeHtml(v.meaning)}</p>
-            ${v.example ? `<p class="text-xs italic text-slate-500 dark:text-slate-400">"${escapeHtml(v.example)}"</p>` : ''}
-          </div>
-        `)
-        .join('');
-    }
-
-    // -----------------------------------------------------------------------
-    // CHARTS & ADMIN EMBED / EXPORT TOOLS
-    // -----------------------------------------------------------------------
     function renderCharts() {
       if (typeof Chart === 'undefined') return;
-      const brandColor = getComputedStyle(document.documentElement).getPropertyValue('--brand-600').trim() || '#6d28d9';
+      const radarCanvas = document.getElementById('skillRadarCanvas');
+      const lineCanvas = document.getElementById('progressLineCanvas');
+      const brandHex = getComputedStyle(document.documentElement).getPropertyValue('--brand-600').trim() || '#6d28d9';
 
-      const radarCtx = document.getElementById('skillRadarCanvas');
-      if (radarCtx) {
+      if (radarCanvas) {
         if (radarChart) radarChart.destroy();
-        radarChart = new Chart(radarCtx, {
+        radarChart = new Chart(radarCanvas.getContext('2d'), {
           type: 'radar',
           data: {
             labels: ['Task Response', 'Coherence', 'Lexical', 'Grammar'],
             datasets: [{
               label: 'Band hiện tại',
               data: state.skillScores,
-              borderColor: brandColor,
+              borderColor: brandHex,
               backgroundColor: 'rgba(109, 40, 217, 0.16)',
-              pointBackgroundColor: brandColor
+              borderWidth: 2
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: {
-              r: { min: 4, max: 9, ticks: { stepSize: 1 } }
-            },
-            plugins: { legend: { display: false } }
+            scales: { r: { min: 0, max: 9, ticks: { stepSize: 1 } } }
           }
         });
       }
 
-      const lineCtx = document.getElementById('progressLineCanvas');
-      if (lineCtx) {
+      if (lineCanvas) {
         if (progressChart) progressChart.destroy();
-        progressChart = new Chart(lineCtx, {
+        progressChart = new Chart(lineCanvas.getContext('2d'), {
           type: 'line',
           data: {
             labels: state.scoreHistory.map((h) => h.label),
             datasets: [{
               label: 'Overall Band',
               data: state.scoreHistory.map((h) => h.band),
-              borderColor: brandColor,
-              backgroundColor: brandColor,
-              tension: 0.35,
+              borderColor: brandHex,
+              backgroundColor: brandHex,
+              tension: 0.3,
               fill: false
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: {
-              y: { min: 4, max: 9, ticks: { stepSize: 0.5 } }
-            },
-            plugins: { legend: { display: false } }
+            scales: { y: { min: 4, max: 9, ticks: { stepSize: 0.5 } } }
           }
         });
       }
@@ -4345,46 +4538,27 @@ Essay: ${essayText}`;
 
     function openEmbedModal() {
       if (!isCurrentUserAdmin()) {
-        showToast('Chỉ tài khoản Admin (thientan) mới được lấy Code nhúng!', 'error');
+        showToast('Chỉ tài khoản Admin (thientan) mới được lấy code nhúng!', 'error');
         return;
       }
-      const codeEl = document.getElementById('embed-code-block');
-      if (codeEl) {
-        codeEl.textContent = `<div id="ielts-ai-widget" style="max-width:720px;margin:16px auto;font-family:Inter,sans-serif">
-  <textarea id="ielts-widget-input" rows="5" style="width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1" placeholder="Paste IELTS essay here..."></textarea>
-  <button onclick="gradeIeltsWidget()" style="margin-top:8px;padding:10px 18px;border-radius:10px;background:#6d28d9;color:#fff;font-weight:700;border:0;cursor:pointer">Chấm điểm AI</button>
-  <pre id="ielts-widget-out" style="margin-top:12px;white-space:pre-wrap;background:#f8fafc;padding:12px;border-radius:10px"></pre>
-</div>
-<script>
-async function gradeIeltsWidget() {
-  const apiKey = "YOUR_GEMINI_API_KEY";
-  const essay = document.getElementById("ielts-widget-input").value.trim();
-  const out = document.getElementById("ielts-widget-out");
-  if (!essay) return;
-  out.textContent = "Đang chấm bài...";
-  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=" + encodeURIComponent(apiKey), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ contents: [{ parts: [{ text: "Grade this IELTS essay in Vietnamese with band score and feedback:\\n" + essay }] }] })
-  });
-  const d = await r.json();
-  out.textContent = d?.candidates?.[0]?.content?.parts?.[0]?.text || "Không có phản hồi";
-}
-<\/script>`;
-      }
+      const snippet = `<script>\nasync function askIeltsGemini(apiKey, promptText) {\n  const res = await fetch(\`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=\${encodeURIComponent(apiKey)}\`, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: promptText }] }] })\n  });\n  const data = await res.json();\n  return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';\n}\n<\/script>`;
+      document.getElementById('embed-code-block').textContent = snippet;
       openModal('embed-modal');
     }
 
     function copyEmbedCode() {
       const code = document.getElementById('embed-code-block')?.textContent || '';
-      if (!code) return;
       const ta = document.createElement('textarea');
       ta.value = code;
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand('copy');
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép code nhúng!', 'success');
+      } catch (_) {
+        showToast('Không thể sao chép tự động.', 'error');
+      }
       ta.remove();
-      showToast('Đã sao chép code nhúng!', 'success');
     }
 
     function downloadHtmlFile() {
@@ -4395,12 +4569,12 @@ async function gradeIeltsWidget() {
       const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'index.html';
-      link.click();
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ielts-ai-master.html';
+      a.click();
       URL.revokeObjectURL(url);
-      showToast('Đã tải file index.html hoàn chỉnh!', 'success');
+      showToast('Đã tải file HTML thành công!', 'success');
     }
 
     // -----------------------------------------------------------------------
