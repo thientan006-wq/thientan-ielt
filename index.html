@@ -144,13 +144,27 @@
       animation: slideToast 0.2s ease-out forwards;
     }
 
+    .col-resizer {
+      width: 12px;
+      cursor: col-resize;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .col-resizer:hover .resizer-pill,
+    .col-resizer.dragging .resizer-pill {
+      background-color: var(--brand-600);
+      color: #ffffff;
+      border-color: var(--brand-600);
+    }
+
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
     }
 
     ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.45);
+      background: rgba(148, 163, 184, 0.55);
       border-radius: 999px;
     }
   </style>
@@ -666,10 +680,25 @@
       </div>
 
       <!-- STEP 2: 3-COLUMN EXAM WORKSPACE -->
-      <div id="w-exam-workspace" class="hidden space-y-5">
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-          <!-- Column 1: Prompt & Visual / Task 2 Guide -->
-          <div class="xl:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+      <div id="w-exam-workspace" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs">
+          <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+            <i class="fa-solid fa-arrows-left-right text-brand-600"></i>
+            <span class="font-semibold">Mẹo: Kéo 2 thanh chia cột ở giữa để phóng rộng khung Hình hoặc khung Viết bài.</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-toggle-sidebar-focus" onclick="toggleExamSidebarFocus()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-extrabold cursor-pointer">
+              <i class="fa-solid fa-up-right-and-down-left-from-center mr-1"></i> Mở rộng toàn màn hình
+            </button>
+            <button type="button" onclick="resetExamColumnWidths()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-extrabold cursor-pointer">
+              Đặt lại 3 cột
+            </button>
+          </div>
+        </div>
+
+        <div id="w-split-container" class="flex flex-col xl:flex-row items-stretch gap-3 xl:gap-0 w-full">
+          <!-- Column 1: Prompt & Large Scrollable Visual -->
+          <div id="w-col-left" style="flex-basis: 38%;" class="min-w-0 xl:min-w-[280px] bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-3.5">
             <div class="flex items-center justify-between gap-2">
               <span id="w-gen-type-badge" class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-[10px] font-black">TASK 1</span>
               <div class="flex items-center gap-1.5">
@@ -681,18 +710,21 @@
               </div>
             </div>
 
-            <textarea id="w-prompt-textarea" rows="4" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold leading-relaxed"></textarea>
+            <textarea id="w-prompt-textarea" rows="3" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold leading-relaxed"></textarea>
 
-            <!-- Task 1 Visual Box with Direct Scale Slider & Zoom -->
-            <div id="w-task1-visual-section" class="space-y-2.5">
+            <!-- Task 1 Visual Box: Full-Size Crisp Rendering + Vertical/Horizontal Scroll + Zoom up to 250% -->
+            <div id="w-task1-visual-section" class="space-y-2.5 flex-1 flex flex-col min-h-0">
               <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/70 p-2 rounded-xl border border-slate-200/70 dark:border-slate-700">
                 <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="adjustVisualScale(-10)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-black cursor-pointer">-</button>
-                  <input id="w-visual-scale-slider" type="range" min="80" max="160" step="5" value="115" oninput="setVisualScalePercent(this.value)" class="w-20 accent-brand-600 cursor-pointer" />
-                  <button type="button" onclick="adjustVisualScale(10)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-black cursor-pointer">+</button>
-                  <span id="w-visual-scale-label" class="text-[10px] font-mono font-extrabold text-brand-600">115%</span>
+                  <button type="button" onclick="adjustVisualScale(-15)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-black cursor-pointer">-</button>
+                  <input id="w-visual-scale-slider" type="range" min="80" max="250" step="5" value="100" oninput="setVisualScalePercent(this.value)" class="w-24 accent-brand-600 cursor-pointer" />
+                  <button type="button" onclick="adjustVisualScale(15)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-black cursor-pointer">+</button>
+                  <span id="w-visual-scale-label" class="text-[11px] font-mono font-extrabold text-brand-600">100%</span>
                 </div>
                 <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="setVisualScalePercent(100)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-extrabold cursor-pointer">
+                    100%
+                  </button>
                   <button type="button" onclick="openVisualLightbox()" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-extrabold cursor-pointer">
                     <i class="fa-solid fa-expand mr-1"></i>Phóng to
                   </button>
@@ -702,10 +734,10 @@
                 </div>
               </div>
 
-              <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 overflow-auto max-h-[430px]">
-                <div id="w-visual-scale-inner" class="origin-top-left transition-transform duration-150">
-                  <div id="w-uploaded-images" class="space-y-2"></div>
-                  <div id="w-default-svg-box"></div>
+              <div id="w-visual-scroll-viewport" class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 overflow-auto max-h-[68vh] min-h-[380px] flex-1">
+                <div id="w-visual-scale-inner" class="w-full transition-all duration-150">
+                  <div id="w-uploaded-images" class="space-y-3 w-full"></div>
+                  <div id="w-default-svg-box" class="w-full"></div>
                 </div>
               </div>
             </div>
@@ -720,28 +752,35 @@
             </div>
           </div>
 
+          <!-- Resizer Handle 1 (Left <-> Middle) -->
+          <div id="w-resizer-1" onmousedown="startColumnResize(event, 1)" ontouchstart="startColumnResize(event, 1)" title="Kéo sang ngang để chỉnh độ rộng cột Hình và cột Viết bài" class="col-resizer hidden xl:flex items-center justify-center shrink-0">
+            <div class="resizer-pill w-2.5 h-12 rounded-full bg-slate-200 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-colors">
+              <i class="fa-solid fa-ellipsis-vertical text-[9px]"></i>
+            </div>
+          </div>
+
           <!-- Column 2: 4-Box Essay Editor & Actions -->
-          <div class="xl:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+          <div id="w-col-mid" style="flex-basis: 41%;" class="min-w-0 xl:min-w-[300px] bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
               <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">Bài mẫu</span>
                 <button type="button" id="btn-toggle-sample" aria-pressed="false" onclick="toggleSamplePanel()" class="w-10 h-5 rounded-full bg-slate-300 dark:bg-slate-700 relative transition cursor-pointer">
-                  <span id="sample-toggle-knob" class="w-4 h-4 rounded-full bg-white block translate-x-0.5 transition-transform"></span>
+                  <span id="sample-toggle-knob" class="block w-4 h-4 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
                 </button>
-                <span class="text-xs font-extrabold">Bài mẫu</span>
               </div>
-              <div class="flex items-center gap-3 text-xs font-extrabold">
-                <span><span id="w-total-words" class="text-brand-600">0</span> <span id="w-target-words" class="text-slate-400">/ 150+</span></span>
-                <span id="w-timer-display" class="font-mono text-slate-700 dark:text-slate-200">00:00:00</span>
-                <button type="button" id="w-timer-btn" onclick="toggleWritingTimer()" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] cursor-pointer">Dừng</button>
+              <div class="flex items-center gap-2.5 text-xs">
+                <span class="font-extrabold"><span id="w-total-words" class="text-brand-600">0</span> <span id="w-target-words" class="text-slate-400">/ 150+</span> từ</span>
+                <span id="w-timer-display" class="font-mono font-bold text-slate-500">00:00:00</span>
+                <button type="button" id="w-timer-btn" onclick="toggleWritingTimer()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-[11px] cursor-pointer">Dừng</button>
               </div>
             </div>
 
-            <div id="w-inline-sample-box" class="hidden p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/40 space-y-2">
+            <div id="w-inline-sample-box" class="hidden p-3.5 rounded-xl bg-brand-50/70 dark:bg-brand-950/30 border border-brand-200/60 dark:border-brand-800/40 space-y-2 text-xs">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-black text-amber-800 dark:text-amber-300">Gợi Ý Bài Viết Mẫu</span>
-                <button type="button" onclick="generateSampleScaffold()" class="text-[11px] font-extrabold text-brand-600 hover:underline cursor-pointer">Sinh bài mẫu mới</button>
+                <span class="font-extrabold text-brand-700 dark:text-brand-300">Gợi Ý Bài Viết Mẫu (Đủ 4 Phần Bố Cục)</span>
+                <button type="button" onclick="generateSampleScaffold()" class="text-[11px] font-extrabold text-brand-600 hover:underline cursor-pointer">Tạo bài mẫu AI</button>
               </div>
-              <p id="w-inline-sample-text" class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed"></p>
+              <p id="w-inline-sample-text" class="text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed"></p>
             </div>
 
             <div class="space-y-3">
@@ -791,8 +830,15 @@
             </div>
           </div>
 
+          <!-- Resizer Handle 2 (Middle <-> Right) -->
+          <div id="w-resizer-2" onmousedown="startColumnResize(event, 2)" ontouchstart="startColumnResize(event, 2)" title="Kéo sang ngang để chỉnh độ rộng cột Viết bài và cột Tra từ" class="col-resizer hidden xl:flex items-center justify-center shrink-0">
+            <div class="resizer-pill w-2.5 h-12 rounded-full bg-slate-200 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-colors">
+              <i class="fa-solid fa-ellipsis-vertical text-[9px]"></i>
+            </div>
+          </div>
+
           <!-- Column 3: Dictionary & Quick Phrases -->
-          <div class="xl:col-span-3 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+          <div id="w-col-right" style="flex-basis: 21%;" class="min-w-0 xl:min-w-[220px] bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-4">
             <h3 class="font-extrabold text-sm flex items-center gap-2">
               <i class="fa-solid fa-language text-brand-600"></i> Tra Từ Vựng
             </h3>
@@ -1280,7 +1326,9 @@
       timerSeconds: 0,
       timerRunning: true,
       timerInterval: null,
-      visualScale: 115,
+      visualScale: 100,
+      colWidths: [38, 41, 21],
+      sidebarFocusedOut: false,
       communityPrompts: [...INITIAL_COMMUNITY_PROMPTS],
       communityEssays: [],
       inboxItems: [],
@@ -2186,22 +2234,28 @@
     // -----------------------------------------------------------------------
     // WRITING WORKFLOW: 3-OPTION PICKER -> 3-COLUMN EXAM WORKSPACE
     // -----------------------------------------------------------------------
+    function setTextSafe(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
     function setWritingTaskMode(mode, options = {}) {
       state.writingTask = mode === 'task2' ? 'task2' : 'task1';
       const isT2 = state.writingTask === 'task2';
 
-      document.getElementById('w-mode-badge').textContent = isT2 ? 'WRITING TASK 2' : 'WRITING TASK 1';
-      document.getElementById('w-mode-heading').textContent = isT2
+      setTextSafe('w-mode-badge', isT2 ? 'WRITING TASK 2' : 'WRITING TASK 1');
+      setTextSafe('w-mode-heading', isT2
         ? 'Phòng Luyện Writing Task 2 — 4 Phần Chuẩn IDP'
-        : 'Phòng Luyện Writing Task 1 — Hình + 4 Phần Chuẩn IDP';
-      document.getElementById('hub-title').textContent = isT2
+        : 'Phòng Luyện Writing Task 1 — Hình + 4 Phần Chuẩn IDP');
+      setTextSafe('hub-title', isT2
         ? 'Chọn 1 trong 3 cách lấy đề Writing Task 2'
-        : 'Chọn 1 trong 3 cách lấy đề Writing Task 1';
-      document.getElementById('hub-comm-mode-label').textContent = isT2 ? 'Writing Task 2' : 'Writing Task 1';
+        : 'Chọn 1 trong 3 cách lấy đề Writing Task 1');
+      setTextSafe('hub-comm-mode-label', isT2 ? 'Writing Task 2' : 'Writing Task 1');
 
       document.getElementById('hub-custom-img-wrap')?.classList.toggle('hidden', isT2);
       document.getElementById('hub-random-type-wrap')?.classList.toggle('hidden', isT2);
-      document.getElementById('hub-random-hint-wrap').className = isT2 ? 'sm:col-span-12' : 'sm:col-span-7';
+      const hintWrap = document.getElementById('hub-random-hint-wrap');
+      if (hintWrap) hintWrap.className = isT2 ? 'sm:col-span-12' : 'sm:col-span-7';
 
       const tab1 = document.getElementById('tab-w-t1');
       const tab2 = document.getElementById('tab-w-t2');
@@ -2214,18 +2268,19 @@
           : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer';
       }
 
-      document.getElementById('box-label-1').textContent = 'Introduction';
-      document.getElementById('box-label-2').textContent = isT2 ? 'Body 1' : 'Overview';
-      document.getElementById('box-label-3').textContent = isT2 ? 'Body 2' : 'Body 1';
-      document.getElementById('box-label-4').textContent = isT2 ? 'Conclusion' : 'Body 2';
+      setTextSafe('box-label-1', 'Introduction');
+      setTextSafe('box-label-2', isT2 ? 'Body 1' : 'Overview');
+      setTextSafe('box-label-3', isT2 ? 'Body 2' : 'Body 1');
+      setTextSafe('box-label-4', isT2 ? 'Conclusion' : 'Body 2');
 
       document.getElementById('w-task1-visual-section')?.classList.toggle('hidden', isT2);
       document.getElementById('w-task2-guide-section')?.classList.toggle('hidden', !isT2);
-      document.getElementById('w-target-words').textContent = isT2 ? '/ 250+' : '/ 150+';
+      setTextSafe('w-target-words', isT2 ? '/ 250+' : '/ 150+');
 
       renderQuickVocabChips();
       updateDictCharCount();
-      setVisualScalePercent(state.visualScale || 115);
+      setVisualScalePercent(state.visualScale || 100);
+      applyExamColumnWidths();
 
       if (options.openSelectionPicker) {
         showWritingHub(state.writingHubTab || 'random');
@@ -2238,6 +2293,9 @@
 
     function showWritingHub(preferredTab = null) {
       state.writingExamActive = false;
+      if (state.sidebarFocusedOut) {
+        toggleExamSidebarFocus(false);
+      }
       document.getElementById('w-selection-hub')?.classList.remove('hidden');
       document.getElementById('w-exam-workspace')?.classList.add('hidden');
       document.getElementById('btn-change-prompt')?.classList.add('hidden');
@@ -2251,6 +2309,92 @@
       document.getElementById('w-exam-workspace')?.classList.remove('hidden');
       document.getElementById('btn-change-prompt')?.classList.remove('hidden');
       document.getElementById('w-stage-pill').textContent = 'PHÒNG THI 3 CỘT';
+      applyExamColumnWidths();
+    }
+
+    function applyExamColumnWidths() {
+      const [w1, w2, w3] = state.colWidths || [38, 41, 21];
+      const cLeft = document.getElementById('w-col-left');
+      const cMid = document.getElementById('w-col-mid');
+      const cRight = document.getElementById('w-col-right');
+      if (cLeft) cLeft.style.flexBasis = `${w1}%`;
+      if (cMid) cMid.style.flexBasis = `${w2}%`;
+      if (cRight) cRight.style.flexBasis = `${w3}%`;
+    }
+
+    function resetExamColumnWidths() {
+      state.colWidths = [38, 41, 21];
+      applyExamColumnWidths();
+      showToast('Đã đặt lại tỷ lệ 3 cột mặc định!', 'info');
+    }
+
+    function toggleExamSidebarFocus(forceState = null) {
+      const next = typeof forceState === 'boolean' ? forceState : !state.sidebarFocusedOut;
+      state.sidebarFocusedOut = next;
+      const sidebar = document.getElementById('left-sidebar');
+      const btn = document.getElementById('btn-toggle-sidebar-focus');
+      if (sidebar) {
+        sidebar.classList.toggle('lg:hidden', next);
+      }
+      if (btn) {
+        btn.innerHTML = next
+          ? `<i class="fa-solid fa-compress mr-1"></i> Hiện thanh bên trái`
+          : `<i class="fa-solid fa-up-right-and-down-left-from-center mr-1"></i> Mở rộng toàn màn hình`;
+      }
+    }
+
+    function startColumnResize(startEvent, dividerIndex) {
+      if (window.innerWidth < 1280) return;
+      startEvent.preventDefault();
+
+      const container = document.getElementById('w-split-container');
+      const handle = document.getElementById(`w-resizer-${dividerIndex}`);
+      if (!container) return;
+
+      const rect = container.getBoundingClientRect();
+      const totalWidth = rect.width - 24;
+      if (totalWidth <= 0) return;
+
+      const startX = startEvent.touches ? startEvent.touches[0].clientX : startEvent.clientX;
+      const initialWidths = [...(state.colWidths || [38, 41, 21])];
+      handle?.classList.add('dragging');
+      document.body.style.cursor = 'col-resize';
+
+      const onMove = (moveEvent) => {
+        const currentX = moveEvent.touches ? moveEvent.touches[0].clientX : moveEvent.clientX;
+        const deltaPct = ((currentX - startX) / totalWidth) * 100;
+
+        if (dividerIndex === 1) {
+          const sumPair = initialWidths[0] + initialWidths[1];
+          const minLeft = 22;
+          const minMid = 24;
+          const nextLeft = Math.max(minLeft, Math.min(sumPair - minMid, initialWidths[0] + deltaPct));
+          const nextMid = sumPair - nextLeft;
+          state.colWidths = [Number(nextLeft.toFixed(2)), Number(nextMid.toFixed(2)), initialWidths[2]];
+        } else {
+          const sumPair = initialWidths[1] + initialWidths[2];
+          const minMid = 24;
+          const minRight = 15;
+          const nextMid = Math.max(minMid, Math.min(sumPair - minRight, initialWidths[1] + deltaPct));
+          const nextRight = sumPair - nextMid;
+          state.colWidths = [initialWidths[0], Number(nextMid.toFixed(2)), Number(nextRight.toFixed(2))];
+        }
+        applyExamColumnWidths();
+      };
+
+      const onEnd = () => {
+        handle?.classList.remove('dragging');
+        document.body.style.cursor = '';
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onEnd);
+        window.removeEventListener('touchmove', onMove);
+        window.removeEventListener('touchend', onEnd);
+      };
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onEnd);
     }
 
     function selectHubTab(tabName) {
@@ -2941,6 +3085,27 @@
     // -----------------------------------------------------------------------
     // IMAGE UPLOAD, OCR, DIRECT SLIDER RESIZE, LIGHTBOX & PNG EXPORT
     // -----------------------------------------------------------------------
+    const EXACT_PROMPT_OCR_INSTRUCTION = [
+      'Transcribe ONLY the exact IELTS Writing Task 1 question prompt text printed in the text box at the top of this image word-for-word.',
+      'Rules:',
+      '- Copy the exact English prompt sentences verbatim (e.g., "The diagram below shows ... Summarise the information by selecting and reporting the main features, and make comparisons where relevant.").',
+      '- Do NOT add any introductory text like "Here is...", markdown headings, bullet points, or chart data commentary.',
+      '- Ignore UI buttons or Vietnamese text such as "Xem thêm" or watermarks.',
+      '- Return ONLY the plain copied prompt text.'
+    ].join('\n');
+
+    function cleanExtractedPromptText(rawText) {
+      return String(rawText || '')
+        .replace(/^```[\w-]*\s*/i, '')
+        .replace(/```$/i, '')
+        .replace(/^(here is|based on the image|the prompt is|ielts writing task 1 prompt)[^:\n]*:\s*/i, '')
+        .replace(/\bXem thêm\b/gi, '')
+        .replace(/^["'#*>\s]+|["'\s]+$/g, '')
+        .replace(/\s*\n+\s*/g, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
     function onUploadWritingImages(event) {
       const files = Array.from(event?.target?.files || []);
       if (files.length === 0) return;
@@ -2949,7 +3114,7 @@
       let loaded = 0;
       files.forEach((file) => {
         const reader = new FileReader();
-        reader.onload = () => {
+        reader.onload = async () => {
           const dataUrl = String(reader.result || '');
           const base64 = dataUrl.split(',')[1] || '';
           state.uploadedImages.push({
@@ -2963,7 +3128,15 @@
             renderUploadedImagesInWorkspace();
             document.getElementById('hub-btn-ocr')?.classList.remove('hidden');
             document.getElementById('btn-ocr-images')?.classList.remove('hidden');
-            showToast(`Đã tải ${files.length} ảnh mới (đã thay thế ảnh cũ).`, 'success');
+            showToast(`Đã tải ${files.length} ảnh mới.`, 'success');
+
+            if ((state.apiKey || '').trim()) {
+              if (state.writingExamActive) {
+                await ocrUploadedImages();
+              } else {
+                await ocrUploadedImagesToHub();
+              }
+            }
           }
         };
         reader.readAsDataURL(file);
@@ -2985,8 +3158,8 @@
       svgBox?.classList.add('hidden');
       const cardsHtml = state.uploadedImages
         .map((img, idx) => `
-          <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-slate-800/70 p-2 space-y-1.5">
-            <img src="${img.dataUrl}" alt="${escapeHtml(img.name)}" class="sharp-img w-full max-h-64 object-contain rounded-lg bg-white" />
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white p-2 space-y-1.5 w-full">
+            <img src="${img.dataUrl}" alt="${escapeHtml(img.name)}" class="sharp-img w-full h-auto block object-contain rounded-lg bg-white" />
             <div class="flex items-center justify-between text-[11px]">
               <span class="truncate font-semibold text-slate-500">${escapeHtml(img.name)}</span>
               <button type="button" onclick="removeUploadedImage(${idx})" class="text-rose-600 font-extrabold cursor-pointer">Xóa</button>
@@ -3017,21 +3190,22 @@
       const btn = document.getElementById('btn-ocr-images');
       if (btn) {
         btn.disabled = true;
-        btn.textContent = 'Đang đọc...';
+        btn.textContent = 'Đang chép đề...';
       }
       try {
         const res = await callGeminiWithFallback(
-          'Extract the IELTS Writing Task 1 prompt and key numbers/stages accurately and concisely in English.',
+          EXACT_PROMPT_OCR_INSTRUCTION,
           state.uploadedImages,
-          { maxOutputTokens: 350, temperature: 0.1, timeoutMs: 20000 }
+          { maxOutputTokens: 260, temperature: 0.05, timeoutMs: 20000 }
         );
         const pBox = document.getElementById('w-prompt-textarea');
-        if (pBox && res.text) {
-          pBox.value = res.text;
-          showToast('AI đã đọc xong nội dung đề/số liệu từ ảnh!', 'success');
+        const cleaned = cleanExtractedPromptText(res.text);
+        if (pBox && cleaned) {
+          pBox.value = cleaned;
+          showToast('Đã tự động chép nguyên văn đề bài từ phần trên của ảnh!', 'success');
         }
       } catch (err) {
-        showToast('Lỗi đọc ảnh AI: ' + err.message, 'error');
+        showToast('Lỗi đọc đề từ ảnh: ' + err.message, 'error');
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -3045,21 +3219,22 @@
       const btn = document.getElementById('hub-btn-ocr');
       if (btn) {
         btn.disabled = true;
-        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Đang đọc đề...`;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Đang chép nguyên văn đề...`;
       }
       try {
         const res = await callGeminiWithFallback(
-          'Extract the IELTS Writing Task 1 prompt and key numbers/stages accurately and concisely in English.',
+          EXACT_PROMPT_OCR_INSTRUCTION,
           state.uploadedImages,
-          { maxOutputTokens: 350, temperature: 0.1, timeoutMs: 20000 }
+          { maxOutputTokens: 260, temperature: 0.05, timeoutMs: 20000 }
         );
         const hBox = document.getElementById('hub-custom-prompt');
-        if (hBox && res.text) {
-          hBox.value = res.text;
-          showToast('AI đã điền đề từ ảnh vào ô nhập đề!', 'success');
+        const cleaned = cleanExtractedPromptText(res.text);
+        if (hBox && cleaned) {
+          hBox.value = cleaned;
+          showToast('Đã tự động chép nguyên văn đề bài ở trên ảnh vào ô nhập đề!', 'success');
         }
       } catch (err) {
-        showToast('Lỗi đọc ảnh AI: ' + err.message, 'error');
+        showToast('Lỗi đọc đề từ ảnh: ' + err.message, 'error');
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -3069,15 +3244,15 @@
     }
 
     function setVisualScalePercent(pct) {
-      const clamped = Math.max(80, Math.min(160, Number(pct) || 115));
+      const clamped = Math.max(80, Math.min(250, Number(pct) || 100));
       state.visualScale = clamped;
-      const scaleFactor = clamped / 100;
       const inner = document.getElementById('w-visual-scale-inner');
       const slider = document.getElementById('w-visual-scale-slider');
       const label = document.getElementById('w-visual-scale-label');
       if (inner) {
-        inner.style.transform = `scale(${scaleFactor})`;
-        inner.style.width = `${(100 / scaleFactor).toFixed(2)}%`;
+        inner.style.transform = 'none';
+        inner.style.width = `${clamped}%`;
+        inner.style.minWidth = `${clamped}%`;
       }
       if (slider && Number(slider.value) !== clamped) {
         slider.value = String(clamped);
@@ -3088,7 +3263,7 @@
     }
 
     function adjustVisualScale(delta) {
-      setVisualScalePercent((state.visualScale || 115) + Number(delta || 0));
+      setVisualScalePercent((state.visualScale || 100) + Number(delta || 0));
     }
 
     function openVisualLightbox() {
