@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="vi" class="light">
 <head>
@@ -186,977 +187,102 @@
   <div id="mobile-backdrop" onclick="closeMobileDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-40 hidden lg:hidden"></div>
 
   <!-- ======================================================================= -->
-  <!-- LEFT SIDEBAR                                                            -->
+  <!-- MODAL: ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN                                    -->
   <!-- ======================================================================= -->
-  <aside id="left-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
-    <div class="p-4 overflow-y-auto flex-1 space-y-4">
-      <!-- Brand Header -->
-      <div class="flex items-center justify-between px-1">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl brand-gradient-bg text-white flex items-center justify-center font-black text-xs shadow-sm">IELTS</div>
-          <div>
-            <h1 class="font-extrabold text-sm text-slate-900 dark:text-white leading-tight">IELTS Journey</h1>
-            <p class="text-[11px] text-slate-400 font-medium">Thiện Tân RTDB • IDP AI</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeMobileDrawer()" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <!-- User & RTDB Sync Card -->
-      <div class="p-3 rounded-2xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div id="user-avatar-badge" class="w-8 h-8 rounded-xl brand-gradient-bg text-white flex items-center justify-center font-black text-xs shrink-0">?</div>
-            <div class="min-w-0">
-              <p id="user-display-name" class="text-xs font-extrabold text-slate-900 dark:text-white truncate">Chưa đăng nhập</p>
-              <p id="user-sync-hint" class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold truncate">Tự lưu phiên &amp; RTDB</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="openAuthModal('login')" class="px-2 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-extrabold transition cursor-pointer">
-              Đăng nhập
-            </button>
-            <button id="btn-logout-sidebar" type="button" onclick="logoutCurrentUser()" class="hidden px-2 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 text-[11px] font-extrabold transition cursor-pointer" title="Đăng xuất">
-              <i class="fa-solid fa-right-from-bracket"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Gemini API Key Card -->
-      <div class="p-3 rounded-2xl bg-brand-50/80 dark:bg-brand-600/15 border border-brand-200/80 dark:border-brand-700/40 space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-extrabold text-brand-700 dark:text-brand-200 flex items-center gap-1.5">
-            <i class="fa-solid fa-key"></i> Gemini API Key
-          </span>
-          <span id="api-status-dot" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">Chưa test</span>
-        </div>
-        <div class="flex gap-1.5">
-          <input
-            id="sidebar-api-key"
-            type="password"
-            placeholder="Dán AIzaSy... vào đây"
-            oninput="autoSaveApiKey(this.value)"
-            onchange="saveApiKeyFromInput(this.value)"
-            class="w-full min-w-0 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500"
-          />
-          <button
-            type="button"
-            onclick="testGeminiConnection()"
-            id="btn-test-key"
-            class="px-2.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-extrabold shrink-0 transition cursor-pointer"
-          >
-            Test
-          </button>
-        </div>
-        <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
-          Tự lưu máy + RTDB · Fallback: <strong>gemini-3-flash-preview</strong>
-        </p>
-      </div>
-
-      <!-- Navigation Menu -->
-      <nav class="space-y-1">
-        <button type="button" onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-brand-50 text-brand-700 dark:bg-brand-600/20 dark:text-brand-200 transition cursor-pointer">
-          <i class="fa-solid fa-house w-4 text-center"></i>
-          <span>Dashboard</span>
-        </button>
-
-        <!-- Writing Submenu -->
-        <div>
-          <button type="button" onclick="toggleSubmenu('menu-writing', 'arrow-writing')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-            <span class="flex items-center gap-3">
-              <i class="fa-solid fa-pen-nib w-4 text-center text-brand-600"></i>
-              <span>Phòng Luyện Writing</span>
-            </span>
-            <i id="arrow-writing" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform rotate-180"></i>
-          </button>
-          <div id="menu-writing" class="submenu open pl-7 pr-1 pt-1 space-y-1">
-            <button type="button" onclick="navigateTo('writing-task1')" data-nav="writing-task1" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-              <span>Writing Task 1</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-bold">Hình + 4 phần</span>
-            </button>
-            <button type="button" onclick="navigateTo('writing-task2')" data-nav="writing-task2" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-              <span>Writing Task 2</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-bold">4 phần</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Speaking Submenu -->
-        <div>
-          <button type="button" onclick="toggleSubmenu('menu-speaking', 'arrow-speaking')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-            <span class="flex items-center gap-3">
-              <i class="fa-solid fa-microphone-lines w-4 text-center text-rose-500"></i>
-              <span>Phòng Luyện Speaking</span>
-            </span>
-            <i id="arrow-speaking" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform"></i>
-          </button>
-          <div id="menu-speaking" class="submenu pl-7 pr-1 pt-1 space-y-1">
-            <button type="button" onclick="navigateTo('speaking-1')" data-nav="speaking-1" class="nav-item w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-              Part 1: Phỏng vấn
-            </button>
-            <button type="button" onclick="navigateTo('speaking-2')" data-nav="speaking-2" class="nav-item w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-              Part 2: Cue Card
-            </button>
-            <button type="button" onclick="navigateTo('speaking-3')" data-nav="speaking-3" class="nav-item w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-              Part 3: Thảo luận
-            </button>
-          </div>
-        </div>
-
-        <button type="button" onclick="navigateTo('community')" data-nav="community" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-          <span class="flex items-center gap-3">
-            <i class="fa-solid fa-earth-asia w-4 text-center text-sky-500"></i>
-            <span>Kho Đề Cộng Đồng</span>
-          </span>
-          <span id="nav-comm-count" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-brand-100 text-brand-700 dark:bg-brand-600/30 dark:text-brand-200">8</span>
-        </button>
-
-        <button type="button" onclick="navigateTo('saved')" data-nav="saved" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-          <span class="flex items-center gap-3">
-            <i class="fa-solid fa-folder-open w-4 text-center text-emerald-600"></i>
-            <span>Bài Viết Đã Lưu</span>
-          </span>
-          <span id="nav-saved-count" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-700 dark:bg-emerald-600/30 dark:text-emerald-200">0</span>
-        </button>
-
-        <button type="button" onclick="navigateTo('vocab')" data-nav="vocab" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-          <span class="flex items-center gap-3">
-            <i class="fa-solid fa-book-bookmark w-4 text-center text-amber-500"></i>
-            <span>Sổ Tay Từ Vựng</span>
-          </span>
-          <span id="nav-vocab-count" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">3</span>
-        </button>
-
-        <!-- Admin-Only System Tools -->
-        <button id="admin-nav-firebase" type="button" onclick="openFirebaseModal()" class="hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-          <i class="fa-solid fa-database w-4 text-center text-emerald-600"></i>
-          <span>Firebase Config &amp; Rules</span>
-        </button>
-
-        <button id="admin-nav-embed" type="button" onclick="openEmbedModal()" class="hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-          <i class="fa-solid fa-code w-4 text-center text-indigo-500"></i>
-          <span>Lấy Code AI Nhúng Web Khác</span>
-        </button>
-      </nav>
-    </div>
-
-    <!-- Bottom Multi-Color Palette, Theme & Admin HTML Export -->
-    <div class="p-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3 bg-slate-50/70 dark:bg-slate-900">
-      <div class="flex items-center justify-between">
-        <span class="text-[11px] font-bold text-slate-500">Phối màu &amp; Sáng / Tối</span>
-        <button type="button" onclick="toggleThemeMode()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold cursor-pointer">
-          <i class="fa-solid fa-moon text-indigo-500 dark:hidden mr-1"></i>
-          <i class="fa-solid fa-sun text-amber-400 hidden dark:inline mr-1"></i>
-          <span class="dark:hidden">Tối</span>
-          <span class="hidden dark:inline">Sáng</span>
-        </button>
-      </div>
-      <div class="grid grid-cols-5 gap-1.5">
-        <button type="button" onclick="applyColorTheme('purple')" data-color="purple" title="Royal Violet-Indigo" class="h-6 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 ring-2 ring-offset-2 ring-slate-900 dark:ring-white dark:ring-offset-slate-900 transition hover:scale-105 cursor-pointer"></button>
-        <button type="button" onclick="applyColorTheme('emerald')" data-color="emerald" title="Emerald-Teal" class="h-6 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 transition hover:scale-105 cursor-pointer"></button>
-        <button type="button" onclick="applyColorTheme('blue')" data-color="blue" title="Ocean Blue-Cyan" class="h-6 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 transition hover:scale-105 cursor-pointer"></button>
-        <button type="button" onclick="applyColorTheme('rose')" data-color="rose" title="Sunset Rose-Amber" class="h-6 rounded-lg bg-gradient-to-r from-rose-600 to-amber-500 transition hover:scale-105 cursor-pointer"></button>
-        <button type="button" onclick="applyColorTheme('coral')" data-color="coral" title="Warm Coral-Gold" class="h-6 rounded-lg bg-gradient-to-r from-orange-600 to-yellow-500 transition hover:scale-105 cursor-pointer"></button>
-      </div>
-      <button id="admin-btn-download" type="button" onclick="downloadHtmlFile()" class="hidden w-full py-2.5 px-3 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition cursor-pointer">
-        <i class="fa-solid fa-download text-brand-500"></i> Tải File HTML (Dùng Máy Khác)
-      </button>
-    </div>
-  </aside>
-
-  <!-- ======================================================================= -->
-  <!-- MAIN CONTENT WORKSPACE                                                  -->
-  <!-- ======================================================================= -->
-  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1640px] mx-auto w-full">
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 1: DASHBOARD                                                     -->
-    <!-- ===================================================================== -->
-    <section id="view-dashboard" class="page-view hidden space-y-5">
-      <div class="brand-soft-banner rounded-2xl p-5 sm:p-6 border border-brand-200/70 dark:border-brand-700/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-600">IELTS AI MASTER · THIỆN TÂN RTDB STUDIO</span>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">Bảng Điều Khiển Luyện Thi IELTS Chuẩn IDP</h2>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-            Chọn nguồn đề trước khi vào thi, luyện Writing 3 cột chuẩn IDP, chấm điểm AI và đồng bộ cộng đồng realtime.
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-2 shrink-0">
-          <button type="button" onclick="navigateTo('writing-task1')" class="px-4 py-2.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold shadow-md cursor-pointer">
-            <i class="fa-solid fa-pen-nib mr-1.5"></i> Luyện Task 1
-          </button>
-          <button type="button" onclick="navigateTo('writing-task2')" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-extrabold cursor-pointer">
-            <i class="fa-solid fa-file-pen mr-1.5 text-brand-600"></i> Luyện Task 2
-          </button>
-        </div>
-      </div>
-
-      <!-- KPI Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
-          <p class="text-xs font-bold text-slate-400">Band Trung Bình</p>
-          <p id="kpi-overall" class="text-2xl sm:text-3xl font-black text-brand-600 mt-1">6.5</p>
-        </div>
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
-          <p class="text-xs font-bold text-slate-400">Bài Viết &amp; Speaking Đã Lưu</p>
-          <p id="kpi-saved" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">0</p>
-        </div>
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
-          <p class="text-xs font-bold text-slate-400">Từ Vựng Học Thuật</p>
-          <p id="kpi-vocab" class="text-2xl sm:text-3xl font-black text-amber-500 mt-1">3</p>
-        </div>
-      </div>
-
-      <!-- Charts -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
-          <h3 class="font-extrabold text-sm">Bản Đồ 4 Tiêu Chí IDP</h3>
-          <div class="h-60">
-            <canvas id="skillRadarCanvas"></canvas>
-          </div>
-        </div>
-        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
-          <h3 class="font-extrabold text-sm">Biểu Đồ Tiến Độ Band Score</h3>
-          <div class="h-60">
-            <canvas id="progressLineCanvas"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- AI Coach -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <h3 class="font-extrabold text-sm text-brand-600"><i class="fa-solid fa-robot mr-1.5"></i>AI Coach Lộ Trình Cá Nhân</h3>
-          <p id="coach-output-text" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Bấm "Phân tích lộ trình" để AI đề xuất chiến lược nâng band dựa trên các bài chấm gần nhất.
-          </p>
-        </div>
-        <button type="button" onclick="runAICoach()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shrink-0 cursor-pointer">
-          Phân tích lộ trình
-        </button>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 2: WRITING STUDIO (3-OPTION PICKER -> 3-COLUMN EXAM ROOM)        -->
-    <!-- ===================================================================== -->
-    <section id="view-writing" class="page-view space-y-4">
-      <!-- Top Studio Header Bar -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl px-4 sm:px-5 py-3.5 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-        <div class="flex items-center gap-3">
-          <button type="button" onclick="navigateTo('dashboard')" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold cursor-pointer" title="Về Dashboard">
-            <i class="fa-solid fa-arrow-left"></i>
-          </button>
-          <div>
-            <div class="flex items-center gap-2">
-              <span id="w-mode-badge" class="px-2.5 py-0.5 rounded-md brand-gradient-bg text-white text-[11px] font-extrabold">WRITING TASK 1</span>
-              <span id="w-stage-pill" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-extrabold">CHỌN CÁCH LẤY ĐỀ</span>
-            </div>
-            <h2 id="w-mode-heading" class="text-base sm:text-lg font-extrabold mt-0.5">Phòng Luyện Writing Task 1</h2>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
-            <button type="button" onclick="navigateTo('writing-task1')" id="tab-w-t1" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer">Task 1</button>
-            <button type="button" onclick="navigateTo('writing-task2')" id="tab-w-t2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Task 2</button>
-          </div>
-          <button id="btn-change-prompt" type="button" onclick="showWritingHub()" class="hidden px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 border border-brand-200/70 dark:border-brand-700/40 text-xs font-extrabold cursor-pointer">
-            <i class="fa-solid fa-repeat mr-1"></i> Đổi đề / Chọn lại cách lấy đề
-          </button>
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs">
-            <i class="fa-regular fa-clock"></i>
-            <span id="w-timer-display" class="font-mono font-extrabold">00:00:00</span>
-            <button type="button" onclick="toggleWritingTimer()" id="w-timer-btn" class="underline font-bold cursor-pointer">Dừng</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- STEP A: 3-OPTION PROMPT SELECTION SCREEN -->
-      <div id="w-selection-hub" class="space-y-5">
-        <div class="brand-soft-banner rounded-2xl p-5 sm:p-6 border border-brand-200/70 dark:border-brand-700/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-600">BƯỚC 1 · CHỌN NGUỒN ĐỀ TRƯỚC KHI VÀO PHÒNG THI</span>
-            <h3 id="hub-title" class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-0.5">Chọn 1 trong 3 cách lấy đề Writing Task 1</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-              Tự tạo/nhập đề, chọn đề trực tiếp từ cộng đồng RTDB, hoặc tạo đề ngẫu nhiên bằng AI kèm quy trình / bản đồ / biểu đồ chi tiết.
-            </p>
-          </div>
-          <span class="px-3.5 py-2 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700 text-xs font-extrabold text-brand-700 dark:text-brand-300 shrink-0">
-            <i class="fa-solid fa-columns mr-1.5"></i> Phòng thi 3 cột chuẩn IDP
-          </span>
-        </div>
-
-        <!-- 3 Selection Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <button type="button" onclick="selectHubTab('custom')" id="hub-card-custom" class="elevate-card text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border-2 border-brand-500 shadow-sm space-y-2.5 cursor-pointer">
-            <div class="w-11 h-11 rounded-2xl brand-gradient-bg text-white flex items-center justify-center text-lg shadow-sm">
-              <i class="fa-solid fa-pen-to-square"></i>
-            </div>
-            <h4 class="font-extrabold text-base text-slate-900 dark:text-white">1. Tạo / Nhập Đề Mới</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Nhập đề bài mới, tải ảnh biểu đồ/sơ đồ/bản đồ lên hoặc để AI đọc chữ trực tiếp từ ảnh.
-            </p>
-          </button>
-
-          <button type="button" onclick="selectHubTab('community')" id="hub-card-community" class="elevate-card text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-2.5 cursor-pointer">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-lg shadow-sm">
-              <i class="fa-solid fa-earth-asia"></i>
-            </div>
-            <h4 class="font-extrabold text-base text-slate-900 dark:text-white">2. Lấy Đề Từ Cộng Đồng</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Chọn ngay đề từ danh sách cộng đồng realtime (có Process, Map, Line, Bar, Pie, Table) và bấm Làm đề này.
-            </p>
-          </button>
-
-          <button type="button" onclick="selectHubTab('random')" id="hub-card-random" class="elevate-card text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-2.5 cursor-pointer">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-rose-500 text-white flex items-center justify-center text-lg shadow-sm">
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
-            </div>
-            <h4 class="font-extrabold text-base text-slate-900 dark:text-white">3. Tạo Đề Ngẫu Nhiên Bằng AI</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Sinh đề ngẫu nhiên với sơ đồ Process 2 giai đoạn có hình minh họa từng bước, Map Before/After, Line, Bar, Table, Pie hoặc Mixed.
-            </p>
-          </button>
-        </div>
-
-        <!-- Hub Panel 1: Custom Prompt Input -->
-        <div id="hub-panel-custom" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="font-extrabold text-sm sm:text-base">Nhập Đề Bài Mới &amp; Hình Minh Họa</h4>
-            <button type="button" onclick="fillSampleWritingPrompt()" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 text-xs font-extrabold cursor-pointer">
-              <i class="fa-solid fa-sparkles mr-1"></i> Điền nhanh đề mẫu
-            </button>
-          </div>
-          <textarea
-            id="hub-custom-prompt"
-            rows="4"
-            placeholder="Nhập hoặc dán đề bài IELTS Writing tại đây..."
-            class="w-full rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500"
-          ></textarea>
-
-          <div id="hub-custom-img-wrap" class="space-y-3">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <label class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-extrabold cursor-pointer">
-                <i class="fa-solid fa-image text-brand-600 mr-1.5"></i> Tải ảnh biểu đồ / bản đồ / quy trình
-                <input id="hub-image-file-input" type="file" accept="image/*" multiple class="hidden" onchange="onUploadWritingImages(event)" />
-              </label>
-              <button id="hub-btn-ocr" type="button" onclick="ocrUploadedImagesToHub()" class="hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">
-                <i class="fa-solid fa-eye mr-1"></i> AI đọc đề từ ảnh
-              </button>
-            </div>
-            <div id="hub-uploaded-preview" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-          </div>
-
-          <div class="flex justify-end pt-2">
-            <button type="button" onclick="startExamFromCustomHub()" class="px-6 py-3 rounded-xl brand-gradient-bg text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-brand-600/20 cursor-pointer">
-              Vào Phòng Thi 3 Cột <i class="fa-solid fa-arrow-right ml-1.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Hub Panel 2: Community Prompt Picker -->
-        <div id="hub-panel-community" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h4 class="font-extrabold text-sm sm:text-base">Chọn Đề Từ Cộng Đồng (<span id="hub-comm-mode-label">Writing Task 1</span>)</h4>
-              <p class="text-xs text-slate-500">Bấm <strong>Làm đề này</strong> để vào thẳng phòng thi 3 cột và làm bài ngay.</p>
-            </div>
-            <input
-              id="hub-comm-search"
-              oninput="renderHubCommunityCards()"
-              type="text"
-              placeholder="Lọc nhanh theo từ khóa..."
-              class="sm:w-64 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
-            />
-          </div>
-          <div id="hub-community-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-        </div>
-
-        <!-- Hub Panel 3: AI Random Generator -->
-        <div id="hub-panel-random" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="font-extrabold text-sm sm:text-base">Tạo Đề Ngẫu Nhiên Bằng AI (Chi Tiết Process / Map / Chart)</h4>
-              <p class="text-xs text-slate-500">
-                Quy trình 2 giai đoạn có hình minh họa từng bước, bản đồ Before &amp; After, biểu đồ và tự động đồng bộ cộng đồng (chống trùng).
-              </p>
-            </div>
-            <span id="w-random-seed-label" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-mono font-bold text-slate-600 dark:text-slate-300">Seed: #2026</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-            <div id="hub-random-type-wrap" class="sm:col-span-5">
-              <label class="text-[11px] font-bold text-slate-500 block mb-1">Dạng biểu đồ / sơ đồ Task 1</label>
-              <select id="w-random-chart-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-extrabold">
-                <option value="process">Process (Quy trình 2 giai đoạn có hình minh họa)</option>
-                <option value="map">Map (Bản đồ Before &amp; After có la bàn)</option>
-                <option value="line">Line Graph (Biểu đồ đường)</option>
-                <option value="bar">Bar Chart (Biểu đồ cột)</option>
-                <option value="table">Table (Bảng số liệu)</option>
-                <option value="pie">Pie Chart (Biểu đồ tròn)</option>
-                <option value="mixed">Mixed (Biểu đồ kết hợp bảng)</option>
-              </select>
-            </div>
-            <div id="hub-random-hint-wrap" class="sm:col-span-7">
-              <label class="text-[11px] font-bold text-slate-500 block mb-1">Chủ đề gợi ý (tùy chọn)</label>
-              <input
-                id="w-random-topic-hint"
-                type="text"
-                placeholder="Ví dụ: quy trình sản xuất ván gỗ chipboard, cải tạo khu mỏ than, năng lượng tái tạo..."
-                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
-              />
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
-            <button
-              type="button"
-              onclick="generateAIRandomWritingAndEnter()"
-              id="btn-ai-random-t1"
-              class="px-6 py-3 rounded-xl brand-gradient-bg text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-brand-600/20 flex items-center gap-2 cursor-pointer"
-            >
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
-              <span>Tạo Đề Ngẫu Nhiên &amp; Vào Phòng Thi</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- STEP B: 3-COLUMN EXAM WORKSPACE -->
-      <div id="w-exam-workspace" class="hidden space-y-5">
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-
-          <!-- COLUMN 1 (LEFT - 5 COLS): PROMPT & RESIZABLE VISUAL / TASK 2 OUTLINE -->
-          <div class="xl:col-span-5 xl:sticky xl:top-5 space-y-4">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
-              <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
-                <span id="w-gen-type-badge" class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 dark:bg-brand-600/30 dark:text-brand-200 text-[11px] font-extrabold">ĐỀ BÀI THI</span>
-                <button type="button" onclick="showWritingHub()" class="text-[11px] font-extrabold text-brand-600 hover:underline cursor-pointer">
-                  <i class="fa-solid fa-repeat mr-1"></i> Đổi đề / Chọn lại
-                </button>
-              </div>
-
-              <!-- Prompt Box -->
-              <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/70 p-3.5 space-y-1.5">
-                <textarea id="w-prompt-textarea" rows="3" class="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed focus:outline-none resize-y"></textarea>
-              </div>
-
-              <!-- TASK 1 ONLY: Direct Live Resize Visual Box (No Repeated Zoom Needed) -->
-              <div id="w-task1-visual-section" class="space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">Hình / Quy Trình / Biểu Đồ:</span>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" onclick="adjustVisualScale(-15)" title="Thu nhỏ hình" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-black cursor-pointer">
-                      <i class="fa-solid fa-minus"></i>
-                    </button>
-                    <input
-                      id="w-visual-scale-slider"
-                      type="range"
-                      min="80"
-                      max="160"
-                      value="115"
-                      step="5"
-                      oninput="setVisualScalePercent(this.value)"
-                      title="Kéo để tăng/giảm kích thước hình trực tiếp khi viết"
-                      class="w-24 accent-brand-600 cursor-pointer"
-                    />
-                    <button type="button" onclick="adjustVisualScale(15)" title="Tăng kích thước hình trực tiếp" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-black cursor-pointer">
-                      <i class="fa-solid fa-plus"></i>
-                    </button>
-                    <span id="w-visual-scale-label" class="text-[11px] font-mono font-extrabold text-brand-600 min-w-[40px] text-center">115%</span>
-                    <button type="button" onclick="openVisualLightbox()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold cursor-pointer">
-                      <i class="fa-solid fa-expand mr-1"></i> Zoom
-                    </button>
-                    <button type="button" onclick="downloadActiveVisualPng()" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold cursor-pointer">
-                      <i class="fa-solid fa-download mr-1"></i> PNG
-                    </button>
-                    <label class="px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 text-[11px] font-extrabold cursor-pointer">
-                      <i class="fa-solid fa-image mr-1"></i> Đổi ảnh
-                      <input id="w-image-file-input" type="file" accept="image/*" multiple class="hidden" onchange="onUploadWritingImages(event)" />
-                    </label>
-                  </div>
-                </div>
-
-                <div id="w-visual-resize-stage" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 min-h-[260px] overflow-auto">
-                  <div id="w-visual-scale-inner" style="transform: scale(1.15); transform-origin: top left; width: 86.96%; transition: transform 0.14s ease;">
-                    <div id="w-default-svg-box" onclick="openVisualLightbox()" class="cursor-zoom-in"></div>
-                    <div id="w-uploaded-images" class="space-y-2.5"></div>
-                  </div>
-                </div>
-                <button id="btn-ocr-images" type="button" onclick="ocrUploadedImages()" class="hidden w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
-                  <i class="fa-solid fa-eye"></i> AI Đọc Số Liệu / Đề Từ Ảnh
-                </button>
-              </div>
-
-              <!-- TASK 2 ONLY: AI Outline & Key Arguments (NO IMAGE) -->
-              <div id="w-task2-guide-section" class="hidden space-y-3">
-                <div class="p-3.5 rounded-xl brand-soft-banner border border-brand-200/70 dark:border-brand-700/40 space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-brand-700 dark:text-brand-200"><i class="fa-solid fa-lightbulb mr-1.5"></i>Gợi Ý Dàn Ý &amp; Luận Điểm (AI)</span>
-                    <button type="button" onclick="brainstormTask2Ideas()" id="btn-t2-brainstorm" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-[11px] font-extrabold cursor-pointer">
-                      Tạo dàn ý AI
-                    </button>
-                  </div>
-                  <div id="t2-brainstorm-box" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-1">
-                    <p>• <strong>Introduction:</strong> Paraphrase đề bài + nêu rõ quan điểm (Thesis statement).</p>
-                    <p>• <strong>Body 1:</strong> Luận điểm chính 1 + giải thích + ví dụ thực tế.</p>
-                    <p>• <strong>Body 2:</strong> Luận điểm đối chiếu / mở rộng + phân tích hệ quả.</p>
-                    <p>• <strong>Conclusion:</strong> Tóm tắt 2 ý chính và khẳng định lại lập trường.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- COLUMN 2 (MIDDLE - 4 COLS): 4 STRUCTURED WRITING BOXES -->
-          <div class="xl:col-span-4 space-y-4">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-                <div class="flex items-center gap-2.5">
-                  <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">Bài Sample AI</span>
-                  <button type="button" id="btn-toggle-sample" onclick="toggleSamplePanel()" aria-pressed="false" class="w-10 h-5 rounded-full bg-slate-300 dark:bg-slate-700 relative transition cursor-pointer">
-                    <span id="sample-toggle-knob" class="block w-4 h-4 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
-                  </button>
-                </div>
-                <div class="flex items-center gap-2.5">
-                  <span class="text-xs font-bold text-slate-600 dark:text-slate-300">
-                    Word count: <span id="w-total-words" class="text-brand-600 font-black">0</span> <span id="w-target-words" class="text-slate-400 text-[11px]">/ 150+</span>
-                  </span>
-                  <button type="button" onclick="resetEssayBoxes()" class="text-xs text-slate-400 hover:text-rose-500 font-bold cursor-pointer" title="Xóa trắng 4 ô">
-                    <i class="fa-solid fa-rotate-left"></i>
-                  </button>
-                </div>
-              </div>
-
-              <div id="w-inline-sample-box" class="hidden p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-xs text-slate-700 dark:text-slate-200 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-extrabold text-amber-800 dark:text-amber-300"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Bài mẫu tham khảo Band 8.5</span>
-                  <button type="button" onclick="generateSampleScaffold()" class="text-[11px] font-extrabold text-brand-600 underline cursor-pointer">Sinh bài mẫu AI</button>
-                </div>
-                <p id="w-inline-sample-text" class="leading-relaxed whitespace-pre-line">
-                  Bấm "Sinh bài mẫu AI" để nhận bài mẫu Band 8.5 tham khảo cho đề bài hiện tại.
-                </p>
-              </div>
-
-              <!-- 4 Structured Boxes -->
-              <div class="space-y-1">
-                <div class="flex justify-between text-xs">
-                  <label id="box-label-1" class="font-extrabold text-slate-800 dark:text-slate-100">Introduction</label>
-                  <span id="box-wc-1" class="text-slate-400 font-semibold">0 từ</span>
-                </div>
-                <textarea id="essay-box-1" oninput="recalcWordCounts()" rows="2" placeholder="Nhập phần viết của bạn ở đây..." class="w-full rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
-              </div>
-
-              <div class="space-y-1">
-                <div class="flex justify-between text-xs">
-                  <label id="box-label-2" class="font-extrabold text-slate-800 dark:text-slate-100">Overview</label>
-                  <span id="box-wc-2" class="text-slate-400 font-semibold">0 từ</span>
-                </div>
-                <textarea id="essay-box-2" oninput="recalcWordCounts()" rows="3" placeholder="Nhập phần viết của bạn ở đây..." class="w-full rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
-              </div>
-
-              <div class="space-y-1">
-                <div class="flex justify-between text-xs">
-                  <label id="box-label-3" class="font-extrabold text-slate-800 dark:text-slate-100">Body 1</label>
-                  <span id="box-wc-3" class="text-slate-400 font-semibold">0 từ</span>
-                </div>
-                <textarea id="essay-box-3" oninput="recalcWordCounts()" rows="4" placeholder="Nhập phần viết của bạn ở đây..." class="w-full rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
-              </div>
-
-              <div class="space-y-1">
-                <div class="flex justify-between text-xs">
-                  <label id="box-label-4" class="font-extrabold text-slate-800 dark:text-slate-100">Body 2</label>
-                  <span id="box-wc-4" class="text-slate-400 font-semibold">0 từ</span>
-                </div>
-                <textarea id="essay-box-4" oninput="recalcWordCounts()" rows="4" placeholder="Nhập phần viết của bạn ở đây..." class="w-full rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
-              </div>
-
-              <!-- Bottom Action Bar -->
-              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
-                <button type="button" onclick="saveAndPublishPrompt()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
-                  <i class="fa-solid fa-share-nodes"></i>
-                  <span>Lưu &amp; Đẩy Lên Cộng Đồng</span>
-                </button>
-                <button type="button" onclick="gradeWritingIDP()" id="btn-submit-grade" class="flex-1 py-3 px-4 rounded-xl brand-gradient-bg text-white font-extrabold text-xs shadow-md shadow-brand-600/20 flex items-center justify-center gap-1.5 transition cursor-pointer">
-                  <i class="fa-solid fa-sparkles"></i>
-                  <span>Chấm Điểm Chuẩn IDP</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- COLUMN 3 (RIGHT - 3 COLS): BUILT-IN DICTIONARY & ACADEMIC CHIPS -->
-          <div class="xl:col-span-3 xl:sticky xl:top-5 space-y-4">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between min-h-[460px] space-y-4">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
-                  <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                    <i class="fa-solid fa-book-open text-emerald-600"></i> Tra từ vựng AI
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  </span>
-                  <span class="text-[10px] font-bold text-slate-400">Band 8.0+</span>
-                </div>
-
-                <div id="dict-result-box" class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 p-3 min-h-[185px] max-h-[260px] overflow-y-auto text-xs space-y-2">
-                  <p class="text-slate-400 leading-relaxed">
-                    Tra từ hoặc cụm từ Việt-Anh / Anh-Việt để lấy từ vựng học thuật, collocation và ví dụ chuẩn IELTS.
-                  </p>
-                </div>
-
-                <div class="space-y-1.5">
-                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Cụm từ ăn điểm nhanh:</p>
-                  <div id="quick-vocab-chips" class="flex flex-wrap gap-1.5"></div>
-                </div>
-              </div>
-
-              <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] font-extrabold">
-                  <button type="button" id="dict-tab-vi-en" onclick="setDictDirection('vi-en')" class="py-1.5 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer">
-                    Tra Việt-Anh
-                  </button>
-                  <button type="button" id="dict-tab-en-vi" onclick="setDictDirection('en-vi')" class="py-1.5 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer">
-                    Tra Anh-Việt
-                  </button>
-                </div>
-                <textarea
-                  id="dict-query-input"
-                  rows="2"
-                  maxlength="80"
-                  oninput="updateDictCharCount()"
-                  placeholder="Nhập cụm Tiếng Việt cần tra..."
-                  class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500"
-                ></textarea>
-                <div class="flex items-center justify-between">
-                  <span id="dict-char-count" class="text-[10px] font-semibold text-slate-400">0/80 ký tự</span>
-                  <button type="button" onclick="lookupExamDictionary()" id="btn-dict-lookup" class="px-3.5 py-1.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
-                    Tra từ vựng
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Grading Spinner -->
-        <div id="w-loading-panel" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-8 border border-brand-500/40 text-center space-y-3">
-          <div class="w-12 h-12 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin mx-auto"></div>
-          <h3 class="font-extrabold text-base text-brand-600">Giám khảo AI IDP đang chấm bài...</h3>
-          <p id="w-loading-sub" class="text-xs text-slate-500">Đang phân tích 4 tiêu chí IDP &amp; đồng bộ kết quả lên Firebase RTDB...</p>
-        </div>
-
-        <!-- Grading Result Panel -->
-        <div id="w-result-panel" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 space-y-5">
-          <div class="p-4 rounded-2xl brand-gradient-bg text-white flex items-center justify-between gap-4">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-90">KẾT QUẢ CHẤM CHUẨN IDP</span>
-                <span id="w-used-model-tag" class="px-2 py-0.5 rounded bg-white/20 text-[10px] font-mono">gemini-3-flash-preview</span>
-              </div>
-              <p id="w-res-summary" class="text-xs sm:text-sm mt-1 leading-relaxed"></p>
-            </div>
-            <div class="w-16 h-16 rounded-2xl bg-white/20 border border-white/30 flex flex-col items-center justify-center shrink-0">
-              <span id="w-res-overall" class="text-2xl font-black leading-none">7.0</span>
-              <span class="text-[10px] font-bold mt-0.5">BAND</span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
-              <div class="flex justify-between items-center mb-1">
-                <span id="w-crit1-title" class="text-xs font-extrabold text-slate-600 dark:text-slate-300">Task Achievement</span>
-                <span id="w-crit1-score" class="text-sm font-black text-brand-600">7.0</span>
-              </div>
-              <p id="w-crit1-text" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"></p>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
-              <div class="flex justify-between items-center mb-1">
-                <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300">Coherence &amp; Cohesion</span>
-                <span id="w-crit2-score" class="text-sm font-black text-sky-600">7.0</span>
-              </div>
-              <p id="w-crit2-text" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"></p>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
-              <div class="flex justify-between items-center mb-1">
-                <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300">Lexical Resource</span>
-                <span id="w-crit3-score" class="text-sm font-black text-emerald-600">7.0</span>
-              </div>
-              <p id="w-crit3-text" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"></p>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
-              <div class="flex justify-between items-center mb-1">
-                <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300">Grammatical Range</span>
-                <span id="w-crit4-score" class="text-sm font-black text-amber-600">7.0</span>
-              </div>
-              <p id="w-crit4-text" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"></p>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-600">
-              <i class="fa-solid fa-bug mr-1"></i>Phân Tích Lỗi Sai &amp; Giải Pháp Nâng Band
-            </h4>
-            <div id="w-res-errors" class="space-y-2"></div>
-          </div>
-
-          <div class="space-y-2">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-600">
-              <i class="fa-solid fa-bookmark mr-1"></i>Từ Vựng Nâng Cấp (Bấm để lưu vào Sổ Tay)
-            </h4>
-            <div id="w-res-vocab" class="flex flex-wrap gap-2"></div>
-          </div>
-
-          <div class="space-y-2">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">
-              <i class="fa-solid fa-crown mr-1"></i>Bài Mẫu Tham Khảo Band 8.5+
-            </h4>
-            <div id="w-res-model" class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/50 text-xs sm:text-sm leading-relaxed whitespace-pre-line"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 3: SPEAKING ROOM (PART 1, PART 2, PART 3)                        -->
-    <!-- ===================================================================== -->
-    <section id="view-speaking" class="page-view hidden space-y-5">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span id="sp-badge" class="px-2.5 py-0.5 rounded-md bg-rose-500 text-white text-[11px] font-extrabold">SPEAKING PART 1</span>
-          <h2 id="sp-heading" class="text-xl font-extrabold mt-1">Phòng Luyện IELTS Speaking — Part 1</h2>
-        </div>
-        <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 self-start">
-          <button type="button" onclick="navigateTo('speaking-1')" id="sp-tab-1" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer">Part 1</button>
-          <button type="button" onclick="navigateTo('speaking-2')" id="sp-tab-2" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Part 2</button>
-          <button type="button" onclick="navigateTo('speaking-3')" id="sp-tab-3" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Part 3</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-6 space-y-4">
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase text-brand-600">Câu Hỏi / Cue Card</span>
-              <div class="flex gap-2">
-                <button type="button" onclick="readSpeakingQuestion()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">
-                  <i class="fa-solid fa-volume-high text-brand-600 mr-1"></i> Nghe đề
-                </button>
-                <button type="button" onclick="loadSpeakingSample()" class="px-3 py-1.5 rounded-lg bg-brand-50 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 text-xs font-bold cursor-pointer">
-                  Đổi đề
-                </button>
-              </div>
-            </div>
-            <textarea id="sp-prompt-box" rows="5" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3.5 text-sm leading-relaxed"></textarea>
-          </div>
-
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
-            <div class="flex flex-col items-center py-2 space-y-2">
-              <button id="sp-mic-btn" type="button" onclick="toggleSpeakingRecord()" class="w-16 h-16 rounded-full bg-rose-500 hover:bg-rose-600 text-white flex items-center justify-center text-xl shadow-lg transition cursor-pointer">
-                <i id="sp-mic-icon" class="fa-solid fa-microphone"></i>
-              </button>
-              <p id="sp-mic-label" class="text-xs font-bold text-slate-500">Bấm Micro để ghi âm &amp; chuyển giọng nói thành văn bản</p>
-              <audio id="sp-audio-player" controls class="hidden w-full max-w-sm h-9"></audio>
-            </div>
-            <textarea id="sp-transcript-box" rows="5" placeholder="Nội dung bài nói của bạn..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3.5 text-sm leading-relaxed"></textarea>
-            <button type="button" onclick="gradeSpeakingIDP()" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer">
-              <i class="fa-solid fa-sparkles mr-1.5"></i> Chấm Điểm Speaking Chuẩn IDP
-            </button>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6">
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 space-y-4">
-            <h3 class="font-extrabold text-base">Đánh Giá Speaking Chi Tiết</h3>
-            <div id="sp-feedback-output" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-              Ghi âm câu trả lời hoặc nhập bài nói ở cột bên trái, sau đó bấm <strong>Chấm Điểm Speaking Chuẩn IDP</strong>.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 4: KHO ĐỀ CỘNG ĐỒNG                                              -->
-    <!-- ===================================================================== -->
-    <section id="view-community" class="page-view hidden space-y-5">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-xl sm:text-2xl font-extrabold">Kho Đề &amp; Bài Chia Sẻ Cộng Đồng</h2>
-              <span id="comm-admin-badge" class="hidden px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-extrabold">ADMIN MODE</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Đồng bộ realtime qua Firebase RTDB: mọi người xem được đề &amp; bài chia sẻ; tác giả tự xóa bài mình, Admin (<strong>thientan</strong>) xóa mọi bài.
-            </p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="syncFromFirebase(true)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold cursor-pointer">
-              <i class="fa-solid fa-rotate text-emerald-600 mr-1"></i> Làm mới
-            </button>
-            <button type="button" onclick="navigateTo('writing-task1')" class="px-4 py-2.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
-              <i class="fa-solid fa-plus mr-1.5"></i> Đăng Đề / Làm Bài
-            </button>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <input
-            id="comm-search"
-            oninput="renderCommunity()"
-            type="text"
-            placeholder="Tìm đề Writing Task 1, Task 2 hoặc tên tác giả..."
-            class="sm:col-span-8 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm"
-          />
-          <select id="comm-filter" onchange="renderCommunity()" class="sm:col-span-4 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold">
-            <option value="ALL">Tất cả loại đề</option>
-            <option value="Writing Task 1">Writing Task 1</option>
-            <option value="Writing Task 2">Writing Task 2</option>
-          </select>
-        </div>
-      </div>
-      <div id="community-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 5: BÀI VIẾT ĐÃ LƯU                                               -->
-    <!-- ===================================================================== -->
-    <section id="view-saved" class="page-view hidden space-y-5">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold">Bài Viết Đã Lưu</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Xem chi tiết, mở lại vào phòng thi 3 cột để sửa/lưu lại hoặc xóa khỏi RTDB.</p>
-        </div>
-        <button type="button" onclick="navigateTo('writing-task1')" class="px-4 py-2.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">+ Làm bài mới</button>
-      </div>
-      <div id="saved-list" class="space-y-4"></div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 6: SỔ TAY TỪ VỰNG                                              -->
-    <!-- ===================================================================== -->
-    <section id="view-vocab" class="page-view hidden space-y-5">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 space-y-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold">Sổ Tay Từ Vựng</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-          <input id="vocab-word-input" type="text" placeholder="Từ vựng / Collocation..." class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm" />
-          <input id="vocab-meaning-input" type="text" placeholder="Nghĩa tiếng Việt..." class="sm:col-span-4 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm" />
-          <input id="vocab-example-input" type="text" placeholder="Câu ví dụ..." class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm" />
-          <button type="button" onclick="addManualVocab()" class="sm:col-span-2 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold cursor-pointer">Thêm từ</button>
-        </div>
-      </div>
-      <div id="vocab-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-  </main>
-
-  <!-- ======================================================================= -->
-  <!-- MODAL: ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN THẬT (RTDB)                        -->
-  <!-- ======================================================================= -->
-  <div id="auth-modal" class="fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
+  <div id="auth-modal" class="fixed inset-0 z-[95] bg-slate-900/70 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <div>
-          <h3 id="auth-modal-title" class="font-extrabold text-base">Đăng Nhập Tài Khoản</h3>
-          <p class="text-[11px] text-slate-500">Tự động lưu phiên, API Key, bài lưu &amp; cộng đồng trên RTDB</p>
-        </div>
-        <button type="button" onclick="closeModal('auth-modal')" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <h3 id="auth-modal-title" class="font-extrabold text-base sm:text-lg">Đăng Nhập Tài Khoản</h3>
+        <button type="button" onclick="closeModal('auth-modal')" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
 
       <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold">
         <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer">Đăng nhập</button>
-        <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer">Đăng ký mới</button>
+        <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer">Đăng ký</button>
       </div>
 
       <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold text-slate-600 dark:text-slate-300 block mb-1">Tên tài khoản / Email</label>
+          <input id="auth-id-input" type="text" placeholder="Nhập tên tài khoản..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold" />
+        </div>
+        <div>
+          <label class="font-bold text-slate-600 dark:text-slate-300 block mb-1">Mật khẩu</label>
+          <input id="auth-pass-input" type="password" placeholder="Nhập mật khẩu..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold" />
+        </div>
         <div id="auth-name-wrap" class="hidden">
-          <label class="font-bold text-slate-500 block mb-1">Họ tên / Tên hiển thị</label>
-          <input id="auth-name-input" type="text" placeholder="Ví dụ: Nguyễn Văn A" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-        </div>
-        <div>
-          <label class="font-bold text-slate-500 block mb-1">Email hoặc Tên đăng nhập</label>
-          <input id="auth-id-input" type="text" placeholder="ban@email.com hoặc ten_dang_nhap" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-        </div>
-        <div>
-          <label class="font-bold text-slate-500 block mb-1">Mật khẩu</label>
-          <input id="auth-pass-input" type="password" placeholder="Nhập mật khẩu..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <label class="font-bold text-slate-600 dark:text-slate-300 block mb-1">Tên hiển thị</label>
+          <input id="auth-name-input" type="text" placeholder="Ví dụ: Minh Anh" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold" />
         </div>
         <div id="auth-target-wrap" class="hidden">
-          <label class="font-bold text-slate-500 block mb-1">Mục tiêu Band IELTS</label>
+          <label class="font-bold text-slate-600 dark:text-slate-300 block mb-1">Mục tiêu Band</label>
           <select id="auth-target-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
-            <option value="6.5">6.5</option>
-            <option value="7.0">7.0</option>
-            <option value="7.5">7.5</option>
-            <option value="8.0">8.0</option>
+            <option value="6.5">Band 6.5</option>
+            <option value="7.0" selected>Band 7.0</option>
+            <option value="7.5">Band 7.5</option>
+            <option value="8.0">Band 8.0+</option>
           </select>
         </div>
       </div>
 
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal('auth-modal')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">Hủy</button>
-        <button type="button" id="auth-submit-btn" onclick="submitAuthForm()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold cursor-pointer">Đăng nhập</button>
+        <button type="button" id="auth-submit-btn" onclick="submitAuthForm()" class="px-5 py-2.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">Đăng nhập</button>
       </div>
     </div>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL: FIREBASE CONFIG & RULES (ADMIN ONLY)                             -->
+  <!-- MODAL: FIREBASE CONFIG & TEST                                         -->
   <!-- ======================================================================= -->
-  <div id="firebase-modal" class="fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+  <div id="firebase-modal" class="fixed inset-0 z-[95] bg-slate-900/70 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-base">Firebase Realtime Database Config (Admin)</h3>
-        <button type="button" onclick="closeModal('firebase-modal')" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <h3 class="font-extrabold text-base sm:text-lg">Firebase Realtime Database Config</h3>
+        <button type="button" onclick="closeModal('firebase-modal')" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
-      <div class="space-y-2.5 text-xs">
-        <div>
-          <label class="font-bold text-slate-500 block mb-1">Database URL</label>
-          <input id="fb-url-input" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono" />
-        </div>
+      <div class="space-y-2 text-xs">
+        <label class="font-bold text-slate-600 dark:text-slate-300 block">Realtime Database URL</label>
+        <input id="fb-url-input" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs" />
+        <pre id="fb-test-output" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 whitespace-pre-wrap text-[11px]">Sẵn sàng kiểm tra kết nối RTDB.</pre>
+      </div>
+      <div class="flex justify-between gap-2 pt-2">
+        <button type="button" onclick="testFirebaseConnection()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">Test kết nối</button>
         <div class="flex gap-2">
-          <button type="button" onclick="saveFirebaseUrlFromModal()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">Lưu &amp; Đồng bộ</button>
-          <button type="button" onclick="testFirebaseConnection()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold cursor-pointer">Test RTDB</button>
+          <button type="button" onclick="closeModal('firebase-modal')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">Đóng</button>
+          <button type="button" onclick="saveFirebaseUrlFromModal()" class="px-4 py-2 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">Lưu URL</button>
         </div>
       </div>
-      <pre id="fb-test-output" class="p-3 rounded-xl bg-slate-950 text-emerald-300 font-mono text-[11px] whitespace-pre-wrap"></pre>
     </div>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL: EMBED AI GRADER CODE FOR EXTERNAL WEBSITES (ADMIN ONLY)          -->
+  <!-- MODAL: LẤY CODE NHÚNG WEB KHÁC (ADMIN)                                  -->
   <!-- ======================================================================= -->
-  <div id="embed-modal" class="fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+  <div id="embed-modal" class="fixed inset-0 z-[95] bg-slate-900/70 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <div>
-          <h3 class="font-extrabold text-lg">Code AI Chấm Bài Chuẩn IDP — Nhúng Vào Website Khác</h3>
-          <p class="text-xs text-slate-500">Chỉ hiển thị cho tài khoản Admin (thientan).</p>
-        </div>
+        <h3 class="font-extrabold text-base sm:text-lg">Code AI Nhúng Web Khác</h3>
         <button type="button" onclick="closeModal('embed-modal')" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
-      <pre id="embed-code-block" class="p-4 rounded-xl bg-slate-950 text-emerald-300 text-[11px] font-mono overflow-x-auto max-h-80 leading-relaxed"></pre>
-      <div class="flex justify-end gap-2.5">
+      <pre id="embed-code-block" class="p-4 rounded-xl bg-slate-950 text-emerald-300 text-[11px] overflow-x-auto max-h-72 font-mono"></pre>
+      <div class="flex justify-end gap-2">
         <button type="button" onclick="closeModal('embed-modal')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">Đóng</button>
-        <button type="button" onclick="copyEmbedCode()" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold cursor-pointer">
-          <i class="fa-solid fa-copy mr-1.5"></i> Copy Code Nhúng
-        </button>
+        <button type="button" onclick="copyEmbedCode()" class="px-4 py-2 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">Sao chép code</button>
       </div>
     </div>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL: PHÓNG TO HÌNH / BIỂU ĐỒ TASK 1                                   -->
+  <!-- MODAL: PHÓNG TO HÌNH / SƠ ĐỒ TASK 1                                     -->
   <!-- ======================================================================= -->
-  <div id="visual-lightbox" class="fixed inset-0 z-[95] bg-slate-900/75 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-4xl w-full p-5 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+  <div id="visual-lightbox" class="fixed inset-0 z-[95] bg-slate-900/80 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-4xl w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-base">Xem Phóng To Hình / Biểu Đồ Task 1</h3>
+        <h3 class="font-extrabold text-base">Xem Phóng To Hình / Sơ Đồ Task 1</h3>
         <button type="button" onclick="closeVisualLightbox()" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
-      <div id="lightbox-body" class="flex items-center justify-center min-h-[240px] rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 overflow-auto"></div>
+      <div id="lightbox-body" class="flex items-center justify-center min-h-[240px]"></div>
     </div>
   </div>
 
@@ -1183,23 +309,715 @@
   </div>
 
   <!-- ======================================================================= -->
+  <!-- MODAL: GỬI BÀI TRỰC TIẾP CHO TÀI KHOẢN (HỘP THƯ)                      -->
+  <!-- ======================================================================= -->
+  <div id="send-account-modal" class="fixed inset-0 z-[95] bg-slate-900/70 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base sm:text-lg">Gửi Bài Viết &amp; Hình Vào Hộp Thư</h3>
+        <button type="button" onclick="closeModal('send-account-modal')" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold text-slate-600 dark:text-slate-300 block mb-1">Tên tài khoản người nhận</label>
+          <input id="send-recipient-input" type="text" placeholder="Nhập tên tài khoản người nhận..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold" />
+        </div>
+        <div>
+          <label class="font-bold text-slate-600 dark:text-slate-300 block mb-1">Đề bài</label>
+          <textarea id="send-preview-prompt" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"></textarea>
+        </div>
+        <div>
+          <label class="font-bold text-slate-600 dark:text-slate-300 block mb-1">Bài làm</label>
+          <textarea id="send-preview-essay" rows="5" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"></textarea>
+        </div>
+        <p id="send-visual-summary" class="text-[11px] font-bold text-brand-600"></p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal('send-account-modal')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">Hủy</button>
+        <button type="button" onclick="submitDirectInboxMessage()" class="px-5 py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-extrabold cursor-pointer">Gửi ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- LEFT SIDEBAR & MAIN CONTENT SHELL                                       -->
+  <!-- ======================================================================= -->
+  <aside id="left-sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between p-4 -translate-x-full lg:translate-x-0 transition-transform duration-200 overflow-y-auto">
+    <div class="space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl brand-gradient-bg text-white flex items-center justify-center font-black text-sm shadow-sm shrink-0">IELTS</div>
+          <div class="min-w-0">
+            <p class="font-black text-sm text-slate-900 dark:text-white truncate">IELTS AI Master</p>
+            <p class="text-[11px] text-slate-400 truncate">Realtime Writing &amp; Speaking</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeMobileDrawer()" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- User Session Box -->
+      <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="user-avatar-badge" class="w-9 h-9 rounded-xl brand-gradient-bg text-white font-black text-xs flex items-center justify-center shrink-0">?</div>
+            <div class="min-w-0">
+              <p id="user-display-name" class="text-xs font-extrabold text-slate-900 dark:text-white truncate">Chưa đăng nhập</p>
+              <p id="user-sync-hint" class="text-[10px] text-slate-400 truncate">Tự lưu phiên &amp; RTDB</p>
+            </div>
+          </div>
+          <button type="button" id="btn-logout-sidebar" onclick="logoutCurrentUser()" class="hidden px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[10px] font-extrabold cursor-pointer">
+            Thoát
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" onclick="openAuthModal('login')" class="py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-extrabold hover:border-brand-500 cursor-pointer">
+            Đăng nhập
+          </button>
+          <button type="button" onclick="openAuthModal('register')" class="py-1.5 px-2.5 rounded-xl brand-gradient-bg text-white text-[11px] font-extrabold cursor-pointer">
+            Đăng ký
+          </button>
+        </div>
+      </div>
+
+      <!-- Per-Account Gemini API Key -->
+      <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="sidebar-api-key" class="text-[11px] font-extrabold text-slate-700 dark:text-slate-200">Gemini API Key</label>
+          <span id="api-status-dot" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">Chưa test</span>
+        </div>
+        <div class="flex gap-1.5">
+          <input
+            id="sidebar-api-key"
+            type="password"
+            oninput="autoSaveApiKey(this.value)"
+            onchange="saveApiKeyFromInput(this.value)"
+            placeholder="AIzaSy..."
+            class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-mono"
+          />
+          <button type="button" id="btn-test-key" onclick="testGeminiConnection()" class="px-2.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-extrabold cursor-pointer shrink-0">
+            Test
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="space-y-1 text-xs font-bold">
+        <button type="button" data-nav="dashboard" onclick="navigateTo('dashboard')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-gauge-high w-4 text-brand-600"></i> Tổng Quan &amp; Tiến Độ</span>
+        </button>
+
+        <div>
+          <button type="button" onclick="toggleSubmenu('submenu-writing', 'arrow-writing')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
+            <span class="flex items-center gap-2.5"><i class="fa-solid fa-pen-nib w-4 text-brand-600"></i> Phòng Luyện Writing</span>
+            <i id="arrow-writing" class="fa-solid fa-chevron-down text-[10px] transition-transform rotate-180"></i>
+          </button>
+          <div id="submenu-writing" class="submenu open pl-7 pr-1 space-y-1 mt-1">
+            <button type="button" data-nav="writing-task1" onclick="navigateTo('writing-task1')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">
+              <span>Writing Task 1</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-brand-100 text-brand-700">Hình + 4p</span>
+            </button>
+            <button type="button" data-nav="writing-task2" onclick="navigateTo('writing-task2')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">
+              <span>Writing Task 2</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">4 phần</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <button type="button" onclick="toggleSubmenu('submenu-speaking', 'arrow-speaking')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
+            <span class="flex items-center gap-2.5"><i class="fa-solid fa-microphone-lines w-4 text-rose-500"></i> Phòng Luyện Speaking</span>
+            <i id="arrow-speaking" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+          </button>
+          <div id="submenu-speaking" class="submenu pl-7 pr-1 space-y-1 mt-1">
+            <button type="button" data-nav="speaking-1" onclick="navigateTo('speaking-1')" class="nav-item w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">Speaking Part 1</button>
+            <button type="button" data-nav="speaking-2" onclick="navigateTo('speaking-2')" class="nav-item w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">Speaking Part 2</button>
+            <button type="button" data-nav="speaking-3" onclick="navigateTo('speaking-3')" class="nav-item w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">Speaking Part 3</button>
+          </div>
+        </div>
+
+        <button type="button" data-nav="community" onclick="navigateTo('community')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-globe w-4 text-sky-600"></i> Kho Đề Cộng Đồng</span>
+          <span id="nav-comm-count" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-brand-100 text-brand-700">0</span>
+        </button>
+
+        <button type="button" data-nav="inbox" onclick="navigateTo('inbox')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-envelope-open-text w-4 text-fuchsia-600"></i> Hộp Thư Bài Gửi</span>
+          <span id="nav-inbox-count" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-700">0</span>
+        </button>
+
+        <button type="button" data-nav="saved" onclick="navigateTo('saved')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-bookmark w-4 text-emerald-600"></i> Bài Viết Đã Lưu</span>
+          <span id="nav-saved-count" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">0</span>
+        </button>
+
+        <button type="button" data-nav="vocab" onclick="navigateTo('vocab')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-book-open w-4 text-amber-500"></i> Sổ Tay Từ Vựng</span>
+          <span id="nav-vocab-count" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">0</span>
+        </button>
+
+        <button type="button" id="admin-nav-firebase" onclick="openFirebaseModal()" class="hidden w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-database w-4 text-emerald-600"></i> Firebase Config &amp; Test</span>
+        </button>
+
+        <button type="button" id="admin-nav-embed" onclick="openEmbedModal()" class="hidden w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-code w-4 text-indigo-600"></i> Lấy Code Nhúng Web</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Theme & Palette Controls -->
+    <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-extrabold text-slate-500">Sáng / Tối &amp; Phối Màu</span>
+        <button type="button" onclick="toggleThemeMode()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-extrabold cursor-pointer">
+          <span class="dark:hidden"><i class="fa-solid fa-moon mr-1"></i>Tối</span>
+          <span class="hidden dark:inline"><i class="fa-solid fa-sun mr-1 text-amber-400"></i>Sáng</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between gap-1.5">
+        <button type="button" data-color="purple" onclick="applyColorTheme('purple')" class="w-6 h-6 rounded-full bg-violet-600 cursor-pointer"></button>
+        <button type="button" data-color="emerald" onclick="applyColorTheme('emerald')" class="w-6 h-6 rounded-full bg-emerald-600 cursor-pointer"></button>
+        <button type="button" data-color="blue" onclick="applyColorTheme('blue')" class="w-6 h-6 rounded-full bg-blue-600 cursor-pointer"></button>
+        <button type="button" data-color="rose" onclick="applyColorTheme('rose')" class="w-6 h-6 rounded-full bg-rose-600 cursor-pointer"></button>
+        <button type="button" data-color="coral" onclick="applyColorTheme('coral')" class="w-6 h-6 rounded-full bg-orange-600 cursor-pointer"></button>
+      </div>
+      <button type="button" id="admin-btn-download" onclick="downloadHtmlFile()" class="hidden w-full py-2 px-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-extrabold cursor-pointer">
+        <i class="fa-solid fa-download mr-1.5"></i> Tải File HTML (Admin)
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: DASHBOARD                                                   -->
+    <!-- ===================================================================== -->
+    <section id="view-dashboard" class="page-view hidden space-y-6">
+      <div class="brand-soft-banner rounded-3xl p-6 border border-brand-200/60 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/80 dark:bg-slate-900 text-brand-700 dark:text-brand-300 text-[11px] font-black">REALTIME IELTS STUDIO</span>
+          <h1 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">Lộ Trình Luyện Thi IELTS Thông Minh</h1>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Đồng bộ đề thi cộng đồng, hộp thư đánh giá bài viết và chấm điểm chuẩn IDP.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="navigateTo('writing-task1')" class="px-4 py-2.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
+            Luyện Writing Task 1
+          </button>
+          <button type="button" onclick="navigateTo('writing-task2')" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-extrabold cursor-pointer">
+            Luyện Writing Task 2
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
+          <p class="text-xs font-bold text-slate-400">Band Trung Bình</p>
+          <p id="kpi-overall" class="text-2xl font-black text-brand-600 mt-1">6.5</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
+          <p class="text-xs font-bold text-slate-400">Bài Viết Đã Lưu</p>
+          <p id="kpi-saved" class="text-2xl font-black text-emerald-600 mt-1">0</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
+          <p class="text-xs font-bold text-slate-400">Từ Vựng Sổ Tay</p>
+          <p id="kpi-vocab" class="text-2xl font-black text-amber-600 mt-1">0</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
+          <h2 class="font-extrabold text-sm">Biểu Đồ Năng Lực 4 Tiêu Chí</h2>
+          <div class="h-60"><canvas id="skillRadarCanvas"></canvas></div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
+          <h2 class="font-extrabold text-sm">Tiến Độ Band Điểm Gần Đây</h2>
+          <div class="h-60"><canvas id="progressLineCanvas"></canvas></div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-extrabold text-sm">AI Study Coach</h2>
+          <button type="button" onclick="runAICoach()" class="px-3.5 py-1.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
+            Nhận lộ trình AI
+          </button>
+        </div>
+        <p id="coach-output-text" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Bấm "Nhận lộ trình AI" để nhận kế hoạch cải thiện band điểm cá nhân hóa.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: WRITING WORKSPACE (3-OPTION PICKER -> 3-COLUMN EXAM ROOM)     -->
+    <!-- ===================================================================== -->
+    <section id="view-writing" class="page-view hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="w-mode-badge" class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-[10px] font-black">WRITING TASK 1</span>
+            <span id="w-stage-pill" class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-black">CHỌN CÁCH LẤY ĐỀ</span>
+          </div>
+          <h1 id="w-mode-heading" class="text-base sm:text-xl font-black text-slate-900 dark:text-white">Phòng Luyện Writing Task 1 — Hình + 4 Phần Chuẩn IDP</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+            <button type="button" id="tab-w-t1" onclick="setWritingTaskMode('task1', { openSelectionPicker: true })" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer">Task 1</button>
+            <button type="button" id="tab-w-t2" onclick="setWritingTaskMode('task2', { openSelectionPicker: true })" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Task 2</button>
+          </div>
+          <button type="button" id="btn-change-prompt" onclick="showWritingHub()" class="hidden px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-extrabold cursor-pointer">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Đổi đề khác
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 1: 3-OPTION PROMPT SELECTION HUB -->
+      <div id="w-selection-hub" class="space-y-5">
+        <div>
+          <h2 id="hub-title" class="text-sm sm:text-base font-black text-slate-800 dark:text-slate-100">Chọn 1 trong 3 cách lấy đề Writing Task 1</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button type="button" id="hub-card-custom" onclick="selectHubTab('custom')" class="elevate-card text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-2.5 cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-black"><i class="fa-solid fa-file-pen"></i></div>
+            <p class="font-extrabold text-sm">1. Tạo / Nhập Đề Mới</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Tự nhập đề bài hoặc tải ảnh biểu đồ/quy trình lên rồi vào phòng thi.</p>
+          </button>
+
+          <button type="button" id="hub-card-community" onclick="selectHubTab('community')" class="elevate-card text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-2.5 cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-black"><i class="fa-solid fa-users"></i></div>
+            <p class="font-extrabold text-sm">2. Lấy Đề Từ Cộng Đồng</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Chọn đề có sẵn từ kho cộng đồng (<span id="hub-comm-mode-label">Writing Task 1</span>) và làm bài ngay.</p>
+          </button>
+
+          <button type="button" id="hub-card-random" onclick="selectHubTab('random')" class="elevate-card text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border-2 border-brand-500 shadow-sm space-y-2.5 cursor-pointer">
+            <div class="w-10 h-10 rounded-xl brand-gradient-bg text-white flex items-center justify-center font-black"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <p class="font-extrabold text-sm">3. Tạo Đề Ngẫu Nhiên Bằng AI</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Sinh đề ngẫu nhiên kèm sơ đồ quy trình 2 giai đoạn, biểu đồ hoặc bản đồ chi tiết.</p>
+          </button>
+        </div>
+
+        <!-- Tab 1: Custom Prompt -->
+        <div id="hub-panel-custom" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <label for="hub-custom-prompt" class="text-xs font-extrabold">Nhập nội dung đề bài</label>
+            <button type="button" onclick="fillSampleWritingPrompt()" class="text-xs font-extrabold text-brand-600 hover:underline cursor-pointer">Nạp đề mẫu</button>
+          </div>
+          <textarea id="hub-custom-prompt" rows="3" placeholder="Nhập đề bài IELTS Writing..." class="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+
+          <div id="hub-custom-img-wrap" class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-extrabold cursor-pointer">
+                <i class="fa-solid fa-image mr-1.5 text-brand-600"></i> Tải ảnh đề / sơ đồ lên
+                <input id="hub-image-file-input" type="file" accept="image/*" multiple onchange="onUploadWritingImages(event)" class="hidden" />
+              </label>
+              <button type="button" id="hub-btn-ocr" onclick="ocrUploadedImagesToHub()" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">
+                <i class="fa-solid fa-text-height mr-1"></i> AI đọc đề từ ảnh
+              </button>
+            </div>
+            <div id="hub-uploaded-preview" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="startExamFromCustomHub()" class="px-5 py-2.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
+              Vào phòng thi ngay <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Community Picker -->
+        <div id="hub-panel-community" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="font-extrabold text-sm">Danh Sách Đề Cộng Đồng</h3>
+            <input id="hub-comm-search" type="text" oninput="renderHubCommunityCards()" placeholder="Tìm theo tên hoặc từ khóa đề..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs w-full sm:w-64" />
+          </div>
+          <div id="hub-community-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Tab 3: AI Random Generator -->
+        <div id="hub-panel-random" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-extrabold text-sm">Tạo Đề Ngẫu Nhiên Bằng AI</h3>
+            <span id="w-random-seed-label" class="text-xs font-mono font-bold text-slate-400">Seed: #2026</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div id="hub-random-type-wrap" class="sm:col-span-5">
+              <label for="w-random-chart-type" class="text-[11px] font-bold text-slate-500 block mb-1">Dạng hình / biểu đồ Task 1</label>
+              <select id="w-random-chart-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                <option value="process" selected>Process Diagram (Quy trình 2 giai đoạn + hình)</option>
+                <option value="map">Map (Bản đồ Before &amp; After)</option>
+                <option value="line">Line Graph (Biểu đồ đường)</option>
+                <option value="bar">Bar Chart (Biểu đồ cột)</option>
+                <option value="pie">Pie Chart (Biểu đồ tròn)</option>
+                <option value="table">Table (Bảng số liệu)</option>
+                <option value="mixed">Mixed Chart + Table</option>
+              </select>
+            </div>
+            <div id="hub-random-hint-wrap" class="sm:col-span-7">
+              <label for="w-random-topic-hint" class="text-[11px] font-bold text-slate-500 block mb-1">Gợi ý chủ đề (tùy chọn)</label>
+              <input id="w-random-topic-hint" type="text" placeholder="Ví dụ: chipboard, olive oil, harbour, transport..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" id="btn-ai-random-t1" onclick="generateAIRandomWritingAndEnter()" class="px-5 py-2.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Tạo Đề Ngẫu Nhiên &amp; Vào Phòng Thi</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: 3-COLUMN EXAM WORKSPACE -->
+      <div id="w-exam-workspace" class="hidden space-y-5">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+          <!-- Column 1: Prompt & Visual / Task 2 Guide -->
+          <div class="xl:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="w-gen-type-badge" class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-[10px] font-black">TASK 1</span>
+              <div class="flex items-center gap-1.5">
+                <label class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-bold cursor-pointer">
+                  <i class="fa-solid fa-upload mr-1"></i> Ảnh
+                  <input id="w-image-file-input" type="file" accept="image/*" multiple onchange="onUploadWritingImages(event)" class="hidden" />
+                </label>
+                <button type="button" id="btn-ocr-images" onclick="ocrUploadedImages()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">OCR</button>
+              </div>
+            </div>
+
+            <textarea id="w-prompt-textarea" rows="4" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold leading-relaxed"></textarea>
+
+            <!-- Task 1 Visual Box with Direct Scale Slider & Zoom -->
+            <div id="w-task1-visual-section" class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/70 p-2 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="adjustVisualScale(-10)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-black cursor-pointer">-</button>
+                  <input id="w-visual-scale-slider" type="range" min="80" max="160" step="5" value="115" oninput="setVisualScalePercent(this.value)" class="w-20 accent-brand-600 cursor-pointer" />
+                  <button type="button" onclick="adjustVisualScale(10)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-black cursor-pointer">+</button>
+                  <span id="w-visual-scale-label" class="text-[10px] font-mono font-extrabold text-brand-600">115%</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="openVisualLightbox()" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-extrabold cursor-pointer">
+                    <i class="fa-solid fa-expand mr-1"></i>Phóng to
+                  </button>
+                  <button type="button" onclick="downloadActiveVisualPng()" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-extrabold cursor-pointer">
+                    <i class="fa-solid fa-download mr-1"></i>PNG
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 overflow-auto max-h-[430px]">
+                <div id="w-visual-scale-inner" class="origin-top-left transition-transform duration-150">
+                  <div id="w-uploaded-images" class="space-y-2"></div>
+                  <div id="w-default-svg-box"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Task 2 Outline Helper -->
+            <div id="w-task2-guide-section" class="hidden space-y-2.5 p-3.5 rounded-2xl bg-brand-50/50 dark:bg-brand-950/20 border border-brand-200/60 dark:border-brand-800/40">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-brand-700 dark:text-brand-300">Gợi Ý Dàn Ý Task 2</span>
+                <button type="button" onclick="brainstormTask2Ideas()" class="px-2.5 py-1 rounded-lg brand-gradient-bg text-white text-[10px] font-extrabold cursor-pointer">Lập dàn ý AI</button>
+              </div>
+              <div id="t2-brainstorm-box" class="text-xs text-slate-600 dark:text-slate-300">Bấm "Lập dàn ý AI" để xem cấu trúc 4 đoạn gợi ý cho đề này.</div>
+            </div>
+          </div>
+
+          <!-- Column 2: 4-Box Essay Editor & Actions -->
+          <div class="xl:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-2">
+                <button type="button" id="btn-toggle-sample" aria-pressed="false" onclick="toggleSamplePanel()" class="w-10 h-5 rounded-full bg-slate-300 dark:bg-slate-700 relative transition cursor-pointer">
+                  <span id="sample-toggle-knob" class="w-4 h-4 rounded-full bg-white block translate-x-0.5 transition-transform"></span>
+                </button>
+                <span class="text-xs font-extrabold">Bài mẫu</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-extrabold">
+                <span><span id="w-total-words" class="text-brand-600">0</span> <span id="w-target-words" class="text-slate-400">/ 150+</span></span>
+                <span id="w-timer-display" class="font-mono text-slate-700 dark:text-slate-200">00:00:00</span>
+                <button type="button" id="w-timer-btn" onclick="toggleWritingTimer()" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] cursor-pointer">Dừng</button>
+              </div>
+            </div>
+
+            <div id="w-inline-sample-box" class="hidden p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/40 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-black text-amber-800 dark:text-amber-300">Gợi Ý Bài Viết Mẫu</span>
+                <button type="button" onclick="generateSampleScaffold()" class="text-[11px] font-extrabold text-brand-600 hover:underline cursor-pointer">Sinh bài mẫu mới</button>
+              </div>
+              <p id="w-inline-sample-text" class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed"></p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-extrabold">
+                  <label id="box-label-1" for="essay-box-1" class="text-brand-700 dark:text-brand-300">Introduction</label>
+                  <span id="box-wc-1" class="text-slate-400">0 từ</span>
+                </div>
+                <textarea id="essay-box-1" rows="3" oninput="recalcWordCounts()" placeholder="Nhập phần viết của bạn ở đây..." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm"></textarea>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-extrabold">
+                  <label id="box-label-2" for="essay-box-2" class="text-sky-700 dark:text-sky-300">Overview</label>
+                  <span id="box-wc-2" class="text-slate-400">0 từ</span>
+                </div>
+                <textarea id="essay-box-2" rows="3" oninput="recalcWordCounts()" placeholder="Nhập phần viết của bạn ở đây..." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm"></textarea>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-extrabold">
+                  <label id="box-label-3" for="essay-box-3" class="text-emerald-700 dark:text-emerald-300">Body 1</label>
+                  <span id="box-wc-3" class="text-slate-400">0 từ</span>
+                </div>
+                <textarea id="essay-box-3" rows="4" oninput="recalcWordCounts()" placeholder="Nhập phần viết của bạn ở đây..." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm"></textarea>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-extrabold">
+                  <label id="box-label-4" for="essay-box-4" class="text-amber-700 dark:text-amber-300">Body 2</label>
+                  <span id="box-wc-4" class="text-slate-400">0 từ</span>
+                </div>
+                <textarea id="essay-box-4" rows="4" oninput="recalcWordCounts()" placeholder="Nhập phần viết của bạn ở đây..." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm"></textarea>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+              <button type="button" id="btn-submit-grade" onclick="gradeWritingIDP()" class="py-2.5 px-3 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
+                <i class="fa-solid fa-award mr-1"></i> Chấm Điểm IDP
+              </button>
+              <button type="button" onclick="saveAndPublishPrompt()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+                <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Lưu &amp; Lên Cộng Đồng
+              </button>
+              <button type="button" onclick="openSendToAccountModal()" class="py-2.5 px-3 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-extrabold cursor-pointer">
+                <i class="fa-solid fa-paper-plane mr-1"></i> Gửi Tài Khoản
+              </button>
+            </div>
+          </div>
+
+          <!-- Column 3: Dictionary & Quick Phrases -->
+          <div class="xl:col-span-3 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+            <h3 class="font-extrabold text-sm flex items-center gap-2">
+              <i class="fa-solid fa-language text-brand-600"></i> Tra Từ Vựng
+            </h3>
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] font-extrabold">
+              <button type="button" id="dict-tab-vi-en" onclick="setDictDirection('vi-en')" class="py-1.5 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer">Việt - Anh</button>
+              <button type="button" id="dict-tab-en-vi" onclick="setDictDirection('en-vi')" class="py-1.5 rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer">Anh - Việt</button>
+            </div>
+            <div class="space-y-2">
+              <input id="dict-query-input" type="text" maxlength="80" oninput="updateDictCharCount()" placeholder="Nhập cụm Tiếng Việt cần tra..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+              <div class="flex items-center justify-between">
+                <span id="dict-char-count" class="text-[10px] text-slate-400">0/80 ký tự</span>
+                <button type="button" onclick="lookupExamDictionary()" class="px-3 py-1.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">Tra từ</button>
+              </div>
+            </div>
+            <div id="dict-result-box" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 text-xs min-h-[110px]">
+              <p class="text-slate-400">Kết quả tra từ và câu ví dụ IELTS sẽ hiện tại đây.</p>
+            </div>
+            <div class="space-y-1.5">
+              <p class="text-[11px] font-extrabold text-slate-500">Chèn cụm từ nhanh</p>
+              <div id="quick-vocab-chips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grading Loading & Result Panel -->
+        <div id="w-loading-panel" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+          <i class="fa-solid fa-spinner fa-spin text-2xl text-brand-600"></i>
+          <p class="text-xs font-extrabold">Giám khảo AI chuẩn IDP đang chấm bài của bạn...</p>
+        </div>
+
+        <div id="w-result-panel" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span id="w-used-model-tag" class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-[10px] font-black">GEMINI</span>
+              <h3 class="font-extrabold text-base sm:text-lg mt-1">Kết Quả Chấm Điểm Chi Tiết</h3>
+            </div>
+            <div class="text-right">
+              <p class="text-[11px] font-bold text-slate-400">Overall Band</p>
+              <p id="w-res-overall" class="text-3xl font-black text-brand-600">7.0</p>
+            </div>
+          </div>
+          <p id="w-res-summary" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+              <div class="flex justify-between text-xs font-extrabold"><span id="w-crit1-title">Task Achievement</span><span id="w-crit1-score" class="text-brand-600">7.0</span></div>
+              <p id="w-crit1-text" class="text-xs text-slate-600 dark:text-slate-300"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+              <div class="flex justify-between text-xs font-extrabold"><span>Coherence &amp; Cohesion</span><span id="w-crit2-score" class="text-brand-600">7.0</span></div>
+              <p id="w-crit2-text" class="text-xs text-slate-600 dark:text-slate-300"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+              <div class="flex justify-between text-xs font-extrabold"><span>Lexical Resource</span><span id="w-crit3-score" class="text-brand-600">7.0</span></div>
+              <p id="w-crit3-text" class="text-xs text-slate-600 dark:text-slate-300"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+              <div class="flex justify-between text-xs font-extrabold"><span>Grammatical Range</span><span id="w-crit4-score" class="text-brand-600">7.0</span></div>
+              <p id="w-crit4-text" class="text-xs text-slate-600 dark:text-slate-300"></p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-xs font-extrabold uppercase text-rose-600">Lỗi Cần Khắc Phục</h4>
+            <div id="w-res-errors" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-xs font-extrabold uppercase text-brand-600">Từ Vựng Gợi Ý (Bấm để lưu sổ tay)</h4>
+            <div id="w-res-vocab" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="space-y-1.5">
+            <h4 class="text-xs font-extrabold uppercase text-emerald-600">Bài Viết Tham Khảo Band Cao</h4>
+            <pre id="w-res-model" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 whitespace-pre-wrap text-xs leading-relaxed font-sans"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: SPEAKING WORKSPACE                                            -->
+    <!-- ===================================================================== -->
+    <section id="view-speaking" class="page-view hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span id="sp-badge" class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[10px] font-black">SPEAKING PART 1</span>
+          <h1 id="sp-heading" class="text-lg sm:text-xl font-black mt-1">Phòng Luyện IELTS Speaking — Part 1</h1>
+        </div>
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <button type="button" id="sp-tab-1" onclick="setSpeakingPart(1)" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer">Part 1</button>
+          <button type="button" id="sp-tab-2" onclick="setSpeakingPart(2)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Part 2</button>
+          <button type="button" id="sp-tab-3" onclick="setSpeakingPart(3)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Part 3</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold">Câu Hỏi Phỏng Vấn</span>
+            <div class="flex gap-2">
+              <button type="button" onclick="readSpeakingQuestion()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer"><i class="fa-solid fa-volume-high mr-1"></i> Nghe</button>
+              <button type="button" onclick="loadSpeakingSample()" class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 text-xs font-extrabold cursor-pointer">Đổi câu hỏi</button>
+            </div>
+          </div>
+          <textarea id="sp-prompt-box" rows="5" class="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold"></textarea>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="sp-mic-btn" onclick="toggleSpeakingRecord()" class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer">
+              <i id="sp-mic-icon" class="fa-solid fa-microphone"></i>
+              <span id="sp-mic-label">Bắt đầu ghi âm</span>
+            </button>
+            <audio id="sp-audio-player" controls class="hidden h-9 max-w-full"></audio>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+          <label for="sp-transcript-box" class="text-xs font-extrabold block">Bản Ghi Âm / Câu Trả Lời Của Bạn</label>
+          <textarea id="sp-transcript-box" rows="6" placeholder="Nội dung ghi âm hoặc câu trả lời tiếng Anh của bạn..." class="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+          <button type="button" onclick="gradeSpeakingIDP()" class="px-5 py-2.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
+            Chấm Điểm Speaking AI
+          </button>
+          <div id="sp-feedback-output" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs min-h-[90px]">
+            <p class="text-slate-400">Nhận xét chi tiết về Speaking sẽ hiển thị ở đây.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: COMMUNITY PROMPTS BANK                                        -->
+    <!-- ===================================================================== -->
+    <section id="view-community" class="page-view hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <h1 class="text-lg sm:text-xl font-black">Kho Đề Cộng Đồng</h1>
+          <span id="comm-admin-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black">ADMIN MODE</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input id="comm-search" type="text" oninput="renderCommunity()" placeholder="Tìm đề, tác giả..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+          <select id="comm-filter" onchange="renderCommunity()" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+            <option value="ALL">Tất cả</option>
+            <option value="Writing Task 1">Writing Task 1</option>
+            <option value="Writing Task 2">Writing Task 2</option>
+          </select>
+        </div>
+      </div>
+      <div id="community-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: INBOX FOR SHARED ESSAYS & RATINGS                              -->
+    <!-- ===================================================================== -->
+    <section id="view-inbox" class="page-view hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-black">Hộp Thư Bài Gửi &amp; Đánh Giá</h1>
+          <p class="text-xs text-slate-400">Xem đầy đủ hình ảnh, sơ đồ, bài viết được gửi tới tài khoản và chấm đánh giá.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="inbox-tab-received" onclick="setInboxFilter('received')" class="px-3.5 py-1.5 rounded-xl bg-fuchsia-600 text-white text-xs font-extrabold cursor-pointer">
+            Nhận được (<span id="inbox-received-count">0</span>)
+          </button>
+          <button type="button" id="inbox-tab-sent" onclick="setInboxFilter('sent')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-extrabold cursor-pointer">
+            Đã gửi (<span id="inbox-sent-count">0</span>)
+          </button>
+          <button type="button" id="inbox-tab-all" onclick="setInboxFilter('all')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-extrabold cursor-pointer">
+            Tất cả (<span id="inbox-all-count">0</span>)
+          </button>
+        </div>
+      </div>
+      <div id="inbox-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: SAVED ESSAYS                                                  -->
+    <!-- ===================================================================== -->
+    <section id="view-saved" class="page-view hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
+        <h1 class="text-lg sm:text-xl font-black">Bài Viết Đã Lưu</h1>
+      </div>
+      <div id="saved-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 7: VOCABULARY NOTEBOOK                                           -->
+    <!-- ===================================================================== -->
+    <section id="view-vocab" class="page-view hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+        <h1 class="text-lg sm:text-xl font-black">Sổ Tay Từ Vựng IELTS</h1>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="vocab-word-input" type="text" placeholder="Từ / cụm từ tiếng Anh..." class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold" />
+          <input id="vocab-meaning-input" type="text" placeholder="Nghĩa tiếng Việt..." class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+          <div class="flex gap-2">
+            <input id="vocab-example-input" type="text" placeholder="Câu ví dụ..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+            <button type="button" onclick="addManualVocab()" class="px-4 py-2.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer shrink-0">Thêm</button>
+          </div>
+        </div>
+      </div>
+      <div id="vocab-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
   <!-- APPLICATION SCRIPT                                                      -->
   <!-- ======================================================================= -->
   <script>
     const DEFAULT_RTDB_URL = 'https://thientan-ielt-default-rtdb.asia-southeast1.firebasedatabase.app';
-    const GEMINI_MODELS = ['gemini-3-flash-preview', 'gemini-2.5-flash'];
     const ADMIN_USERNAME = 'thientan';
     const ADMIN_PASSWORD = String.fromCharCode(84, 97, 110, 48, 48, 54, 116, 101, 111);
+    const GEMINI_MODELS = [
+      'gemini-2.5-flash',
+      'gemini-3-flash-preview',
+      'gemini-2.0-flash'
+    ];
 
     const STORAGE_KEYS = {
-      API_KEY: 'ielts_thientan_gemini_key_v4',
-      ACCOUNT_KEYS: 'ielts_thientan_account_keys_v4',
-      RTDB_URL: 'ielts_thientan_rtdb_url_v4',
-      THEME: 'ielts_thientan_theme_v4',
-      COLOR: 'ielts_thientan_color_v4',
-      USER: 'ielts_thientan_user_v4',
-      LAST_USER: 'ielts_thientan_last_user_v4',
-      CACHE_PREFIX: 'ielts_thientan_cache_v4_'
+      API_KEY: 'ielts_ai_gemini_api_key_v1',
+      ACCOUNT_KEYS: 'ielts_ai_account_api_keys_v1',
+      RTDB_URL: 'ielts_ai_rtdb_url_v1',
+      USER: 'ielts_ai_user_session_v1',
+      LAST_USER: 'ielts_ai_last_user_session_v1',
+      THEME: 'ielts_ai_theme_v1',
+      COLOR: 'ielts_ai_color_v1',
+      CACHE_PREFIX: 'ielts_rtdb_cache_'
     };
 
     const COLOR_THEMES = {
@@ -1217,20 +1035,20 @@
       },
       blue: {
         b50: '#eff6ff', b100: '#dbeafe', b200: '#bfdbfe',
-        b500: '#2563eb', b600: '#1d4ed8', b700: '#1e40af',
-        a50: '#ecfeff', a500: '#0891b2', a600: '#0e7490',
+        b500: '#3b82f6', b600: '#2563eb', b700: '#1d4ed8',
+        a50: '#ecfeff', a500: '#06b6d4', a600: '#0891b2',
         gs: '#2563eb', ge: '#06b6d4'
       },
       rose: {
         b50: '#fff1f2', b100: '#ffe4e6', b200: '#fecdd3',
-        b500: '#e11d48', b600: '#be123c', b700: '#9f1239',
-        a50: '#fffbeb', a500: '#d97706', a600: '#b45309',
-        gs: '#e11d48', ge: '#f59e0b'
+        b500: '#f43f5e', b600: '#e11d48', b700: '#be123c',
+        a50: '#fff7ed', a500: '#f97316', a600: '#ea580c',
+        gs: '#e11d48', ge: '#f97316'
       },
       coral: {
         b50: '#fff7ed', b100: '#ffedd5', b200: '#fed7aa',
-        b500: '#ea580c', b600: '#c2410c', b700: '#9a3412',
-        a50: '#fefce8', a500: '#ca8a04', a600: '#a16207',
+        b500: '#f97316', b600: '#ea580c', b700: '#c2410c',
+        a50: '#fefce8', a500: '#eab308', a600: '#ca8a04',
         gs: '#ea580c', ge: '#eab308'
       }
     };
@@ -1455,6 +1273,8 @@
       visualScale: 115,
       communityPrompts: [...INITIAL_COMMUNITY_PROMPTS],
       communityEssays: [],
+      inboxItems: [],
+      inboxFilter: 'received',
       savedItems: [],
       vocabList: [...INITIAL_VOCAB],
       uploadedImages: [],
@@ -1950,38 +1770,6 @@
       }
     }
 
-    function autoSaveApiKey(val) {
-      const clean = String(val || '').trim();
-      state.apiKey = clean;
-      try {
-        localStorage.setItem(STORAGE_KEYS.API_KEY, clean);
-      } catch (_) {}
-      syncApiKeyBadge(clean);
-
-      clearTimeout(apiKeySaveTimer);
-      apiKeySaveTimer = setTimeout(async () => {
-        if (state.user?.id) {
-          const accKey = encodeAccountKey(state.user.username || state.user.id);
-          await rtdbSet(`users/${accKey}/apiKey`, clean);
-        }
-      }, 350);
-    }
-
-    async function saveApiKeyFromInput(val) {
-      const clean = String(val || '').trim();
-      state.apiKey = clean;
-      try {
-        localStorage.setItem(STORAGE_KEYS.API_KEY, clean);
-      } catch (_) {}
-      syncApiKeyBadge(clean);
-
-      if (state.user?.id) {
-        const accKey = encodeAccountKey(state.user.username || state.user.id);
-        await rtdbSet(`users/${accKey}/apiKey`, clean);
-      }
-      showToast(clean ? 'Đã tự lưu Gemini API Key!' : 'Đã xóa Gemini API Key.', 'info');
-    }
-
     // -----------------------------------------------------------------------
     // FIREBASE REALTIME DATABASE REST HELPERS
     // -----------------------------------------------------------------------
@@ -2100,6 +1888,32 @@
             ? Object.entries(remoteSubmissions).map(([id, v]) => ({ ...v, id }))
             : [];
 
+        const currentUserKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
+        const [remoteUserInbox, remoteSharedSubs] = await Promise.all([
+          currentUserKey ? rtdbGet(`inbox/${currentUserKey}`, null) : Promise.resolve(null),
+          rtdbGet('shared_submissions', null)
+        ]);
+
+        const inboxMap = new Map();
+        if (remoteSharedSubs && typeof remoteSharedSubs === 'object') {
+          Object.entries(remoteSharedSubs).forEach(([msgId, val]) => {
+            if (val && typeof val === 'object') {
+              const entry = { ...val, id: val.id || msgId };
+              inboxMap.set(entry.id, entry);
+            }
+          });
+        }
+        if (remoteUserInbox && typeof remoteUserInbox === 'object') {
+          Object.entries(remoteUserInbox).forEach(([msgId, val]) => {
+            if (val && typeof val === 'object') {
+              const prev = inboxMap.get(msgId) || {};
+              const entry = { ...prev, ...val, id: val.id || msgId };
+              inboxMap.set(entry.id, entry);
+            }
+          });
+        }
+        state.inboxItems = Array.from(inboxMap.values()).sort((a, b) => (Number(b.timestamp || 0) - Number(a.timestamp || 0)));
+
         state.savedItems = Array.isArray(remoteSaved)
           ? remoteSaved
           : remoteSaved && typeof remoteSaved === 'object'
@@ -2116,6 +1930,7 @@
         updateCountsAndKPIs();
         renderCommunity();
         renderHubCommunityCards();
+        renderInboxList();
         renderSavedList();
         renderVocabList();
         renderCharts();
@@ -2131,6 +1946,7 @@
     function updateCountsAndKPIs() {
       const commCountEl = document.getElementById('nav-comm-count');
       const savedCountEl = document.getElementById('nav-saved-count');
+      const inboxCountEl = document.getElementById('nav-inbox-count');
       const vocabCountEl = document.getElementById('nav-vocab-count');
       const kpiSaved = document.getElementById('kpi-saved');
       const kpiVocab = document.getElementById('kpi-vocab');
@@ -2141,6 +1957,22 @@
       if (vocabCountEl) vocabCountEl.textContent = String(state.vocabList.length);
       if (kpiSaved) kpiSaved.textContent = String(state.savedItems.length);
       if (kpiVocab) kpiVocab.textContent = String(state.vocabList.length);
+
+      const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
+      const receivedList = myKey
+        ? state.inboxItems.filter((m) => encodeAccountKey(m.recipientKey || m.recipientId || '') === myKey)
+        : state.inboxItems;
+      const sentList = myKey
+        ? state.inboxItems.filter((m) => encodeAccountKey(m.senderKey || m.senderId || '') === myKey)
+        : [];
+
+      if (inboxCountEl) inboxCountEl.textContent = String(receivedList.length);
+      const recBadge = document.getElementById('inbox-received-count');
+      const sentBadge = document.getElementById('inbox-sent-count');
+      const allBadge = document.getElementById('inbox-all-count');
+      if (recBadge) recBadge.textContent = String(receivedList.length);
+      if (sentBadge) sentBadge.textContent = String(sentList.length);
+      if (allBadge) allBadge.textContent = String(state.inboxItems.length);
 
       if (kpiOverall && state.scoreHistory.length > 0) {
         const avg = state.scoreHistory.reduce((acc, item) => acc + (Number(item.band) || 6.5), 0) / state.scoreHistory.length;
@@ -2272,6 +2104,12 @@
       if (route === 'saved') {
         document.getElementById('view-saved')?.classList.remove('hidden');
         renderSavedList();
+        return;
+      }
+
+      if (route === 'inbox') {
+        document.getElementById('view-inbox')?.classList.remove('hidden');
+        renderInboxList();
         return;
       }
 
@@ -2418,11 +2256,12 @@
           renderUploadedImagesInWorkspace();
           document.getElementById('w-default-svg-box')?.classList.add('hidden');
           state.activeVisualSpec = null;
+        } else if (state.activeVisualSpec) {
+          document.getElementById('w-default-svg-box')?.classList.remove('hidden');
+          document.getElementById('w-default-svg-box').innerHTML = renderVisualSpecHtml(state.activeVisualSpec);
         } else {
           document.getElementById('w-default-svg-box')?.classList.remove('hidden');
-          const spec = buildVisualSpecFromPrompt(promptText, 'process');
-          state.activeVisualSpec = spec;
-          document.getElementById('w-default-svg-box').innerHTML = renderVisualSpecHtml(spec);
+          document.getElementById('w-default-svg-box').innerHTML = renderVisualSpecHtml(null);
         }
       } else {
         clearOldVisuals();
@@ -2458,11 +2297,14 @@
             base64: (item.uploadedPhoto.split(',')[1] || '')
           }];
           renderUploadedImagesInWorkspace();
+        } else if (item.visualSpec) {
+          document.getElementById('w-default-svg-box')?.classList.remove('hidden');
+          state.activeVisualSpec = item.visualSpec;
+          document.getElementById('w-default-svg-box').innerHTML = renderVisualSpecHtml(item.visualSpec);
         } else {
           document.getElementById('w-default-svg-box')?.classList.remove('hidden');
-          const spec = item.visualSpec || buildVisualSpecFromPrompt(item.prompt || '', item.chartType || 'process');
-          state.activeVisualSpec = spec;
-          document.getElementById('w-default-svg-box').innerHTML = renderVisualSpecHtml(spec);
+          state.activeVisualSpec = null;
+          document.getElementById('w-default-svg-box').innerHTML = renderVisualSpecHtml(null);
         }
       }
 
@@ -3304,18 +3146,27 @@
       return parts.join('\n\n').trim();
     }
 
+    function getStructuredEssaySections() {
+      const sections = [];
+      for (let i = 1; i <= 4; i += 1) {
+        const label = document.getElementById(`box-label-${i}`)?.textContent || `Part ${i}`;
+        const text = (document.getElementById(`essay-box-${i}`)?.value || '').trim();
+        sections.push({ index: i, label, text, words: countWords(text) });
+      }
+      return sections;
+    }
+
     function toggleSamplePanel() {
       const box = document.getElementById('w-inline-sample-box');
-      const btn = document.getElementById('btn-toggle-sample');
       const knob = document.getElementById('sample-toggle-knob');
+      const btn = document.getElementById('btn-toggle-sample');
       if (!box) return;
       const opening = box.classList.contains('hidden');
       box.classList.toggle('hidden', !opening);
-      btn?.setAttribute('aria-pressed', String(opening));
+      if (btn) btn.setAttribute('aria-pressed', String(opening));
       if (knob) {
-        knob.className = opening
-          ? 'block w-4 h-4 rounded-full bg-white shadow transform translate-x-5 transition'
-          : 'block w-4 h-4 rounded-full bg-white shadow transform translate-x-0.5 transition';
+        knob.classList.toggle('translate-x-5', opening);
+        knob.classList.toggle('translate-x-0.5', !opening);
       }
       if (btn) {
         btn.className = opening
@@ -3454,13 +3305,17 @@
       const isT2 = state.writingTask === 'task2';
 
       let visualSpec = null;
-      let uploadedPhoto = null;
+      const uploadedImagesCopy = !isT2 && Array.isArray(state.uploadedImages) && state.uploadedImages.length > 0
+        ? state.uploadedImages.map((img) => ({
+            name: img.name || 'image.png',
+            mimeType: img.mimeType || 'image/png',
+            dataUrl: img.dataUrl
+          }))
+        : [];
+      const uploadedPhoto = uploadedImagesCopy.length > 0 ? uploadedImagesCopy[0].dataUrl : null;
 
-      if (!isT2) {
-        if (state.uploadedImages.length > 0) {
-          uploadedPhoto = state.uploadedImages[0].dataUrl;
-        }
-        visualSpec = state.activeVisualSpec || (!uploadedPhoto ? buildVisualSpecFromPrompt(promptText, 'process') : null);
+      if (!isT2 && !uploadedPhoto) {
+        visualSpec = state.activeVisualSpec || null;
       }
 
       return {
@@ -3468,7 +3323,8 @@
         isT2,
         taskLabel: isT2 ? 'Writing Task 2' : 'Writing Task 1',
         visualSpec,
-        uploadedPhoto
+        uploadedPhoto,
+        uploadedImages: uploadedImagesCopy
       };
     }
 
@@ -3499,7 +3355,7 @@
       return false;
     }
 
-    async function autoPublishPromptToCommunity(promptText, visualSpec = null, essayText = '', uploadedPhoto = null) {
+    async function autoPublishPromptToCommunity(promptText, visualSpec = null, essayText = '', uploadedPhoto = null, uploadedImages = []) {
       const cleanPrompt = String(promptText || '').trim();
       if (!cleanPrompt) return null;
 
@@ -3511,22 +3367,26 @@
       const authorId = state.user?.username || state.user?.id || 'guest';
       const taskCode = state.writingTask === 'task2' ? 'task2' : 'task1';
       const taskLabel = taskCode === 'task2' ? 'Writing Task 2' : 'Writing Task 1';
-      const resolvedVisual = taskCode === 'task2'
+      const resolvedPhoto = taskCode === 'task2'
         ? null
-        : (visualSpec || (!uploadedPhoto ? buildVisualSpecFromPrompt(cleanPrompt, 'process') : null));
+        : (uploadedPhoto || (Array.isArray(uploadedImages) && uploadedImages[0]?.dataUrl) || null);
+      const resolvedVisual = taskCode === 'task2' || resolvedPhoto
+        ? null
+        : (visualSpec || null);
       const id = `comm-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`;
 
       const newPrompt = {
         id,
         taskType: taskLabel,
         taskCode,
-        chartType: resolvedVisual?.type || (uploadedPhoto ? 'image' : (taskCode === 'task2' ? 'essay' : 'process')),
+        chartType: resolvedVisual?.type || (resolvedPhoto ? 'image' : (taskCode === 'task2' ? 'essay' : 'custom')),
         author: authorName,
         authorId,
         title: (resolvedVisual?.title || cleanPrompt).slice(0, 68),
         prompt: cleanPrompt,
         visualSpec: resolvedVisual,
-        uploadedPhoto: uploadedPhoto || null,
+        uploadedPhoto: resolvedPhoto,
+        uploadedImages: taskCode === 'task2' ? [] : (uploadedImages || []),
         sampleEssay: essayText || ''
       };
 
@@ -3546,6 +3406,10 @@
           authorId,
           prompt: cleanPrompt,
           essay: essayText,
+          sections: getStructuredEssaySections(),
+          visualSpec: resolvedVisual,
+          uploadedPhoto: resolvedPhoto,
+          uploadedImages: taskCode === 'task2' ? [] : (uploadedImages || []),
           createdAt: new Date().toLocaleString('vi-VN')
         };
         state.communityEssays.unshift(subRecord);
@@ -3563,11 +3427,13 @@
       }
 
       const essayText = getCombinedEssayText();
+      const sections = getStructuredEssaySections();
       const published = await autoPublishPromptToCommunity(
         current.promptText,
         current.visualSpec,
         essayText,
-        current.uploadedPhoto
+        current.uploadedPhoto,
+        current.uploadedImages
       );
 
       if (essayText) {
@@ -3578,6 +3444,10 @@
           authorId: state.user?.username || state.user?.id || 'guest',
           prompt: current.promptText,
           essay: essayText,
+          sections,
+          visualSpec: current.visualSpec,
+          uploadedPhoto: current.uploadedPhoto,
+          uploadedImages: current.uploadedImages,
           band: 'Chưa chấm',
           createdAt: new Date().toLocaleString('vi-VN')
         };
@@ -3588,34 +3458,313 @@
       }
 
       if (published) {
-        showToast('Đã chia sẻ đúng đề & hình hiện tại lên Kho Đề Cộng Đồng RTDB!', 'success');
+        showToast(`Đã chia sẻ đúng đề (${current.taskLabel}) & nội dung hiện tại lên Cộng Đồng RTDB!`, 'success');
       } else {
-        showToast('Đề bài đã có trên cộng đồng (chống trùng) & đã lưu bài viết!', 'info');
+        showToast('Đề bài đã có trên cộng đồng (chống trùng) & đã lưu đúng nội dung bài viết!', 'info');
       }
     }
 
-    function canDeleteCommunityItem(item) {
-      if (isCurrentUserAdmin()) return true;
-      const currentId = String(state.user?.username || state.user?.id || '').trim().toLowerCase();
-      const ownerId = String(item?.authorId || '').trim().toLowerCase();
-      if (!currentId || !ownerId || currentId === 'guest') return false;
-      return currentId === ownerId;
+    // -----------------------------------------------------------------------
+    // DIRECT INBOX ("HỘP THƯ") SENDING, VIEWING & RATING (1-5 STARS + NOTE)
+    // -----------------------------------------------------------------------
+    function openSendToAccountModal() {
+      if (!state.user?.id) {
+        showToast('Vui lòng đăng nhập tài khoản trước khi gửi bài cho người khác!', 'error');
+        openAuthModal('login');
+        return;
+      }
+      const current = getCurrentActivePromptAndVisual();
+      const essayText = getCombinedEssayText();
+
+      document.getElementById('send-recipient-input').value = '';
+      document.getElementById('send-preview-prompt').value = current.promptText || '(Chưa có đề bài hiện tại)';
+      document.getElementById('send-preview-essay').value = essayText || '';
+
+      const imgCount = current.uploadedImages?.length || (current.uploadedPhoto ? 1 : 0);
+      const specType = current.visualSpec?.type ? `Sơ đồ/Biểu đồ (${current.visualSpec.type})` : '';
+      const visualInfo = [imgCount > 0 ? `${imgCount} ảnh đính kèm` : '', specType].filter(Boolean).join(' · ');
+      document.getElementById('send-visual-summary').textContent = visualInfo
+        ? `Đính kèm theo bài: ${visualInfo}`
+        : 'Không có ảnh/sơ đồ đính kèm (chỉ gửi đề & bài viết).';
+
+      openModal('send-account-modal');
     }
 
-    async function deleteCommunityItem(itemId) {
-      const item = state.communityPrompts.find((p) => p.id === itemId);
-      if (!item) return;
-      if (!canDeleteCommunityItem(item)) {
-        showToast('Bạn chỉ có thể xóa bài do chính tài khoản của bạn đăng (hoặc quyền Admin thientan)!', 'error');
+    async function submitDirectInboxMessage() {
+      if (!state.user?.id) {
+        showToast('Vui lòng đăng nhập tài khoản trước khi gửi!', 'error');
+        return;
+      }
+      const rawRecipient = (document.getElementById('send-recipient-input')?.value || '').trim();
+      const recipientKey = encodeAccountKey(rawRecipient);
+      if (!rawRecipient || !recipientKey) {
+        showToast('Vui lòng nhập tên tài khoản người nhận!', 'error');
         return;
       }
 
-      state.communityPrompts = state.communityPrompts.filter((p) => p.id !== itemId);
+      const current = getCurrentActivePromptAndVisual();
+      const promptText = (document.getElementById('send-preview-prompt')?.value || current.promptText || '').trim();
+      const essayText = (document.getElementById('send-preview-essay')?.value || getCombinedEssayText() || '').trim();
+      if (!essayText && !promptText) {
+        showToast('Vui lòng nhập nội dung bài viết hoặc đề bài trước khi gửi!', 'error');
+        return;
+      }
+
+      const senderId = state.user.username || state.user.id;
+      const senderKey = encodeAccountKey(senderId);
+      const senderName = state.user.name || senderId;
+      const msgId = `msg-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`;
+      const nowMs = Date.now();
+
+      const payload = {
+        id: msgId,
+        taskType: current.taskLabel,
+        taskCode: current.isT2 ? 'task2' : 'task1',
+        senderId,
+        senderKey,
+        senderName,
+        recipientId: rawRecipient,
+        recipientKey,
+        prompt: promptText,
+        essay: essayText,
+        sections: getStructuredEssaySections(),
+        visualSpec: current.visualSpec || null,
+        uploadedPhoto: current.uploadedPhoto || null,
+        uploadedImages: current.uploadedImages || [],
+        timestamp: nowMs,
+        createdAt: new Date(nowMs).toLocaleString('vi-VN'),
+        review: null
+      };
+
+      state.inboxItems.unshift(payload);
+      updateCountsAndKPIs();
+      renderInboxList();
+      closeModal('send-account-modal');
+
+      await Promise.all([
+        rtdbSet(`inbox/${recipientKey}/${msgId}`, payload),
+        rtdbSet(`shared_submissions/${msgId}`, payload)
+      ]);
+      showToast(`Đã gửi bài & hình tới tài khoản "${rawRecipient}"!`, 'success');
+    }
+
+    function setInboxFilter(mode) {
+      state.inboxFilter = ['received', 'sent', 'all'].includes(mode) ? mode : 'received';
+      const btnRec = document.getElementById('inbox-tab-received');
+      const btnSent = document.getElementById('inbox-tab-sent');
+      const btnAll = document.getElementById('inbox-tab-all');
+      const activeCls = 'px-3.5 py-1.5 rounded-xl bg-fuchsia-600 text-white text-xs font-extrabold cursor-pointer';
+      const idleCls = 'px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-extrabold cursor-pointer';
+      if (btnRec) btnRec.className = state.inboxFilter === 'received' ? activeCls : idleCls;
+      if (btnSent) btnSent.className = state.inboxFilter === 'sent' ? activeCls : idleCls;
+      if (btnAll) btnAll.className = state.inboxFilter === 'all' ? activeCls : idleCls;
+      renderInboxList();
+    }
+
+    async function saveInboxRating(msgId) {
+      const item = state.inboxItems.find((m) => m.id === msgId);
+      if (!item) return;
+
+      const starEl = document.getElementById(`inbox-rating-stars-${msgId}`);
+      const noteEl = document.getElementById(`inbox-rating-note-${msgId}`);
+      const stars = Number(starEl?.value || 5);
+      const comment = (noteEl?.value || '').trim();
+      const reviewerName = state.user?.name || state.user?.username || 'Người đánh giá';
+
+      const reviewObj = {
+        stars,
+        comment,
+        reviewerName,
+        updatedAt: new Date().toLocaleString('vi-VN')
+      };
+
+      item.review = reviewObj;
+      renderInboxList();
+
+      const rKey = encodeAccountKey(item.recipientKey || item.recipientId || '');
+      const tasks = [rtdbSet(`shared_submissions/${msgId}/review`, reviewObj)];
+      if (rKey) {
+        tasks.push(rtdbSet(`inbox/${rKey}/${msgId}/review`, reviewObj));
+      }
+      await Promise.all(tasks);
+      showToast(`Đã lưu đánh giá ${stars}/5 sao cho bài gửi!`, 'success');
+    }
+
+    async function deleteInboxItem(msgId) {
+      const item = state.inboxItems.find((m) => m.id === msgId);
+      if (!item) return;
+      const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
+      const canDel = isCurrentUserAdmin()
+        || (myKey && (myKey === encodeAccountKey(item.recipientKey || item.recipientId || '') || myKey === encodeAccountKey(item.senderKey || item.senderId || '')));
+      if (!canDel) {
+        showToast('Bạn không có quyền xóa tin nhắn này!', 'error');
+        return;
+      }
+
+      state.inboxItems = state.inboxItems.filter((m) => m.id !== msgId);
+      updateCountsAndKPIs();
+      renderInboxList();
+
+      const rKey = encodeAccountKey(item.recipientKey || item.recipientId || '');
+      const tasks = [rtdbDelete(`shared_submissions/${msgId}`)];
+      if (rKey) tasks.push(rtdbDelete(`inbox/${rKey}/${msgId}`));
+      await Promise.all(tasks);
+      showToast('Đã xóa bài trong Hộp Thư!', 'info');
+    }
+
+    function renderInboxList() {
+      const container = document.getElementById('inbox-list');
+      if (!container) return;
+
+      const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
+      const filtered = state.inboxItems.filter((item) => {
+        if (!item) return false;
+        if (state.inboxFilter === 'sent') {
+          return Boolean(myKey) && encodeAccountKey(item.senderKey || item.senderId || '') === myKey;
+        }
+        if (state.inboxFilter === 'all') {
+          return true;
+        }
+        if (!myKey) return true;
+        return encodeAccountKey(item.recipientKey || item.recipientId || '') === myKey;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Chưa có bài viết nào trong mục Hộp Thư này.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((item) => {
+          const imagesToRender = Array.isArray(item.uploadedImages) && item.uploadedImages.length > 0
+            ? item.uploadedImages
+            : (item.uploadedPhoto ? [{ name: 'attached-image.png', dataUrl: item.uploadedPhoto }] : []);
+          const hasVisualSpec = item.taskCode !== 'task2' && item.taskType !== 'Writing Task 2' && Boolean(item.visualSpec);
+          const sectionsHtml = Array.isArray(item.sections) && item.sections.some((s) => s && s.text)
+            ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${item.sections.filter((s) => s && s.text).map((sec) => `
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-1">
+                    <div class="flex items-center justify-between text-[11px]">
+                      <span class="font-extrabold text-brand-700 dark:text-brand-300">${escapeHtml(sec.label || 'Phần viết')}</span>
+                      <span class="text-slate-400 font-semibold">${Number(sec.words) || countWords(sec.text)} từ</span>
+                    </div>
+                    <p class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(sec.text)}</p>
+                  </div>
+                `).join('')}
+              </div>`
+            : `<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+                <p class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(item.essay || '')}</p>
+              </div>`;
+
+          const currentStars = Number(item.review?.stars) || 5;
+          const currentComment = item.review?.comment || '';
+          const canDeleteMsg = isCurrentUserAdmin()
+            || (myKey && (myKey === encodeAccountKey(item.recipientKey || item.recipientId || '') || myKey === encodeAccountKey(item.senderKey || item.senderId || '')));
+
+          return `
+            <article class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div class="space-y-0.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-950/50 dark:text-fuchsia-300 text-[10px] font-extrabold">${escapeHtml(item.taskType || 'Writing')}</span>
+                    <span class="text-xs font-extrabold text-slate-900 dark:text-white">Từ: ${escapeHtml(item.senderName || item.senderId || 'Thành viên')}</span>
+                    <span class="text-xs font-bold text-slate-400">→</span>
+                    <span class="text-xs font-extrabold text-brand-600">Đến: ${escapeHtml(item.recipientId || '')}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400">${escapeHtml(item.createdAt || '')}</p>
+                </div>
+                ${canDeleteMsg ? `
+                  <button type="button" onclick="deleteInboxItem('${escapeHtml(item.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 text-xs font-extrabold cursor-pointer">
+                    <i class="fa-solid fa-trash mr-1"></i> Xóa
+                  </button>
+                ` : ''}
+              </div>
+
+              ${item.prompt ? `
+                <div class="p-3 rounded-xl bg-brand-50/60 dark:bg-brand-950/20 border border-brand-200/60 dark:border-brand-800/40 space-y-1">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600">Đề bài</p>
+                  <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${escapeHtml(item.prompt)}</p>
+                </div>
+              ` : ''}
+
+              ${imagesToRender.length > 0 ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${imagesToRender.map((img) => `
+                    <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2">
+                      <img src="${img.dataUrl}" alt="${escapeHtml(img.name || 'Hình đính kèm')}" class="sharp-img max-h-60 w-auto mx-auto object-contain rounded-lg" />
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              ${hasVisualSpec ? `
+                <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 overflow-x-auto">
+                  ${renderVisualSpecHtml(item.visualSpec)}
+                </div>
+              ` : ''}
+
+              <div class="space-y-1.5">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">Nội dung bài viết (${countWords(item.essay)} từ)</p>
+                ${sectionsHtml}
+              </div>
+
+              <!-- Rating Box -->
+              <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-amber-800 dark:text-amber-300">
+                    <i class="fa-solid fa-star mr-1"></i> Phần Đánh Giá Bài Viết
+                  </span>
+                  ${item.review ? `
+                    <span class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                      Đã đánh giá ${Number(item.review.stars) || 5}/5 ★ bởi ${escapeHtml(item.review.reviewerName || 'Thành viên')} (${escapeHtml(item.review.updatedAt || '')})
+                    </span>
+                  ` : `<span class="text-[11px] text-slate-500">Chưa có đánh giá</span>`}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                  <select id="inbox-rating-stars-${escapeHtml(item.id)}" class="sm:col-span-3 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 text-xs font-extrabold">
+                    <option value="5" ${currentStars === 5 ? 'selected' : ''}>5 Sao — Xuất sắc</option>
+                    <option value="4" ${currentStars === 4 ? 'selected' : ''}>4 Sao — Tốt</option>
+                    <option value="3" ${currentStars === 3 ? 'selected' : ''}>3 Sao — Khá / Cần sửa</option>
+                    <option value="2" ${currentStars === 2 ? 'selected' : ''}>2 Sao — Nhiều lỗi</option>
+                    <option value="1" ${currentStars === 1 ? 'selected' : ''}>1 Sao — Cần làm lại</option>
+                  </select>
+                  <input
+                    id="inbox-rating-note-${escapeHtml(item.id)}"
+                    type="text"
+                    value="${escapeHtml(currentComment)}"
+                    placeholder="Nhập nhận xét góp ý cho bài viết này..."
+                    class="sm:col-span-6 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 text-xs"
+                  />
+                  <button type="button" onclick="saveInboxRating('${escapeHtml(item.id)}')" class="sm:col-span-3 py-2 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold cursor-pointer">
+                    Lưu đánh giá
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    async function deleteCommunityPrompt(promptId) {
+      const target = state.communityPrompts.find((p) => p.id === promptId);
+      if (!target) return;
+
+      const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
+      const ownerKey = encodeAccountKey(target.authorId || target.author || '');
+      const canDelete = isCurrentUserAdmin() || (myKey && ownerKey && myKey === ownerKey);
+
+      if (!canDelete) {
+        showToast('Chỉ tác giả của bài này hoặc Admin (thientan) mới có quyền xóa!', 'error');
+        return;
+      }
+
+      state.communityPrompts = state.communityPrompts.filter((p) => p.id !== promptId);
       updateCountsAndKPIs();
       renderCommunity();
       renderHubCommunityCards();
-      await rtdbDelete(`community_prompts/${itemId}`);
-      showToast('Đã xóa bài trên Kho Đề Cộng Đồng!', 'success');
+      await rtdbDelete(`community_prompts/${promptId}`);
+      showToast('Đã xóa đề khỏi Kho Đề Cộng Đồng!', 'info');
     }
 
     function renderCommunity() {
@@ -3623,46 +3772,57 @@
       if (!grid) return;
 
       const q = (document.getElementById('comm-search')?.value || '').trim().toLowerCase();
-      const filter = document.getElementById('comm-filter')?.value || 'ALL';
+      const filterType = document.getElementById('comm-filter')?.value || 'ALL';
+      const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
+      const admin = isCurrentUserAdmin();
 
-      const list = state.communityPrompts.filter((item) => {
-        const matchType = filter === 'ALL' || item.taskType === filter;
-        const matchText = !q
+      const filtered = state.communityPrompts.filter((item) => {
+        if (!item || !item.prompt) return false;
+        const typeLabel = item.taskType || (item.taskCode === 'task2' ? 'Writing Task 2' : 'Writing Task 1');
+        const matchType = filterType === 'ALL' || typeLabel === filterType;
+        const matchQuery = !q
           || String(item.title || '').toLowerCase().includes(q)
           || String(item.prompt || '').toLowerCase().includes(q)
           || String(item.author || '').toLowerCase().includes(q);
-        return matchType && matchText;
+        return matchType && matchQuery;
       });
 
-      if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Không tìm thấy đề phù hợp.</div>`;
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Không tìm thấy đề bài phù hợp.</div>`;
         return;
       }
 
-      grid.innerHTML = list
+      grid.innerHTML = filtered
         .map((item) => {
-          const allowDelete = canDeleteCommunityItem(item);
-          const hasVisual = (item.taskType === 'Writing Task 1' || item.taskCode === 'task1') && (item.uploadedPhoto || item.visualSpec);
-          const visualBlock = item.uploadedPhoto
-            ? `<img src="${item.uploadedPhoto}" alt="${escapeHtml(item.title || 'Task 1')}" class="sharp-img w-full max-h-44 object-contain rounded-lg bg-white" />`
-            : (item.visualSpec ? renderVisualSpecHtml(item.visualSpec) : '');
+          const typeLabel = item.taskType || (item.taskCode === 'task2' ? 'Writing Task 2' : 'Writing Task 1');
+          const ownerKey = encodeAccountKey(item.authorId || item.author || '');
+          const canDelete = admin || (myKey && ownerKey && myKey === ownerKey);
+          const hasVisual = typeLabel !== 'Writing Task 2' && (item.uploadedPhoto || item.visualSpec);
+
           return `
             <article class="elevate-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-4">
-              <div class="space-y-3">
+              <div class="space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 dark:bg-brand-600/30 dark:text-brand-200 text-[10px] font-extrabold">${escapeHtml(item.taskType || 'Writing Task 1')}</span>
-                  <span class="text-[11px] font-bold text-slate-400 truncate"><i class="fa-regular fa-user mr-1"></i>${escapeHtml(item.author || 'Cộng đồng')}</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 dark:bg-brand-600/30 dark:text-brand-200 text-[10px] font-extrabold">${escapeHtml(typeLabel)}</span>
+                  <span class="text-[11px] font-semibold text-slate-400 truncate">${escapeHtml(item.author || 'Cộng đồng')}</span>
                 </div>
-                <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">${escapeHtml(item.title || 'Đề IELTS')}</h3>
+                <h3 class="font-extrabold text-sm text-slate-900 dark:text-white line-clamp-1">${escapeHtml(item.title || typeLabel)}</h3>
                 <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">${escapeHtml(item.prompt || '')}</p>
-                ${hasVisual ? `<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-2 bg-slate-50/70 dark:bg-slate-950/60 overflow-x-auto">${visualBlock}</div>` : ''}
+                ${hasVisual ? `
+                  <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 overflow-x-auto max-h-44">
+                    ${item.uploadedPhoto
+                      ? `<img src="${item.uploadedPhoto}" alt="${escapeHtml(item.title || 'Visual')}" class="sharp-img max-h-36 w-auto mx-auto object-contain rounded-lg" />`
+                      : renderVisualSpecHtml(item.visualSpec)}
+                  </div>
+                ` : ''}
               </div>
-              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+
+              <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                 <button type="button" onclick="loadCommunityPromptIntoExam('${escapeHtml(item.id)}')" class="flex-1 py-2 px-3 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
                   Làm đề này
                 </button>
-                ${allowDelete ? `
-                  <button type="button" onclick="deleteCommunityItem('${escapeHtml(item.id)}')" class="py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 text-xs font-extrabold cursor-pointer" title="Xóa bài">
+                ${canDelete ? `
+                  <button type="button" onclick="deleteCommunityPrompt('${escapeHtml(item.id)}')" class="py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 text-xs font-extrabold cursor-pointer" title="${admin ? 'Xóa (Admin)' : 'Xóa bài của bạn'}">
                     <i class="fa-solid fa-trash"></i>
                   </button>
                 ` : ''}
@@ -3913,7 +4073,13 @@ Essay: ${essayText}`;
         const currentVisual = getCurrentActivePromptAndVisual();
         await Promise.all([
           rtdbSet(`saved_items/${savedRec.id}`, savedRec),
-          autoPublishPromptToCommunity(promptText, currentVisual.visualSpec, essayText, currentVisual.uploadedPhoto)
+          autoPublishPromptToCommunity(
+            promptText,
+            currentVisual.visualSpec,
+            essayText,
+            currentVisual.uploadedPhoto,
+            currentVisual.uploadedImages
+          )
         ]);
 
         resultPanel?.classList.remove('hidden');
