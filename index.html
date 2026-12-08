@@ -526,8 +526,8 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
-          <p class="text-xs font-bold text-slate-400">Band Trung Bình</p>
-          <p id="kpi-overall" class="text-2xl font-black text-brand-600 mt-1">6.5</p>
+          <p class="text-xs font-bold text-slate-400">Band Trung Bình (Bài Đã Làm)</p>
+          <p id="kpi-overall" class="text-2xl font-black text-brand-600 mt-1">0.0</p>
         </div>
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
           <p class="text-xs font-bold text-slate-400">Bài Viết Đã Lưu</p>
@@ -545,7 +545,7 @@
           <div class="h-60"><canvas id="skillRadarCanvas"></canvas></div>
         </div>
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
-          <h2 class="font-extrabold text-sm">Tiến Độ Band Điểm Gần Đây</h2>
+          <h2 class="font-extrabold text-sm">Tiến Độ Band Điểm Theo Bài Đã Làm</h2>
           <div class="h-60"><canvas id="progressLineCanvas"></canvas></div>
         </div>
       </div>
@@ -712,7 +712,7 @@
 
             <textarea id="w-prompt-textarea" rows="3" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold leading-relaxed"></textarea>
 
-            <!-- Task 1 Visual Box: Full-Size Crisp Rendering + Vertical/Horizontal Scroll + Zoom up to 250% -->
+            <!-- Task 1 Visual Box -->
             <div id="w-task1-visual-section" class="space-y-2.5 flex-1 flex flex-col min-h-0">
               <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/70 p-2 rounded-xl border border-slate-200/70 dark:border-slate-700">
                 <div class="flex items-center gap-1.5">
@@ -752,7 +752,7 @@
             </div>
           </div>
 
-          <!-- Resizer Handle 1 (Left <-> Middle) -->
+          <!-- Resizer Handle 1 -->
           <div id="w-resizer-1" onmousedown="startColumnResize(event, 1)" ontouchstart="startColumnResize(event, 1)" title="Kéo sang ngang để chỉnh độ rộng cột Hình và cột Viết bài" class="col-resizer hidden xl:flex items-center justify-center shrink-0">
             <div class="resizer-pill w-2.5 h-12 rounded-full bg-slate-200 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-colors">
               <i class="fa-solid fa-ellipsis-vertical text-[9px]"></i>
@@ -768,10 +768,13 @@
                   <span id="sample-toggle-knob" class="block w-4 h-4 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
                 </button>
               </div>
-              <div class="flex items-center gap-2.5 text-xs">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
                 <span class="font-extrabold"><span id="w-total-words" class="text-brand-600">0</span> <span id="w-target-words" class="text-slate-400">/ 150+</span> từ</span>
                 <span id="w-timer-display" class="font-mono font-bold text-slate-500">00:00:00</span>
                 <button type="button" id="w-timer-btn" onclick="toggleWritingTimer()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-[11px] cursor-pointer">Dừng</button>
+                <button type="button" id="w-timer-reset-btn" onclick="resetWritingTimer()" title="Đặt lại thời gian làm bài" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 font-extrabold text-[11px] cursor-pointer">
+                  <i class="fa-solid fa-rotate-left mr-1"></i>Reset giờ
+                </button>
               </div>
             </div>
 
@@ -830,7 +833,7 @@
             </div>
           </div>
 
-          <!-- Resizer Handle 2 (Middle <-> Right) -->
+          <!-- Resizer Handle 2 -->
           <div id="w-resizer-2" onmousedown="startColumnResize(event, 2)" ontouchstart="startColumnResize(event, 2)" title="Kéo sang ngang để chỉnh độ rộng cột Viết bài và cột Tra từ" class="col-resizer hidden xl:flex items-center justify-center shrink-0">
             <div class="resizer-pill w-2.5 h-12 rounded-full bg-slate-200 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-300 flex items-center justify-center transition-colors">
               <i class="fa-solid fa-ellipsis-vertical text-[9px]"></i>
@@ -928,23 +931,64 @@
           <span id="sp-badge" class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[10px] font-black">SPEAKING PART 1</span>
           <h1 id="sp-heading" class="text-lg sm:text-xl font-black mt-1">Phòng Luyện IELTS Speaking — Part 1</h1>
         </div>
-        <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
-          <button type="button" id="sp-tab-1" onclick="setSpeakingPart(1)" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer">Part 1</button>
-          <button type="button" id="sp-tab-2" onclick="setSpeakingPart(2)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Part 2</button>
-          <button type="button" id="sp-tab-3" onclick="setSpeakingPart(3)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Part 3</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="sp-ielts-voice" onchange="setSpeakingVoicePreset(this.value)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-extrabold cursor-pointer">
+            <option value="Kore" selected>Giọng IELTS Chuẩn (Kore · Gemini API)</option>
+            <option value="Fenrir">Giọng Examiner Nam (Fenrir · Gemini API)</option>
+            <option value="Aoede">Giọng Examiner Nữ (Aoede · Gemini API)</option>
+            <option value="Charon">Giọng Giám Khảo Trầm (Charon · Gemini API)</option>
+          </select>
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+            <button type="button" id="sp-tab-1" onclick="setSpeakingPart(1, { resetSession: true })" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer">Part 1</button>
+            <button type="button" id="sp-tab-2" onclick="setSpeakingPart(2, { resetSession: true })" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Part 2</button>
+            <button type="button" id="sp-tab-3" onclick="setSpeakingPart(3, { resetSession: true })" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Part 3</button>
+          </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Màn hình chờ: Bấm Bắt đầu mới vào phần hỏi & che câu hỏi -->
+      <div id="sp-start-screen" class="bg-white dark:bg-slate-900 rounded-3xl p-8 sm:p-10 border border-slate-200/80 dark:border-slate-800 text-center space-y-5">
+        <div class="w-16 h-16 rounded-2xl brand-gradient-bg text-white flex items-center justify-center text-2xl mx-auto shadow-lg">
+          <i class="fa-solid fa-headphones-simple"></i>
+        </div>
+        <div class="space-y-1.5 max-w-lg mx-auto">
+          <p id="sp-start-part-label" class="text-xs font-black uppercase tracking-wider text-brand-600">IELTS SPEAKING PART 1</p>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">Sẵn Sàng Vào Phòng Hỏi Speaking?</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Khi bấm <strong>Bắt đầu</strong>, hệ thống sẽ dùng giọng chuẩn IELTS để hỏi và <strong>che câu hỏi</strong>. Nếu nghe chưa rõ, bạn có thể bấm <strong>Xem câu hỏi</strong>.
+          </p>
+        </div>
+        <button type="button" id="sp-btn-start-session" onclick="startSpeakingSession()" class="px-7 py-3.5 rounded-2xl brand-gradient-bg text-white text-sm font-black shadow-md hover:opacity-95 cursor-pointer">
+          <i class="fa-solid fa-play mr-2"></i> Bắt đầu
+        </button>
+      </div>
+
+      <!-- Giao diện hỏi chính sau khi bấm Bắt đầu -->
+      <div id="sp-active-room" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-extrabold">Câu Hỏi Phỏng Vấn</span>
-            <div class="flex gap-2">
-              <button type="button" onclick="readSpeakingQuestion()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer"><i class="fa-solid fa-volume-high mr-1"></i> Nghe</button>
-              <button type="button" onclick="loadSpeakingSample()" class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 text-xs font-extrabold cursor-pointer">Đổi câu hỏi</button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="sp-btn-reveal" onclick="toggleRevealSpeakingQuestion()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 text-xs font-extrabold cursor-pointer">
+                <i id="sp-reveal-icon" class="fa-solid fa-eye mr-1"></i> <span id="sp-reveal-label">Xem câu hỏi</span>
+              </button>
+              <button type="button" onclick="readSpeakingQuestion()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-bold cursor-pointer">
+                <i class="fa-solid fa-volume-high mr-1 text-brand-600"></i> Nghe lại
+              </button>
+              <button type="button" onclick="loadSpeakingSample(true)" class="px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-extrabold cursor-pointer">
+                Đổi câu hỏi
+              </button>
             </div>
           </div>
-          <textarea id="sp-prompt-box" rows="5" class="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold"></textarea>
+
+          <div id="sp-question-masked-box" class="p-5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2 min-h-[132px] flex flex-col items-center justify-center">
+            <i class="fa-solid fa-ear-listen text-xl text-brand-600 animate-pulse"></i>
+            <p id="sp-status-text" class="text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200">Đang hỏi bằng giọng chuẩn IELTS — câu hỏi đang được che...</p>
+            <p class="text-[11px] text-slate-400">Nghe không rõ hãy bấm "Xem câu hỏi" ở phía trên.</p>
+          </div>
+
+          <textarea id="sp-prompt-box" rows="5" class="hidden w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold"></textarea>
+
           <div class="flex flex-wrap items-center gap-3">
             <button type="button" id="sp-mic-btn" onclick="toggleSpeakingRecord()" class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer">
               <i id="sp-mic-icon" class="fa-solid fa-microphone"></i>
@@ -971,18 +1015,39 @@
     <!-- VIEW 4: COMMUNITY PROMPTS BANK                                        -->
     <!-- ===================================================================== -->
     <section id="view-community" class="page-view hidden space-y-5">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <h1 class="text-lg sm:text-xl font-black">Kho Đề Cộng Đồng</h1>
-          <span id="comm-admin-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black">ADMIN MODE</span>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-lg sm:text-xl font-black">Kho Đề Cộng Đồng</h1>
+            <span id="comm-admin-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black">ADMIN MODE</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="comm-search" type="text" oninput="renderCommunity()" placeholder="Tìm đề, tác giả..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+            <select id="comm-filter" onchange="renderCommunity()" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+              <option value="ALL">Tất cả</option>
+              <option value="Writing Task 1">Writing Task 1</option>
+              <option value="Writing Task 2">Writing Task 2</option>
+            </select>
+          </div>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <input id="comm-search" type="text" oninput="renderCommunity()" placeholder="Tìm đề, tác giả..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-          <select id="comm-filter" onchange="renderCommunity()" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
-            <option value="ALL">Tất cả</option>
-            <option value="Writing Task 1">Writing Task 1</option>
-            <option value="Writing Task 2">Writing Task 2</option>
-          </select>
+
+        <!-- Khung cấp / thu hồi quyền Admin cho tài khoản khác (chỉ hiện với Admin) -->
+        <div id="admin-grant-panel" class="hidden p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/50 space-y-2.5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+            <div>
+              <p class="text-xs font-black text-amber-900 dark:text-amber-200">
+                <i class="fa-solid fa-shield-halved mr-1.5 text-amber-600"></i>Cấp Quyền Admin Cho Tài Khoản Khác
+              </p>
+              <p class="text-[11px] text-amber-700 dark:text-amber-300">Nhập tên tài khoản để cấp quyền quản trị (xóa đề cộng đồng, quản lý hệ thống) và đồng bộ realtime.</p>
+            </div>
+            <div class="flex items-center gap-2 w-full md:w-auto">
+              <input id="admin-grant-username-input" type="text" placeholder="Tên tài khoản cần cấp..." class="flex-1 md:w-56 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700 text-xs font-semibold" />
+              <button type="button" onclick="grantAdminRoleToAccount()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold cursor-pointer shrink-0">
+                Cấp Admin
+              </button>
+            </div>
+          </div>
+          <div id="admin-granted-list" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
       <div id="community-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -1054,6 +1119,7 @@
       'gemini-3-flash-preview',
       'gemini-3-pro-preview'
     ];
+    const GEMINI_TTS_MODEL = 'gemini-2.5-flash-preview-tts';
     const RETIRED_GEMINI_MODEL_PATTERNS = [
       /^gemini-1\./i,
       /^gemini-2\.0/i,
@@ -1137,160 +1203,6 @@
         sampleEssay: 'Introduction:\nThe diagram details how olive oil is produced from harvested olives through milling, pressing, purification, and final storage.\n\nOverview:\nOverall, the production process comprises two main phases involving mechanical crushing, gentle malaxation, and multi-stage separation, with pomace transported to refining factories and unwanted liquids and solids removed before storage.\n\nBody 1:\nInitially, olives are harvested from trees, gathered in a collection vat, and cleaned via de-leafing and water washing. They are then fed into an olive mill for crushing and stirred in a malaxer at temperatures below 27°C to produce olive paste.\n\nBody 2:\nSubsequently, a centrifugal press extracts virgin oils while directing pomace by truck for further processing at refining factories. Finally, the extracted oils undergo separation and decantation—removing waste water as well as solids and water—before being held in a storage tank.'
       },
       {
-        id: 'comm-t1-ict-line-1998-2008',
-        taskType: 'Writing Task 1',
-        taskCode: 'task1',
-        chartType: 'line',
-        author: 'Thiện Tân · Admin',
-        authorId: 'thientan',
-        title: 'Worldwide Use of ICT (1998–2008)',
-        prompt: 'The chart below shows the worldwide use of different kinds of information and communication technology (ICT) from 1998 to 2008. Summarise the information by selecting and reporting the main features and make comparisons where relevant.',
-        visualSpec: {
-          type: 'line',
-          title: 'Worldwide use of information and communication technology (ICT) (1998–2008)',
-          unit: 'Percentage (0%–70%)',
-          years: ['1998', '2001', '2004', '2007', '2008'],
-          series: [
-            { name: 'Mobile/Cell phone', color: '#ea580c', values: [5, 13, 20, 45, 0] },
-            { name: 'Landline', color: '#1e3a8a', values: [8, 9, 13, 17, 20] },
-            { name: 'Internet', color: '#34d399', values: [2, 8, 15, 15, 21] },
-            { name: 'Fixed broadband', color: '#facc15', values: [0, 5, 9, 15, 14] },
-            { name: 'Wifi', color: '#a5b4fc', values: [0, 0, 4, 12, 15] }
-          ]
-        },
-        sampleEssay: 'Introduction:\nThe line graph illustrates global adoption rates for five types of ICT—Landline, Mobile/Cell phone, Fixed broadband, Internet, and Wifi—between 1998 and 2008.\n\nOverview:\nOverall, most technologies expanded over the decade, with Mobile/Cell phone usage surging sharply to a peak in 2007 before dropping to virtually zero in 2008, whereas Landline, Internet, and Wifi finished substantially higher than in 1998.\n\nBody 1:\nMobile/Cell phone adoption rose steadily from 5% in 1998 to 20% in 2004, then climbed steeply to a peak of 45% in 2007 before falling abruptly to 0% in 2008. Meanwhile, Landline usage grew gradually from 8% in 1998 to 20% in 2008.\n\nBody 2:\nInternet use expanded from 2% in 1998 to 15% in 2004 and reached 21% by 2008, overtaking Landline at the end of the period. Fixed broadband rose from 0% in 1998 to 15% in 2007 and 14% in 2008, while Wifi emerged in 2004 at 4% and reached 15% in 2008.'
-      },
-      {
-        id: 'comm-t1-sports-males-16-25',
-        taskType: 'Writing Task 1',
-        taskCode: 'task1',
-        chartType: 'bar',
-        author: 'Thiện Tân · Admin',
-        authorId: 'thientan',
-        title: 'Sports Preference of Males Aged 16–25 (Watching vs Participating)',
-        prompt: 'The graph shows the percentage of males aged 16–25 in a particular country who prefer watching sports to males who prefer participating in sports. Summarise the information by selecting and reporting the main features and make comparisons where relevant.',
-        visualSpec: {
-          type: 'bar',
-          title: 'Males aged 16–25: Watching vs Participating in Sports',
-          unit: 'Percentage (0%–60%)',
-          categories: ['Football', 'Rugby', 'Basketball', 'Badminton', 'Fishing', 'Horse riding'],
-          seriesA: [45, 30, 37, 29, 15, 45],
-          seriesB: [10, 20, 25, 25, 50, 18],
-          labelA: 'Prefer Watching (%)',
-          labelB: 'Prefer Participating (%)'
-        },
-        sampleEssay: 'Introduction:\nThe bar chart compares the percentages of young males aged 16–25 in a specific country who prefer watching versus participating in six sports.\n\nOverview:\nOverall, watching is more popular than participating in most sports—most notably Football and Horse riding—whereas Fishing stands out as the only activity where participation is far higher than spectating.\n\nBody 1:\nWatching is the dominant preference in Football (45% watching vs. 10% participating) and Horse riding (45% vs. 18%). Basketball and Rugby also see higher spectating figures, at 37% and 30% respectively, compared with 25% and 20% for participation.\n\nBody 2:\nBadminton is relatively balanced between watching (29%) and participating (25%). By contrast, Fishing reverses the trend sharply, with 50% preferring to participate compared with only 15% preferring to watch.'
-      },
-      {
-        id: 'comm-t1-communication-training-pies',
-        taskType: 'Writing Task 1',
-        taskCode: 'task1',
-        chartType: 'pie',
-        author: 'Thiện Tân · Admin',
-        authorId: 'thientan',
-        title: 'Employee Communication Training Types & Reasons (Dual Pie Charts)',
-        prompt: 'The chart below shows the types of communication training taken by employees in an international company and the reasons why they took part in this training. Summarise the information by selecting and reporting the main features and make comparisons where relevant.',
-        visualSpec: {
-          type: 'pie',
-          title: 'Types of communication training & Reasons for taking part in the training',
-          unit: 'Dual Pie Charts (100% each)',
-          leftTitle: 'Types of communication training',
-          rightTitle: 'Reasons for taking part in the training',
-          slices: [
-            { label: 'Part-time Training (evening)', value: 39, color: '#a5b4fc' },
-            { label: 'Part-time Training (weekends)', value: 22, color: '#facc15' },
-            { label: 'Self-Tuition', value: 22, color: '#6ee7b7' },
-            { label: 'Intensive Training', value: 12, color: '#1e3a8a' },
-            { label: 'Distant Learning', value: 5, color: '#ea580c' }
-          ],
-          rightSlices: [
-            { label: 'Holiday Travel', value: 46, color: '#facc15' },
-            { label: 'Business Travel', value: 17, color: '#6ee7b7' },
-            { label: 'Personal Interest', value: 14, color: '#ea580c' },
-            { label: 'Other Reasons', value: 13, color: '#a5b4fc' },
-            { label: 'Communication With Clients', value: 10, color: '#1e3a8a' }
-          ]
-        },
-        sampleEssay: 'Introduction:\nThe two pie charts present the formats of communication training undertaken by employees at an international company and their motivations for joining.\n\nOverview:\nOverall, evening part-time courses are the most common training format, while holiday travel is by far the leading reason for taking part.\n\nBody 1:\nRegarding training types, Part-time Training (evening) accounts for the largest share at 39%, followed by Part-time Training (weekends) and Self-Tuition at 22% each. Intensive Training makes up 12%, while Distant Learning is the smallest category at 5%.\n\nBody 2:\nRegarding motivations, Holiday Travel represents nearly half of responses at 46%. Business Travel ranks second at 17%, ahead of Personal Interest (14%), Other Reasons (13%), and Communication With Clients (10%).'
-      },
-      {
-        id: 'comm-t1-health-spending-2002',
-        taskType: 'Writing Task 1',
-        taskCode: 'task1',
-        chartType: 'table',
-        author: 'Thiện Tân · Admin',
-        authorId: 'thientan',
-        title: 'Spending on Health in Five Countries (2002)',
-        prompt: 'The table below shows information about spending on health in five different countries in 2002. Summarize the information by selecting and reporting the main features and make comparisons where relevant.',
-        visualSpec: {
-          type: 'table',
-          title: 'The spending on health in five different countries in 2002',
-          unit: '% of GDP / share',
-          headers: ['Country', 'Total', 'Public spending', 'Private spending'],
-          rows: [
-            ['Japan', '7.2%', '5.8%', '1.4%'],
-            ['Italy', '7.7%', '5.3%', '2.4%'],
-            ['Germany', '9.3%', '7%', '2.3%'],
-            ['France', '11.4%', '8.6%', '2.8%'],
-            ['USA', '8.6%', '6%', '2.6%']
-          ]
-        },
-        sampleEssay: 'Introduction:\nThe table compares total, public, and private health spending across five countries—Japan, Italy, Germany, France, and the USA—in 2002.\n\nOverview:\nOverall, France recorded the highest total and public health expenditure, while Japan had the lowest total spending, and public funding exceeded private spending in every country.\n\nBody 1:\nFrance led all five countries in total spending at 11.4% (comprising 8.6% public and 2.8% private), followed by Germany at 9.3% (7% public and 2.3% private) and the USA at 8.6% (6% public and 2.6% private).\n\nBody 2:\nItaly recorded 7.7% in total spending (5.3% public and 2.4% private), while Japan had the lowest total at 7.2% (5.8% public and just 1.4% private), the smallest private share among the group.'
-      },
-      {
-        id: 'comm-t1-life-expectancy-mixed',
-        taskType: 'Writing Task 1',
-        taskCode: 'task1',
-        chartType: 'mixed',
-        author: 'Thiện Tân · Admin',
-        authorId: 'thientan',
-        title: 'Life Expectancy (2018 Bar Chart) & Increase (1953–2008 Table)',
-        prompt: 'The bar chart gives information about the life expectancy in Japan, Korea, the United States, and Indonesia, and the table shows the change in life expectancy between 1953 and 2008. Summarize the information by selecting and reporting the main features and make comparisons where relevant.',
-        visualSpec: {
-          type: 'mixed',
-          title: 'Life expectancy of people born in 2018 & Increase (1953–2008)',
-          unit: 'Years (65–85) & +Years',
-          categories: ['Japan', 'Korea', 'United States', 'Indonesia'],
-          values2018: [81, 79, 77, 70],
-          increaseTable: [
-            ['JAPAN', '+3.5'],
-            ['KOREA', '+12.5'],
-            ['UNITED STATES', '+3'],
-            ['INDONESIA', '+15.7']
-          ]
-        },
-        sampleEssay: 'Introduction:\nThe bar chart shows life expectancy for people born in 2018 across four countries, while the table details gains in life expectancy between 1953 and 2008.\n\nOverview:\nOverall, Japan had the highest life expectancy in 2018 and Indonesia the lowest, whereas Indonesia and Korea experienced much larger long-term increases between 1953 and 2008 than the USA and Japan.\n\nBody 1:\nIn 2018, life expectancy was highest in Japan at roughly 81 years, followed closely by Korea (around 79 years) and the United States (around 77 years), while Indonesia stood lowest at 70 years.\n\nBody 2:\nBetween 1953 and 2008, Indonesia achieved the largest gain at +15.7 years and Korea rose by +12.5 years, whereas increases were much more modest in Japan (+3.5 years) and the United States (+3 years).'
-      },
-      {
-        id: 'comm-t1-coal-mining-maps',
-        taskType: 'Writing Task 1',
-        taskCode: 'task1',
-        chartType: 'map',
-        author: 'Thiện Tân · Admin',
-        authorId: 'thientan',
-        title: 'Coal Mining Site Redevelopment (Before vs After)',
-        prompt: 'The maps below show a coal mining site before and after redevelopment. Summarize the information by selecting and reporting the main features and make comparisons where relevant.',
-        visualSpec: {
-          type: 'map',
-          title: 'A coal mining site before and after redevelopment',
-          unit: 'N / E / S / W Compass',
-          beforeItems: [
-            'Office & Staff changing room (North-West)',
-            'Entrance underground (for workers)',
-            'Director board & Car parking (3 cars)',
-            'Parking area (South-West)',
-            'Waste tip 1 & Waste tip 2 (East)'
-          ],
-          afterItems: [
-            'Museum (replacing Office/changing room)',
-            'Entrance underground (for visitors)',
-            'Digger driving track (East)',
-            'Café & redesigned layout (South)'
-          ]
-        },
-        sampleEssay: 'Introduction:\nThe two maps depict changes to a coal mining site before and after redevelopment.\n\nOverview:\nOverall, the former industrial mining area is transformed into a visitor-oriented attraction featuring a museum, a café, and a digger driving track, while retaining underground access adapted for visitors.\n\nBody 1:\nBefore redevelopment, the site contained an office and staff changing room in the north-west, a workers\' underground entrance, a director board and car parking in the centre, a parking area in the south-west, and two waste tips on the eastern side.\n\nBody 2:\nAfter redevelopment, the office and staff changing room are replaced by a museum, a café is added in the south, and the underground entrance is designated for visitors. On the east side, a digger driving track replaces the former waste layout.'
-      },
-      {
         id: 'comm-t2-remote-work',
         taskType: 'Writing Task 2',
         taskCode: 'task2',
@@ -1322,6 +1234,9 @@
       writingHubTab: 'random',
       writingExamActive: false,
       speakingPart: 1,
+      speakingStarted: false,
+      speakingQuestionRevealed: false,
+      speakingVoice: 'Kore',
       dictDirection: 'vi-en',
       timerSeconds: 0,
       timerRunning: true,
@@ -1335,15 +1250,11 @@
       inboxFilter: 'received',
       savedItems: [],
       vocabList: [...INITIAL_VOCAB],
+      grantedAdmins: [],
       uploadedImages: [],
       activeVisualSpec: null,
-      scoreHistory: [
-        { label: 'Bài 1', band: 6.0 },
-        { label: 'Bài 2', band: 6.5 },
-        { label: 'Bài 3', band: 6.5 },
-        { label: 'Bài 4', band: 7.0 }
-      ],
-      skillScores: [6.5, 6.5, 6.5, 6.0],
+      scoreHistory: [],
+      skillScores: [0, 0, 0, 0],
       isRecording: false,
       mediaRecorder: null,
       audioChunks: [],
@@ -1354,9 +1265,6 @@
     let progressChart = null;
     let apiKeySaveTimer = null;
 
-    // -----------------------------------------------------------------------
-    // UI UTILITIES, THEME, ACCOUNT SESSION & FIREBASE RTDB SYNC
-    // -----------------------------------------------------------------------
     function escapeHtml(value) {
       return String(value ?? '')
         .replace(/&/g, '&amp;')
@@ -1473,9 +1381,16 @@
         .replace(/^_|_$/g, '');
     }
 
+    function isAccountInGrantedAdmins(accKey) {
+      const clean = encodeAccountKey(accKey);
+      if (!clean) return false;
+      if (clean === ADMIN_USERNAME) return true;
+      return (state.grantedAdmins || []).some((entry) => encodeAccountKey(entry) === clean);
+    }
+
     function isCurrentUserAdmin() {
       const uname = encodeAccountKey(state.user?.username || state.user?.id || '');
-      return Boolean(state.user?.isAdmin) || uname === ADMIN_USERNAME;
+      return Boolean(state.user?.isAdmin) || uname === ADMIN_USERNAME || isAccountInGrantedAdmins(uname);
     }
 
     function restorePersistedSession() {
@@ -1489,7 +1404,7 @@
             ...parsed,
             id: parsed.id || accKey,
             username: parsed.username || accKey,
-            isAdmin: Boolean(parsed.isAdmin) || accKey === ADMIN_USERNAME
+            isAdmin: Boolean(parsed.isAdmin) || accKey === ADMIN_USERNAME || isAccountInGrantedAdmins(accKey)
           };
           return state.user;
         }
@@ -1504,7 +1419,7 @@
         ...userObj,
         id: userObj.id || accKey,
         username: userObj.username || accKey,
-        isAdmin: Boolean(userObj.isAdmin) || accKey === ADMIN_USERNAME
+        isAdmin: Boolean(userObj.isAdmin) || accKey === ADMIN_USERNAME || isAccountInGrantedAdmins(accKey)
       };
       state.user = normalized;
       try {
@@ -1533,6 +1448,7 @@
       const hintEl = document.getElementById('user-sync-hint');
       const logoutBtn = document.getElementById('btn-logout-sidebar');
       const adminBadge = document.getElementById('comm-admin-badge');
+      const grantPanel = document.getElementById('admin-grant-panel');
       const fbNav = document.getElementById('admin-nav-firebase');
       const embedNav = document.getElementById('admin-nav-embed');
       const dlBtn = document.getElementById('admin-btn-download');
@@ -1553,9 +1469,87 @@
       }
 
       adminBadge?.classList.toggle('hidden', !admin);
+      grantPanel?.classList.toggle('hidden', !admin);
       fbNav?.classList.toggle('hidden', !admin);
       embedNav?.classList.toggle('hidden', !admin);
       dlBtn?.classList.toggle('hidden', !admin);
+      if (admin) {
+        renderGrantedAdminsChips();
+      }
+    }
+
+    function renderGrantedAdminsChips() {
+      const wrap = document.getElementById('admin-granted-list');
+      if (!wrap) return;
+      const list = (state.grantedAdmins || []).filter((u) => encodeAccountKey(u) && encodeAccountKey(u) !== ADMIN_USERNAME);
+      if (!list.length) {
+        wrap.innerHTML = `<span class="text-[11px] text-amber-800/80 dark:text-amber-300/80">Chưa cấp quyền Admin cho tài khoản nào khác (mặc định: <strong>thientan</strong>).</span>`;
+        return;
+      }
+      wrap.innerHTML = list
+        .map((acc) => {
+          const clean = encodeAccountKey(acc);
+          return `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700 text-[11px] font-extrabold text-amber-900 dark:text-amber-200">
+              <i class="fa-solid fa-user-shield text-amber-600"></i>
+              <span>${escapeHtml(clean)}</span>
+              <button type="button" onclick="revokeAdminRoleFromAccount('${escapeHtml(clean)}')" title="Thu hồi quyền Admin" class="text-rose-600 hover:text-rose-800 cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </span>
+          `;
+        })
+        .join('');
+    }
+
+    async function grantAdminRoleToAccount() {
+      if (!isCurrentUserAdmin()) {
+        showToast('Chỉ tài khoản Admin mới có quyền cấp Admin cho tài khoản khác!', 'error');
+        return;
+      }
+      const inp = document.getElementById('admin-grant-username-input');
+      const targetKey = encodeAccountKey(inp?.value || '');
+      if (!targetKey) {
+        showToast('Vui lòng nhập tên tài khoản hợp lệ!', 'error');
+        return;
+      }
+      if (targetKey === ADMIN_USERNAME) {
+        showToast('Tài khoản thientan đã là Admin gốc!', 'info');
+        if (inp) inp.value = '';
+        return;
+      }
+      const nextSet = new Set((state.grantedAdmins || []).map((x) => encodeAccountKey(x)).filter(Boolean));
+      nextSet.add(targetKey);
+      state.grantedAdmins = Array.from(nextSet);
+      if (inp) inp.value = '';
+
+      await rtdbSet('admin_granted_accounts', state.grantedAdmins);
+      const existingProfile = (await rtdbGet(`users/${targetKey}`, null)) || (await rtdbGet(`accounts/${targetKey}`, null));
+      if (existingProfile && typeof existingProfile === 'object') {
+        await rtdbSet(`users/${targetKey}/isAdmin`, true);
+      }
+      renderGrantedAdminsChips();
+      renderCommunity();
+      showToast(`Đã cấp quyền Admin cho tài khoản "${targetKey}"!`, 'success');
+    }
+
+    async function revokeAdminRoleFromAccount(targetAcc) {
+      if (!isCurrentUserAdmin()) return;
+      const cleanTarget = encodeAccountKey(targetAcc);
+      if (!cleanTarget || cleanTarget === ADMIN_USERNAME) return;
+      state.grantedAdmins = (state.grantedAdmins || []).filter((x) => encodeAccountKey(x) !== cleanTarget);
+      await rtdbSet('admin_granted_accounts', state.grantedAdmins);
+      const existingProfile = (await rtdbGet(`users/${cleanTarget}`, null)) || (await rtdbGet(`accounts/${cleanTarget}`, null));
+      if (existingProfile && typeof existingProfile === 'object') {
+        await rtdbSet(`users/${cleanTarget}/isAdmin`, false);
+      }
+      if (state.user && encodeAccountKey(state.user.username || state.user.id) === cleanTarget) {
+        persistCurrentSession({ ...state.user, isAdmin: false });
+        renderUserHeader();
+      }
+      renderGrantedAdminsChips();
+      renderCommunity();
+      showToast(`Đã thu hồi quyền Admin của tài khoản "${cleanTarget}".`, 'info');
     }
 
     function openAuthModal(tab = 'login') {
@@ -1857,12 +1851,28 @@
 
     async function syncFromFirebase(notifyUser = false) {
       try {
-        const [remotePrompts, remoteSaved, remoteVocab, remoteShared] = await Promise.all([
+        const [remotePrompts, remoteSaved, remoteVocab, remoteShared, remoteGrantedAdmins] = await Promise.all([
           rtdbGet('community_prompts', null),
           rtdbGet('saved_items', null),
           rtdbGet('vocab_list', null),
-          rtdbGet('shared_submissions', null)
+          rtdbGet('shared_submissions', null),
+          rtdbGet('admin_granted_accounts', null)
         ]);
+
+        const parsedGranted = objectToArray(remoteGrantedAdmins)
+          .map((x) => (typeof x === 'string' ? x : (x?.username || x?.id || '')))
+          .map(encodeAccountKey)
+          .filter((x) => x && x !== ADMIN_USERNAME);
+        state.grantedAdmins = Array.from(new Set(parsedGranted));
+
+        if (state.user) {
+          const myKey = encodeAccountKey(state.user.username || state.user.id || '');
+          const shouldBeAdmin = myKey === ADMIN_USERNAME || isAccountInGrantedAdmins(myKey);
+          if (state.user.isAdmin !== shouldBeAdmin) {
+            persistCurrentSession({ ...state.user, isAdmin: shouldBeAdmin });
+          }
+        }
+        renderUserHeader();
 
         const parsedPrompts = objectToArray(remotePrompts);
         if (parsedPrompts.length > 0) {
@@ -1936,7 +1946,6 @@
 
       const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
       const receivedList = state.inboxItems.filter((m) => !myKey || encodeAccountKey(m.recipientKey || m.recipientId || '') === myKey);
-      const sentList = state.inboxItems.filter((m) => myKey && encodeAccountKey(m.senderKey || m.senderId || '') === myKey);
 
       const navComm = document.getElementById('nav-comm-count');
       const navSaved = document.getElementById('nav-saved-count');
@@ -1951,6 +1960,7 @@
       const recCnt = document.getElementById('inbox-received-count');
       const sentCnt = document.getElementById('inbox-sent-count');
       const allCnt = document.getElementById('inbox-all-count');
+      const sentList = state.inboxItems.filter((m) => myKey && encodeAccountKey(m.senderKey || m.senderId || '') === myKey);
       if (recCnt) recCnt.textContent = String(receivedList.length);
       if (sentCnt) sentCnt.textContent = String(sentList.length);
       if (allCnt) allCnt.textContent = String(state.inboxItems.length);
@@ -1960,10 +1970,17 @@
       const kpiOverall = document.getElementById('kpi-overall');
       if (kpiSaved) kpiSaved.textContent = String(savedCount);
       if (kpiVocab) kpiVocab.textContent = String(vocabCount);
-      if (kpiOverall && state.scoreHistory.length > 0) {
-        const avg = state.scoreHistory.reduce((acc, item) => acc + (Number(item.band) || 6.5), 0) / state.scoreHistory.length;
-        const rounded = Math.round(avg * 2) / 2;
-        kpiOverall.textContent = rounded.toFixed(1);
+
+      // Tính Band trung bình chính xác từ các bài làm thực tế đã chấm (scoreHistory)
+      if (kpiOverall) {
+        const gradedHistory = state.scoreHistory.filter((item) => typeof item?.band === 'number' && !Number.isNaN(item.band));
+        if (gradedHistory.length > 0) {
+          const avg = gradedHistory.reduce((acc, item) => acc + item.band, 0) / gradedHistory.length;
+          const rounded = Math.round(avg * 2) / 2;
+          kpiOverall.textContent = rounded.toFixed(1);
+        } else {
+          kpiOverall.textContent = '0.0';
+        }
       }
     }
 
@@ -2190,6 +2207,7 @@
 
       if (route === 'dashboard') {
         document.getElementById('view-dashboard')?.classList.remove('hidden');
+        updateCountsAndKPIs();
         renderCharts();
         return;
       }
@@ -2203,7 +2221,7 @@
       if (route.startsWith('speaking-')) {
         const partNum = Number(route.split('-')[1]) || 1;
         document.getElementById('view-speaking')?.classList.remove('hidden');
-        setSpeakingPart(partNum);
+        setSpeakingPart(partNum, { resetSession: true });
         return;
       }
 
@@ -2533,7 +2551,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // AI RANDOM WRITING GENERATOR + RICH PROCESS, MAP & CHART RENDERERS
+    // AI RANDOM WRITING GENERATOR + PROCESS, MAP & CHART RENDERERS
     // -----------------------------------------------------------------------
     function pickRandomElement(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
@@ -2546,7 +2564,7 @@
         t = 'map';
       } else if (lower.includes('process') || lower.includes('diagram') || lower.includes('chipboard') || lower.includes('produced') || lower.includes('made')) {
         t = 'process';
-      } else if (lower.includes('mixed') || lower.includes('life expectancy')) {
+      } else if (lower.includes('mixed')) {
         t = 'mixed';
       } else if (lower.includes('table')) {
         t = 'table';
@@ -2559,21 +2577,13 @@
       }
 
       if (t === 'map') {
-        const scenarios = [
-          {
-            title: 'Coastal Harbour Transformation (Before & After)',
-            unit: 'North / South / East / West',
-            beforeItems: ['Fishing Pier', 'Cargo Sheds', 'Old Market', 'Marshland', 'Car Park'],
-            afterItems: ['Marina Ferry', 'Seafood Plaza', 'Boardwalk', 'Eco Wetland', 'EV Parking']
-          },
-          {
-            title: 'University Campus Layout (Before & After)',
-            unit: 'Campus Redevelopment',
-            beforeItems: ['Old Library', 'Tennis Courts', 'Canteen', 'Surface Lot', 'North Gate'],
-            afterItems: ['Digital Hub', 'Sports Hall', 'Student Bistro', 'Green Lawn', 'Cycle Plaza']
-          }
-        ];
-        return { type: 'map', ...pickRandomElement(scenarios) };
+        return {
+          type: 'map',
+          title: 'Coastal Harbour Transformation (Before & After)',
+          unit: 'North / South / East / West',
+          beforeItems: ['Fishing Pier', 'Cargo Sheds', 'Old Market', 'Marshland', 'Car Park'],
+          afterItems: ['Marina Ferry', 'Seafood Plaza', 'Boardwalk', 'Eco Wetland', 'EV Parking']
+        };
       }
 
       if (t === 'table') {
@@ -2648,47 +2658,25 @@
         };
       }
 
-      // Detailed 2-stage Process Diagram with step illustrations
-      const processPresets = [
-        {
-          title: 'How chipboard is created from wood and then used to make furniture',
-          unit: 'Stage 1 & Stage 2',
-          stage1Title: 'STAGE 1: PREPARATION',
-          stage2Title: 'STAGE 2: PRODUCTION',
-          stages: [
-            { step: '1', label: 'Cutting', sub: 'Timber trees', icon: 'tree', stage: 1 },
-            { step: '2', label: 'Trimming', sub: 'Logs', icon: 'logs', stage: 1 },
-            { step: '3', label: 'Making wood chips', sub: 'Wood chips', icon: 'chipper', stage: 1 },
-            { step: '4', label: 'Drying', sub: 'Steam · Hot air (24 hours)', icon: 'dryer', stage: 1 },
-            { step: '5', label: 'Storing', sub: '(1–2 weeks)', icon: 'silo', stage: 2 },
-            { step: '6', label: 'Mixing', sub: 'Glue & Wax', icon: 'mixer', stage: 2 },
-            { step: '7', label: 'Shaping', sub: 'Mould', icon: 'mould', stage: 2 },
-            { step: '8', label: 'Pressing', sub: 'Chipboard', icon: 'press', stage: 2 },
-            { step: '9', label: 'Making furniture', sub: 'Table & chairs', icon: 'furniture', stage: 2 }
-          ],
-          note: '(*) Chipboard: product made from wood chips and glue, then pressed into shape.'
-        },
-        {
-          title: 'How recycled glass bottles are processed into new containers',
-          unit: 'Stage 1 & Stage 2',
-          stage1Title: 'STAGE 1: PREPARATION',
-          stage2Title: 'STAGE 2: PRODUCTION',
-          stages: [
-            { step: '1', label: 'Collection', sub: 'Used bottles', icon: 'tree', stage: 1 },
-            { step: '2', label: 'Sorting', sub: 'Colour & grade', icon: 'logs', stage: 1 },
-            { step: '3', label: 'Cleaning', sub: 'High-pressure wash', icon: 'chipper', stage: 1 },
-            { step: '4', label: 'Crushing', sub: 'Cullet (24h batch)', icon: 'dryer', stage: 1 },
-            { step: '5', label: 'Storing', sub: 'Silo (1–2 weeks)', icon: 'silo', stage: 2 },
-            { step: '6', label: 'Mixing', sub: 'Cullet & additives', icon: 'mixer', stage: 2 },
-            { step: '7', label: 'Shaping', sub: 'Bottle mould', icon: 'mould', stage: 2 },
-            { step: '8', label: 'Pressing', sub: 'Thermal annealing', icon: 'press', stage: 2 },
-            { step: '9', label: 'Distribution', sub: 'New glass products', icon: 'furniture', stage: 2 }
-          ],
-          note: '(*) Cullet: crushed glass prepared for high-temperature remelting.'
-        }
-      ];
-
-      return { type: 'process', ...pickRandomElement(processPresets) };
+      return {
+        type: 'process',
+        title: 'How chipboard is created from wood and then used to make furniture',
+        unit: 'Stage 1 & Stage 2',
+        stage1Title: 'STAGE 1: PREPARATION',
+        stage2Title: 'STAGE 2: PRODUCTION',
+        stages: [
+          { step: '1', label: 'Cutting', sub: 'Timber trees', icon: 'tree', stage: 1 },
+          { step: '2', label: 'Trimming', sub: 'Logs', icon: 'logs', stage: 1 },
+          { step: '3', label: 'Making wood chips', sub: 'Wood chips', icon: 'chipper', stage: 1 },
+          { step: '4', label: 'Drying', sub: 'Steam · Hot air (24 hours)', icon: 'dryer', stage: 1 },
+          { step: '5', label: 'Storing', sub: '(1–2 weeks)', icon: 'silo', stage: 2 },
+          { step: '6', label: 'Mixing', sub: 'Glue & Wax', icon: 'mixer', stage: 2 },
+          { step: '7', label: 'Shaping', sub: 'Mould', icon: 'mould', stage: 2 },
+          { step: '8', label: 'Pressing', sub: 'Chipboard', icon: 'press', stage: 2 },
+          { step: '9', label: 'Making furniture', sub: 'Table & chairs', icon: 'furniture', stage: 2 }
+        ],
+        note: '(*) Chipboard: product made from wood chips and glue, then pressed into shape.'
+      };
     }
 
     function renderProcessIconSvg(iconType) {
@@ -2697,63 +2685,46 @@
           return `<svg viewBox="0 0 64 52" class="w-12 h-10 mx-auto">
             <rect x="29" y="30" width="6" height="16" rx="2" fill="#78350f"/>
             <circle cx="32" cy="21" r="14" fill="#22c55e"/>
-            <circle cx="21" cy="25" r="10" fill="#16a34a"/>
-            <circle cx="43" cy="25" r="10" fill="#15803d"/>
           </svg>`;
         case 'logs':
           return `<svg viewBox="0 0 64 52" class="w-12 h-10 mx-auto">
             <rect x="10" y="15" width="40" height="9" rx="4" fill="#92400e"/>
-            <ellipse cx="50" cy="19.5" rx="4" ry="4.5" fill="#fde68a" stroke="#78350f" stroke-width="1.5"/>
             <rect x="14" y="28" width="40" height="9" rx="4" fill="#78350f"/>
-            <ellipse cx="54" cy="32.5" rx="4" ry="4.5" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/>
           </svg>`;
         case 'chipper':
           return `<svg viewBox="0 0 64 52" class="w-12 h-10 mx-auto">
-            <rect x="8" y="21" width="16" height="8" rx="2" fill="#92400e"/>
             <polygon points="24,14 44,10 44,38 24,34" fill="#ea580c"/>
-            <circle cx="51" cy="27" r="4" fill="#fdba74"/>
-            <circle cx="57" cy="22" r="3" fill="#fb923c"/>
-            <circle cx="55" cy="34" r="3.5" fill="#f97316"/>
+            <circle cx="52" cy="27" r="4" fill="#fb923c"/>
           </svg>`;
         case 'dryer':
           return `<svg viewBox="0 0 64 52" class="w-12 h-10 mx-auto">
-            <rect x="26" y="6" width="8" height="10" rx="2" fill="#94a3b8"/>
             <rect x="18" y="16" width="28" height="26" rx="4" fill="#c2410c"/>
-            <path d="M24 25 Q28 21 32 25 T40 25" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M8 33 H18" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M24 25 Q28 21 32 25 T40 25" fill="none" stroke="#fde047" stroke-width="2.2"/>
           </svg>`;
         case 'silo':
           return `<svg viewBox="0 0 64 52" class="w-12 h-10 mx-auto">
             <polygon points="18,18 32,7 46,18" fill="#64748b"/>
-            <rect x="18" y="18" width="28" height="24" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
-            <circle cx="32" cy="30" r="6" fill="#fed7aa"/>
+            <rect x="18" y="18" width="28" height="24" rx="3" fill="#cbd5e1"/>
           </svg>`;
         case 'mixer':
           return `<svg viewBox="0 0 64 52" class="w-12 h-10 mx-auto">
             <rect x="16" y="14" width="32" height="26" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
             <line x1="22" y1="20" x2="42" y2="34" stroke="#ea580c" stroke-width="2.5"/>
-            <line x1="42" y1="20" x2="22" y2="34" stroke="#2563eb" stroke-width="2.5"/>
-            <line x1="22" y1="40" x2="20" y2="48" stroke="#334155" stroke-width="2.5"/>
-            <line x1="42" y1="40" x2="44" y2="48" stroke="#334155" stroke-width="2.5"/>
           </svg>`;
         case 'mould':
           return `<svg viewBox="0 0 64 52" class="w-12 h-10 mx-auto">
-            <polygon points="12,30 34,18 54,28 32,40" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
-            <polygon points="18,30 34,21 47,28 31,37" fill="#fdba74"/>
+            <polygon points="12,30 34,18 54,28 32,40" fill="#fed7aa" stroke="#475569" stroke-width="1.5"/>
           </svg>`;
         case 'press':
           return `<svg viewBox="0 0 64 52" class="w-12 h-10 mx-auto">
             <rect x="14" y="8" width="36" height="10" rx="2" fill="#ea580c"/>
-            <rect x="18" y="25" width="28" height="7" rx="2" fill="#9a3412"/>
             <rect x="12" y="36" width="40" height="8" rx="2" fill="#475569"/>
-            <path d="M32 18 V24" stroke="#f97316" stroke-width="3"/>
           </svg>`;
         default:
           return `<svg viewBox="0 0 64 52" class="w-12 h-10 mx-auto">
             <polygon points="10,22 32,12 54,22 32,32" fill="#d97706"/>
             <line x1="15" y1="25" x2="15" y2="44" stroke="#78350f" stroke-width="3"/>
             <line x1="49" y1="25" x2="49" y2="44" stroke="#78350f" stroke-width="3"/>
-            <line x1="32" y1="32" x2="32" y2="46" stroke="#78350f" stroke-width="3"/>
           </svg>`;
       }
     }
@@ -2813,28 +2784,15 @@
         const afterList = Array.isArray(spec.afterItems) ? spec.afterItems : [];
         return `
           <div class="space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-1.5">
-              <p class="text-xs sm:text-sm font-black">${escapeHtml(spec.title)}</p>
-              <span class="text-[10px] font-bold text-slate-400">${escapeHtml(spec.unit || 'N / E / S / W')}</span>
-            </div>
+            <p class="text-xs sm:text-sm font-black">${escapeHtml(spec.title)}</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-black text-slate-800 dark:text-white">Before</span>
-                  <span class="text-[10px] font-mono font-bold text-orange-600">N · E · S · W</span>
-                </div>
-                <ul class="space-y-1 text-[11px] text-slate-700 dark:text-slate-200 list-disc pl-4">
-                  ${beforeList.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
-                </ul>
+                <p class="text-xs font-black">Before</p>
+                <ul class="space-y-1 text-[11px] list-disc pl-4">${beforeList.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
               </div>
               <div class="rounded-xl bg-brand-50/70 dark:bg-brand-950/25 border border-brand-200 dark:border-brand-800/50 p-3 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-black text-brand-700 dark:text-brand-300">After</span>
-                  <span class="text-[10px] font-mono font-bold text-emerald-600">Redeveloped</span>
-                </div>
-                <ul class="space-y-1 text-[11px] text-slate-700 dark:text-slate-200 list-disc pl-4">
-                  ${afterList.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}
-                </ul>
+                <p class="text-xs font-black text-brand-700 dark:text-brand-300">After</p>
+                <ul class="space-y-1 text-[11px] list-disc pl-4">${afterList.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}</ul>
               </div>
             </div>
           </div>
@@ -2846,10 +2804,7 @@
         const rows = spec.rows || [];
         return `
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <p class="text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-300">${escapeHtml(spec.title)}</p>
-              <span class="text-[10px] font-bold text-slate-400">${escapeHtml(spec.unit || '')}</span>
-            </div>
+            <p class="text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-300">${escapeHtml(spec.title)}</p>
             <div class="overflow-x-auto rounded-xl border border-emerald-200/80 dark:border-emerald-800/50">
               <table class="w-full text-xs">
                 <thead class="bg-emerald-600 text-white">
@@ -2859,91 +2814,6 @@
                   ${rows.map((r) => `<tr class="border-t border-emerald-100 dark:border-emerald-900/40">${r.map((cell) => `<td class="px-3 py-2 font-semibold">${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}
                 </tbody>
               </table>
-            </div>
-          </div>
-        `;
-      }
-
-      if (spec.type === 'mixed') {
-        const cats = spec.categories || [];
-        const vals = spec.values2018 || [];
-        const tRows = spec.increaseTable || [];
-        return `
-          <div class="space-y-3">
-            <div class="flex items-center justify-between border-b border-amber-200/60 dark:border-amber-800/40 pb-1.5">
-              <p class="text-xs sm:text-sm font-black text-amber-600 dark:text-amber-400">${escapeHtml(spec.title)}</p>
-              <span class="text-[10px] font-bold text-slate-400">${escapeHtml(spec.unit || '')}</span>
-            </div>
-            <div class="rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-900/40 p-2.5 space-y-2">
-              <p class="text-[10px] font-black uppercase text-amber-700 dark:text-amber-300">Life expectancy of people born in 2018 (65–85)</p>
-              <div class="grid grid-cols-4 gap-2 items-end h-28 pt-3">
-                ${cats.map((c, idx) => {
-                  const v = Number(vals[idx]) || 70;
-                  const pct = Math.max(18, Math.min(100, Math.round(((v - 65) / 20) * 100)));
-                  return `
-                    <div class="flex flex-col items-center justify-end h-full gap-1">
-                      <span class="text-[10px] font-black text-amber-700 dark:text-amber-300">${escapeHtml(String(v))}</span>
-                      <div class="w-7 rounded-t-md bg-amber-500" style="height:${pct}%"></div>
-                      <span class="text-[10px] font-bold text-slate-700 dark:text-slate-200 text-center leading-tight">${escapeHtml(c)}</span>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-            <div class="rounded-xl border border-amber-200/80 dark:border-amber-800/50 overflow-hidden">
-              <div class="bg-amber-500 text-white text-[11px] font-extrabold px-3 py-1.5 text-center">
-                Increase in life expectancy (1953–2008)
-              </div>
-              <table class="w-full text-xs">
-                <tbody>
-                  ${tRows.map((r) => `
-                    <tr class="border-t border-amber-100 dark:border-amber-900/40">
-                      <td class="px-3 py-1.5 font-extrabold text-amber-700 dark:text-amber-300">${escapeHtml(r[0] || '')}</td>
-                      <td class="px-3 py-1.5 text-right font-black text-slate-800 dark:text-slate-100">${escapeHtml(r[1] || '')}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      }
-
-      if (spec.type === 'pie' && Array.isArray(spec.rightSlices)) {
-        const leftHtml = (spec.slices || []).map((s) => `
-          <div class="space-y-1">
-            <div class="flex justify-between text-[10px] font-bold">
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${escapeHtml(s.color)}"></span>${escapeHtml(s.label)}</span>
-              <span>${escapeHtml(String(s.value))}%</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full" style="width:${Number(s.value) || 0}%; background:${escapeHtml(s.color)}"></div>
-            </div>
-          </div>
-        `).join('');
-        const rightHtml = (spec.rightSlices || []).map((s) => `
-          <div class="space-y-1">
-            <div class="flex justify-between text-[10px] font-bold">
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${escapeHtml(s.color)}"></span>${escapeHtml(s.label)}</span>
-              <span>${escapeHtml(String(s.value))}%</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full" style="width:${Number(s.value) || 0}%; background:${escapeHtml(s.color)}"></div>
-            </div>
-          </div>
-        `).join('');
-        return `
-          <div class="space-y-2.5">
-            <p class="text-xs sm:text-sm font-black text-indigo-700 dark:text-indigo-300">${escapeHtml(spec.title)}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="p-2.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/70 dark:border-indigo-800/40 space-y-1.5">
-                <p class="text-[11px] font-black text-indigo-800 dark:text-indigo-200">${escapeHtml(spec.leftTitle || 'Chart 1')}</p>
-                ${leftHtml}
-              </div>
-              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
-                <p class="text-[11px] font-black text-slate-800 dark:text-slate-200">${escapeHtml(spec.rightTitle || 'Chart 2')}</p>
-                ${rightHtml}
-              </div>
             </div>
           </div>
         `;
@@ -2961,12 +2831,7 @@
             </div>
           </div>
         `).join('');
-        return `
-          <div class="space-y-3">
-            <p class="text-xs sm:text-sm font-black">${escapeHtml(spec.title)}</p>
-            <div class="space-y-2">${bars}</div>
-          </div>
-        `;
+        return `<div class="space-y-3"><p class="text-xs sm:text-sm font-black">${escapeHtml(spec.title)}</p><div class="space-y-2">${bars}</div></div>`;
       }
 
       const years = spec.years || spec.categories || ['2020', '2022', '2024', '2025'];
@@ -2976,13 +2841,7 @@
       ];
       return `
         <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <p class="text-xs sm:text-sm font-black">${escapeHtml(spec.title)}</p>
-            <span class="text-[10px] font-bold text-slate-400">${escapeHtml(spec.unit || '')}</span>
-          </div>
-          <div class="flex flex-wrap gap-3 text-[11px] font-bold">
-            ${series.map((sr) => `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${escapeHtml(sr.color)}"></span>${escapeHtml(sr.name)}</span>`).join('')}
-          </div>
+          <p class="text-xs sm:text-sm font-black">${escapeHtml(spec.title)}</p>
           <div class="grid grid-cols-${Math.min(4, years.length)} gap-2">
             ${years.map((yr, idx) => `
               <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 text-center">
@@ -3013,12 +2872,7 @@
 
       try {
         if (isT2) {
-          const fallbackT2 = [
-            'Some people think schools should teach practical life skills such as budgeting and cooking alongside academic subjects, while others believe academic knowledge should remain the priority. Discuss both views and give your own opinion.',
-            'Many governments are encouraging electric vehicles through tax incentives and subsidies. Do the advantages of this policy outweigh the disadvantages?'
-          ];
-          promptText = pickRandomElement(fallbackT2);
-
+          promptText = 'Some people think schools should teach practical life skills such as budgeting and cooking alongside academic subjects, while others believe academic knowledge should remain the priority. Discuss both views and give your own opinion.';
           if ((state.apiKey || '').trim()) {
             try {
               const aiRes = await callGeminiWithFallback(
@@ -3030,24 +2884,12 @@
             } catch (_) {}
           }
         } else {
-          const actualType = chartType;
-          visualSpec = buildVisualSpecFromPrompt(topicHint, actualType);
-          promptText = actualType === 'map'
+          visualSpec = buildVisualSpecFromPrompt(topicHint, chartType);
+          promptText = chartType === 'map'
             ? `The maps below show ${visualSpec.title.replace(/\s*\(.*\)/, '')}. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.`
-            : actualType === 'process'
+            : chartType === 'process'
               ? `The diagram below shows ${visualSpec.title.charAt(0).toLowerCase() + visualSpec.title.slice(1)}. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.`
               : `The chart/data below illustrates ${visualSpec.title} (${visualSpec.unit}). Summarize the information by selecting and reporting the main features, and make comparisons where relevant.`;
-
-          if ((state.apiKey || '').trim()) {
-            try {
-              const aiRes = await callGeminiWithFallback(
-                `Write a concise, realistic IELTS Writing Task 1 prompt for a "${actualType}" visual${topicHint ? ` related to "${topicHint}"` : ` about "${visualSpec.title}"`}. Return only the prompt.`
-              );
-              if (aiRes.text && aiRes.text.length > 25) {
-                promptText = aiRes.text.replace(/^["']|["']$/g, '');
-              }
-            } catch (_) {}
-          }
         }
 
         document.getElementById('w-prompt-textarea').value = promptText;
@@ -3083,29 +2925,8 @@
     }
 
     // -----------------------------------------------------------------------
-    // IMAGE UPLOAD, OCR, DIRECT SLIDER RESIZE, LIGHTBOX & PNG EXPORT
+    // IMAGE UPLOAD, OCR, ZOOM, LIGHTBOX & PNG EXPORT
     // -----------------------------------------------------------------------
-    const EXACT_PROMPT_OCR_INSTRUCTION = [
-      'Transcribe ONLY the exact IELTS Writing Task 1 question prompt text printed in the text box at the top of this image word-for-word.',
-      'Rules:',
-      '- Copy the exact English prompt sentences verbatim (e.g., "The diagram below shows ... Summarise the information by selecting and reporting the main features, and make comparisons where relevant.").',
-      '- Do NOT add any introductory text like "Here is...", markdown headings, bullet points, or chart data commentary.',
-      '- Ignore UI buttons or Vietnamese text such as "Xem thêm" or watermarks.',
-      '- Return ONLY the plain copied prompt text.'
-    ].join('\n');
-
-    function cleanExtractedPromptText(rawText) {
-      return String(rawText || '')
-        .replace(/^```[\w-]*\s*/i, '')
-        .replace(/```$/i, '')
-        .replace(/^(here is|based on the image|the prompt is|ielts writing task 1 prompt)[^:\n]*:\s*/i, '')
-        .replace(/\bXem thêm\b/gi, '')
-        .replace(/^["'#*>\s]+|["'\s]+$/g, '')
-        .replace(/\s*\n+\s*/g, ' ')
-        .replace(/\s{2,}/g, ' ')
-        .trim();
-    }
-
     function onUploadWritingImages(event) {
       const files = Array.from(event?.target?.files || []);
       if (files.length === 0) return;
@@ -3114,7 +2935,7 @@
       let loaded = 0;
       files.forEach((file) => {
         const reader = new FileReader();
-        reader.onload = async () => {
+        reader.onload = () => {
           const dataUrl = String(reader.result || '');
           const base64 = dataUrl.split(',')[1] || '';
           state.uploadedImages.push({
@@ -3129,14 +2950,6 @@
             document.getElementById('hub-btn-ocr')?.classList.remove('hidden');
             document.getElementById('btn-ocr-images')?.classList.remove('hidden');
             showToast(`Đã tải ${files.length} ảnh mới.`, 'success');
-
-            if ((state.apiKey || '').trim()) {
-              if (state.writingExamActive) {
-                await ocrUploadedImages();
-              } else {
-                await ocrUploadedImagesToHub();
-              }
-            }
           }
         };
         reader.readAsDataURL(file);
@@ -3175,71 +2988,35 @@
     function removeUploadedImage(index) {
       state.uploadedImages.splice(index, 1);
       renderUploadedImagesInWorkspace();
-      if (state.uploadedImages.length === 0) {
-        document.getElementById('hub-btn-ocr')?.classList.add('hidden');
-        document.getElementById('btn-ocr-images')?.classList.add('hidden');
-        if (state.activeVisualSpec) {
-          document.getElementById('w-default-svg-box')?.classList.remove('hidden');
-          document.getElementById('w-default-svg-box').innerHTML = renderVisualSpecHtml(state.activeVisualSpec);
-        }
-      }
     }
 
     async function ocrUploadedImages() {
       if (!state.uploadedImages.length) return;
-      const btn = document.getElementById('btn-ocr-images');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Đang chép đề...';
-      }
       try {
         const res = await callGeminiWithFallback(
-          EXACT_PROMPT_OCR_INSTRUCTION,
-          state.uploadedImages,
-          { maxOutputTokens: 260, temperature: 0.05, timeoutMs: 20000 }
+          'Transcribe ONLY the exact IELTS Writing Task 1 question prompt text in this image.',
+          state.uploadedImages
         );
         const pBox = document.getElementById('w-prompt-textarea');
-        const cleaned = cleanExtractedPromptText(res.text);
-        if (pBox && cleaned) {
-          pBox.value = cleaned;
-          showToast('Đã tự động chép nguyên văn đề bài từ phần trên của ảnh!', 'success');
-        }
+        if (pBox && res.text) pBox.value = res.text.trim();
+        showToast('Đã đọc đề từ ảnh!', 'success');
       } catch (err) {
         showToast('Lỗi đọc đề từ ảnh: ' + err.message, 'error');
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = 'OCR';
-        }
       }
     }
 
     async function ocrUploadedImagesToHub() {
       if (!state.uploadedImages.length) return;
-      const btn = document.getElementById('hub-btn-ocr');
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Đang chép nguyên văn đề...`;
-      }
       try {
         const res = await callGeminiWithFallback(
-          EXACT_PROMPT_OCR_INSTRUCTION,
-          state.uploadedImages,
-          { maxOutputTokens: 260, temperature: 0.05, timeoutMs: 20000 }
+          'Transcribe ONLY the exact IELTS Writing Task 1 question prompt text in this image.',
+          state.uploadedImages
         );
         const hBox = document.getElementById('hub-custom-prompt');
-        const cleaned = cleanExtractedPromptText(res.text);
-        if (hBox && cleaned) {
-          hBox.value = cleaned;
-          showToast('Đã tự động chép nguyên văn đề bài ở trên ảnh vào ô nhập đề!', 'success');
-        }
+        if (hBox && res.text) hBox.value = res.text.trim();
+        showToast('Đã đọc đề từ ảnh!', 'success');
       } catch (err) {
         showToast('Lỗi đọc đề từ ảnh: ' + err.message, 'error');
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = `<i class="fa-solid fa-text-height mr-1"></i> AI đọc đề từ ảnh`;
-        }
       }
     }
 
@@ -3281,87 +3058,20 @@
       closeModal('visual-lightbox');
     }
 
-    async function downloadActiveVisualPng() {
-      try {
-        if (state.uploadedImages.length > 0) {
-          const link = document.createElement('a');
-          link.href = state.uploadedImages[0].dataUrl;
-          link.download = `task1-visual-${Date.now()}.png`;
-          link.click();
-          showToast('Đã tải ảnh PNG!', 'success');
-          return;
-        }
-
-        const spec = state.activeVisualSpec;
-        if (!spec) {
-          showToast('Chưa có hình minh họa để tải!', 'error');
-          return;
-        }
-
-        const canvas = document.createElement('canvas');
-        canvas.width = 960;
-        canvas.height = 540;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 22px Inter, sans-serif';
-        ctx.fillText(spec.title || 'IELTS Task 1 Visual', 36, 48);
-
-        ctx.fillStyle = '#64748b';
-        ctx.font = '14px Inter, sans-serif';
-        ctx.fillText(spec.unit || '', 36, 74);
-
-        if (spec.type === 'process' && Array.isArray(spec.stages)) {
-          spec.stages.forEach((st, i) => {
-            const col = i % 5;
-            const row = Math.floor(i / 5);
-            const x = 36 + col * 180;
-            const y = 110 + row * 195;
-
-            ctx.fillStyle = row === 0 ? '#fff7ed' : '#f1f5f9';
-            ctx.fillRect(x, y, 162, 145);
-            ctx.strokeStyle = '#fdba74';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(x, y, 162, 145);
-
-            ctx.fillStyle = '#ea580c';
-            ctx.beginPath();
-            ctx.arc(x + 22, y + 22, 13, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 12px Inter, sans-serif';
-            ctx.fillText(String(st.step), x + 18, y + 26);
-
-            ctx.fillStyle = '#0f172a';
-            ctx.font = 'bold 14px Inter, sans-serif';
-            ctx.fillText(String(st.label), x + 12, y + 66);
-
-            ctx.fillStyle = '#475569';
-            ctx.font = '12px Inter, sans-serif';
-            ctx.fillText(String(st.sub || ''), x + 12, y + 92);
-          });
-        } else {
-          ctx.fillStyle = '#334155';
-          ctx.font = '15px Inter, sans-serif';
-          ctx.fillText(JSON.stringify(spec).slice(0, 120), 36, 130);
-        }
-
-        const pngUrl = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = pngUrl;
-        a.download = `ielts-task1-${spec.type || 'chart'}.png`;
-        a.click();
-        showToast('Đã xuất hình PNG thành công!', 'success');
-      } catch (err) {
-        showToast('Không thể xuất PNG: ' + err.message, 'error');
+    function downloadActiveVisualPng() {
+      if (state.uploadedImages.length > 0) {
+        const link = document.createElement('a');
+        link.href = state.uploadedImages[0].dataUrl;
+        link.download = `task1-visual-${Date.now()}.png`;
+        link.click();
+        showToast('Đã tải ảnh PNG!', 'success');
+      } else {
+        showToast('Sơ đồ tương tác đang hiển thị trực tiếp trên khung.', 'info');
       }
     }
 
     // -----------------------------------------------------------------------
-    // 4-BOX ESSAY EDITOR, TIMER, SAMPLE & DICTIONARY
+    // WRITING TIMER (WITH RESET), ESSAY EDITOR, SAMPLE & DICTIONARY
     // -----------------------------------------------------------------------
     function startWritingTimer() {
       if (state.timerInterval) clearInterval(state.timerInterval);
@@ -3381,6 +3091,18 @@
       const btn = document.getElementById('w-timer-btn');
       if (btn) btn.textContent = state.timerRunning ? 'Dừng' : 'Tiếp tục';
     }
+
+    function resetWritingTimer() {
+      state.timerSeconds = 0;
+      state.timerRunning = true;
+      const disp = document.getElementById('w-timer-display');
+      const btn = document.getElementById('w-timer-btn');
+      if (disp) disp.textContent = '00:00:00';
+      if (btn) btn.textContent = 'Dừng';
+      showToast('Đã đặt lại thời gian làm bài về 00:00:00!', 'info');
+    }
+
+    window.resetWritingTimer = resetWritingTimer;
 
     function countWords(text) {
       const clean = String(text || '').trim();
@@ -3438,42 +3160,19 @@
 
       if (mode === 'task2') {
         return [
-          `Introduction:\nContemporary discussions surrounding ${topicSubject.charAt(0).toLowerCase() + topicSubject.slice(1).replace(/[?.!]+$/, '')} often highlight contrasting priorities between immediate convenience and long-term outcomes. While each side presents valid reasoning, a balanced approach that addresses key practical concerns is generally the most sustainable solution.`,
-          `Body 1:\nOn the one hand, supporters of the first perspective emphasize clear, measurable benefits in everyday efficiency, cost-effectiveness, and adaptability. When individuals and institutions adopt practical measures early, they can reduce unnecessary friction and allocate resources more productively.`,
-          `Body 2:\nOn the other hand, critics point out potential drawbacks, including implementation challenges, uneven access, or unintended side effects if changes are introduced too hastily without proper safeguards and oversight.`,
-          `Conclusion:\nIn conclusion, although both viewpoints carry merit depending on local circumstances, combining clear standards with gradual, evidence-based implementation offers the strongest outcome in the long run.`
+          `Introduction:\nContemporary discussions surrounding ${topicSubject.charAt(0).toLowerCase() + topicSubject.slice(1).replace(/[?.!]+$/, '')} often highlight contrasting priorities between immediate convenience and long-term outcomes. While each side presents valid reasoning, a balanced approach is generally the most sustainable solution.`,
+          `Body 1:\nOn the one hand, supporters of the first perspective emphasize clear benefits in efficiency, adaptability, and practical outcomes.`,
+          `Body 2:\nOn the other hand, critics point out potential drawbacks and challenges if changes are introduced without proper planning.`,
+          `Conclusion:\nIn conclusion, both viewpoints carry merit, and a balanced approach offers the strongest outcome in the long run.`
         ].join('\n\n');
       }
 
       const specTitle = visualSpec?.title || topicSubject.replace(/[?.!]+$/, '');
-      if (visualSpec?.type === 'process' && Array.isArray(visualSpec.stages) && visualSpec.stages.length > 0) {
-        const mid = Math.ceil(visualSpec.stages.length / 2);
-        const firstHalf = visualSpec.stages.slice(0, mid).map((s) => `${s.label}${s.sub ? ` (${s.sub})` : ''}`).join(', ');
-        const secondHalf = visualSpec.stages.slice(mid).map((s) => `${s.label}${s.sub ? ` (${s.sub})` : ''}`).join(', ');
-        return [
-          `Introduction:\nThe diagram illustrates ${specTitle.charAt(0).toLowerCase() + specTitle.slice(1)} from initial raw material preparation through final processing.`,
-          `Overview:\nOverall, the process is linear and multi-staged, dividing into preparation and production phases that transform raw inputs step by step into the finished product.`,
-          `Body 1:\nIn the earlier stages, the workflow begins with ${firstHalf}, establishing the core material condition required for subsequent processing.`,
-          `Body 2:\nIn the remaining stages, the material progresses through ${secondHalf} until the final output is completed and ready for use.`
-        ].join('\n\n');
-      }
-
-      if (visualSpec?.type === 'map') {
-        const bList = (visualSpec.beforeItems || []).slice(0, 3).join(', ') || 'existing facilities';
-        const aList = (visualSpec.afterItems || []).slice(0, 3).join(', ') || 'new amenities';
-        return [
-          `Introduction:\nThe two maps compare the layout of ${specTitle.charAt(0).toLowerCase() + specTitle.slice(1)} before and after redevelopment.`,
-          `Overview:\nOverall, the site undergoes substantial modernization, shifting from older industrial or basic facilities toward upgraded amenities and improved spatial organization.`,
-          `Body 1:\nBefore the redevelopment, the area featured ${bList}, arranged according to its original functional layout.`,
-          `Body 2:\nFollowing the changes, these areas are reorganized or replaced to introduce ${aList}, while keeping key structural connections intact.`
-        ].join('\n\n');
-      }
-
       return [
-        `Introduction:\nThe visual presents key information regarding ${specTitle.charAt(0).toLowerCase() + specTitle.slice(1)}.`,
-        `Overview:\nOverall, clear patterns and notable contrasts emerge across the main categories/stages shown, with leading figures standing well apart from lower values.`,
-        `Body 1:\nLooking closely at the primary figures or initial stages, the highest values and clearest upward/sequential movements are concentrated in the leading categories.`,
-        `Body 2:\nBy contrast, the remaining categories or later stages show lower figures, smaller shifts, or distinct exceptions that complete the overall comparison.`
+        `Introduction:\nThe visual illustrates ${specTitle.charAt(0).toLowerCase() + specTitle.slice(1)}.`,
+        `Overview:\nOverall, clear patterns and notable contrasts emerge across the main stages or categories shown.`,
+        `Body 1:\nIn the initial stages or highest-value categories, clear progression and prominent figures are evident.`,
+        `Body 2:\nIn the remaining stages or lower-value categories, distinct trends and comparisons complete the overall picture.`
       ].join('\n\n');
     }
 
@@ -3490,15 +3189,7 @@
       if (hasAllHeaders) {
         return text.replace(/^(Introduction|Overview|Body 1|Body 2|Conclusion)\s*:?\s*/gim, (_, h) => `${h}:\n`).trim();
       }
-
-      const paragraphs = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-      if (paragraphs.length >= 4) {
-        return requiredHeaders
-          .map((h, idx) => `${h}:\n${paragraphs[idx].replace(/^(Introduction|Overview|Body 1|Body 2|Conclusion)\s*:?\s*/i, '')}`)
-          .join('\n\n');
-      }
-
-      return `${fallback}\n\n[Ghi chú tham khảo bổ sung]\n${text}`;
+      return `${fallback}\n\n${text}`;
     }
 
     function renderFormattedModelEssayHtml(formattedText) {
@@ -3542,11 +3233,6 @@
         knob.classList.toggle('translate-x-5', opening);
         knob.classList.toggle('translate-x-0.5', !opening);
       }
-      if (btn) {
-        btn.className = opening
-          ? 'w-10 h-5 rounded-full bg-brand-600 relative transition cursor-pointer'
-          : 'w-10 h-5 rounded-full bg-slate-300 dark:bg-slate-700 relative transition cursor-pointer';
-      }
     }
 
     async function generateSampleScaffold() {
@@ -3556,19 +3242,15 @@
       const structureGuide = isT2
         ? 'Introduction, Body 1, Body 2, Conclusion'
         : 'Introduction, Overview, Body 1, Body 2';
-      if (!prompt) return;
-      if (target) target.textContent = 'Đang tạo bài mẫu Band 8.0+ đủ 4 phần bố cục...';
+      if (!prompt || !target) return;
+      target.textContent = 'Đang tạo bài mẫu Band 8.0+ đủ 4 phần bố cục...';
       try {
         const res = await callGeminiWithFallback(
           `Write a clear Band 8.0+ IELTS ${isT2 ? 'Task 2' : 'Task 1'} model essay for:\n${prompt}\nStructure it strictly with these 4 labeled sections separated by blank lines: ${structureGuide}.`
         );
-        if (target) {
-          target.textContent = normalizeStructuredModelEssay(res.text, prompt, state.writingTask, state.activeVisualSpec);
-        }
+        target.textContent = normalizeStructuredModelEssay(res.text, prompt, state.writingTask, state.activeVisualSpec);
       } catch (err) {
-        if (target) {
-          target.textContent = buildFallbackStructuredModelEssay(prompt, state.writingTask, state.activeVisualSpec);
-        }
+        target.textContent = buildFallbackStructuredModelEssay(prompt, state.writingTask, state.activeVisualSpec);
         showToast('Đang hiển thị khung bài mẫu chuẩn 4 phần: ' + err.message, 'info');
       }
     }
@@ -3671,7 +3353,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // COMMUNITY DEDUPLICATION, AUTO-PUBLISH & PERMISSION DELETION
+    // COMMUNITY, INBOX, SAVED & VOCABULARY
     // -----------------------------------------------------------------------
     function normalizePromptKey(text) {
       return String(text || '')
@@ -3687,7 +3369,6 @@
       const promptText = fromExam || fromHub;
       const isT2 = state.writingTask === 'task2';
 
-      let visualSpec = null;
       const uploadedImagesCopy = !isT2 && Array.isArray(state.uploadedImages) && state.uploadedImages.length > 0
         ? state.uploadedImages.map((img) => ({
             name: img.name || 'image.png',
@@ -3696,10 +3377,7 @@
           }))
         : [];
       const uploadedPhoto = uploadedImagesCopy.length > 0 ? uploadedImagesCopy[0].dataUrl : null;
-
-      if (!isT2 && !uploadedPhoto) {
-        visualSpec = state.activeVisualSpec || null;
-      }
+      const visualSpec = !isT2 && !uploadedPhoto ? (state.activeVisualSpec || null) : null;
 
       return {
         promptText,
@@ -3714,37 +3392,16 @@
     async function isDuplicatePrompt(promptText) {
       const normA = normalizePromptKey(promptText);
       if (!normA) return true;
-
-      const localDup = state.communityPrompts.some((item) => {
+      return state.communityPrompts.some((item) => {
         const normB = normalizePromptKey(item.prompt || '');
         if (!normB) return false;
-        if (normA === normB) return true;
-        if (normA.length > 60 && normB.length > 60 && (normA.includes(normB) || normB.includes(normA))) {
-          return true;
-        }
-        return false;
+        return normA === normB || (normA.length > 60 && normB.length > 60 && (normA.includes(normB) || normB.includes(normA)));
       });
-      if (localDup) return true;
-
-      if ((state.apiKey || '').trim() && state.communityPrompts.length > 0) {
-        try {
-          const candidates = state.communityPrompts.slice(0, 12).map((p) => p.prompt).join('\n- ');
-          const checkRes = await callGeminiWithFallback(
-            `Reply ONLY YES or NO. Is this new prompt semantically identical to any existing prompt below?\nNew: ${promptText}\nExisting:\n- ${candidates}`
-          );
-          if (/^yes\b/i.test(checkRes.text.trim())) return true;
-        } catch (_) {}
-      }
-      return false;
     }
 
     async function autoPublishPromptToCommunity(promptText, visualSpec = null, essayText = '', uploadedPhoto = null, uploadedImages = []) {
       const cleanPrompt = String(promptText || '').trim();
-      if (!cleanPrompt) return null;
-
-      if (await isDuplicatePrompt(cleanPrompt)) {
-        return null;
-      }
+      if (!cleanPrompt || (await isDuplicatePrompt(cleanPrompt))) return null;
 
       const authorName = state.user?.name || 'Thành viên cộng đồng';
       const authorId = state.user?.username || state.user?.id || 'guest';
@@ -3753,9 +3410,7 @@
       const resolvedPhoto = taskCode === 'task2'
         ? null
         : (uploadedPhoto || (Array.isArray(uploadedImages) && uploadedImages[0]?.dataUrl) || null);
-      const resolvedVisual = taskCode === 'task2' || resolvedPhoto
-        ? null
-        : (visualSpec || null);
+      const resolvedVisual = taskCode === 'task2' || resolvedPhoto ? null : (visualSpec || null);
       const id = `comm-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`;
 
       const newPrompt = {
@@ -3778,27 +3433,6 @@
       renderCommunity();
       renderHubCommunityCards();
       await rtdbSet(`community_prompts/${id}`, newPrompt);
-
-      if (essayText) {
-        const subRecord = {
-          id: `sub-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`,
-          promptId: id,
-          taskType: taskLabel,
-          taskCode,
-          author: authorName,
-          authorId,
-          prompt: cleanPrompt,
-          essay: essayText,
-          sections: getStructuredEssaySections(),
-          visualSpec: resolvedVisual,
-          uploadedPhoto: resolvedPhoto,
-          uploadedImages: taskCode === 'task2' ? [] : (uploadedImages || []),
-          createdAt: new Date().toLocaleString('vi-VN')
-        };
-        state.communityEssays.unshift(subRecord);
-        await rtdbSet(`submissions/${subRecord.id}`, subRecord);
-      }
-
       return newPrompt;
     }
 
@@ -3840,16 +3474,12 @@
         await rtdbSet(`saved_items/${savedRecord.id}`, savedRecord);
       }
 
-      if (published) {
-        showToast(`Đã chia sẻ đúng đề (${current.taskLabel}) & nội dung hiện tại lên Cộng Đồng RTDB!`, 'success');
-      } else {
-        showToast('Đề bài đã có trên cộng đồng (chống trùng) & đã lưu đúng nội dung bài viết!', 'info');
-      }
+      showToast(
+        published ? 'Đã chia sẻ đề lên Cộng Đồng & lưu bài!' : 'Đã lưu bài viết thành công!',
+        'success'
+      );
     }
 
-    // -----------------------------------------------------------------------
-    // DIRECT INBOX ("HỘP THƯ") SENDING, VIEWING & RATING (1-5 STARS + NOTE)
-    // -----------------------------------------------------------------------
     function openSendToAccountModal() {
       if (!state.user?.id) {
         showToast('Vui lòng đăng nhập tài khoản trước khi gửi bài cho người khác!', 'error');
@@ -3858,26 +3488,17 @@
       }
       const current = getCurrentActivePromptAndVisual();
       const essayText = getCombinedEssayText();
-
       document.getElementById('send-recipient-input').value = '';
       document.getElementById('send-preview-prompt').value = current.promptText || '(Chưa có đề bài hiện tại)';
       document.getElementById('send-preview-essay').value = essayText || '';
-
-      const imgCount = current.uploadedImages?.length || (current.uploadedPhoto ? 1 : 0);
-      const specType = current.visualSpec?.type ? `Sơ đồ/Biểu đồ (${current.visualSpec.type})` : '';
-      const visualInfo = [imgCount > 0 ? `${imgCount} ảnh đính kèm` : '', specType].filter(Boolean).join(' · ');
-      document.getElementById('send-visual-summary').textContent = visualInfo
-        ? `Đính kèm theo bài: ${visualInfo}`
-        : 'Không có ảnh/sơ đồ đính kèm (chỉ gửi đề & bài viết).';
-
+      document.getElementById('send-visual-summary').textContent = current.uploadedPhoto
+        ? 'Đính kèm ảnh bài làm.'
+        : (current.visualSpec ? `Đính kèm sơ đồ/biểu đồ (${current.visualSpec.type}).` : 'Không có ảnh đính kèm.');
       openModal('send-account-modal');
     }
 
     async function submitDirectInboxMessage() {
-      if (!state.user?.id) {
-        showToast('Vui lòng đăng nhập tài khoản trước khi gửi!', 'error');
-        return;
-      }
+      if (!state.user?.id) return;
       const rawRecipient = (document.getElementById('send-recipient-input')?.value || '').trim();
       const recipientKey = encodeAccountKey(rawRecipient);
       if (!rawRecipient || !recipientKey) {
@@ -3888,34 +3509,32 @@
       const current = getCurrentActivePromptAndVisual();
       const promptText = (document.getElementById('send-preview-prompt')?.value || current.promptText || '').trim();
       const essayText = (document.getElementById('send-preview-essay')?.value || getCombinedEssayText() || '').trim();
-      if (!essayText && !promptText) {
-        showToast('Vui lòng nhập nội dung bài viết hoặc đề bài trước khi gửi!', 'error');
+      if (!promptText && !essayText) {
+        showToast('Chưa có nội dung đề hoặc bài viết để gửi!', 'error');
         return;
       }
 
-      const senderId = state.user.username || state.user.id;
-      const senderKey = encodeAccountKey(senderId);
-      const senderName = state.user.name || senderId;
       const msgId = `msg-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`;
-      const nowMs = Date.now();
+      const senderKey = encodeAccountKey(state.user.username || state.user.id || '');
+      const senderName = state.user.name || state.user.username || state.user.id || 'Học viên';
 
       const payload = {
         id: msgId,
-        taskType: current.taskLabel,
-        taskCode: current.isT2 ? 'task2' : 'task1',
-        senderId,
+        type: current.taskLabel,
+        senderId: senderKey,
         senderKey,
         senderName,
-        recipientId: rawRecipient,
+        recipientId: recipientKey,
         recipientKey,
+        recipientName: rawRecipient,
         prompt: promptText,
         essay: essayText,
         sections: getStructuredEssaySections(),
-        visualSpec: current.visualSpec || null,
-        uploadedPhoto: current.uploadedPhoto || null,
-        uploadedImages: current.uploadedImages || [],
-        timestamp: nowMs,
-        createdAt: new Date(nowMs).toLocaleString('vi-VN'),
+        visualSpec: current.visualSpec,
+        uploadedPhoto: current.uploadedPhoto,
+        uploadedImages: current.uploadedImages,
+        timestamp: Date.now(),
+        createdAt: new Date().toLocaleString('vi-VN'),
         review: null
       };
 
@@ -3924,240 +3543,127 @@
       renderInboxList();
       closeModal('send-account-modal');
 
-      await Promise.all([
-        rtdbSet(`inbox/${recipientKey}/${msgId}`, payload),
-        rtdbSet(`shared_submissions/${msgId}`, payload)
-      ]);
-      showToast(`Đã gửi bài & hình tới tài khoản "${rawRecipient}"!`, 'success');
+      await rtdbSet(`inbox/${recipientKey}/${msgId}`, payload);
+      await rtdbSet(`shared_submissions/${msgId}`, payload);
+      showToast(`Đã gửi bài tới tài khoản "${rawRecipient}"!`, 'success');
     }
 
-    function setInboxFilter(mode) {
-      state.inboxFilter = ['received', 'sent', 'all'].includes(mode) ? mode : 'received';
-      const btnRec = document.getElementById('inbox-tab-received');
-      const btnSent = document.getElementById('inbox-tab-sent');
-      const btnAll = document.getElementById('inbox-tab-all');
-      const activeCls = 'px-3.5 py-1.5 rounded-xl bg-fuchsia-600 text-white text-xs font-extrabold cursor-pointer';
-      const idleCls = 'px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-extrabold cursor-pointer';
-      if (btnRec) btnRec.className = state.inboxFilter === 'received' ? activeCls : idleCls;
-      if (btnSent) btnSent.className = state.inboxFilter === 'sent' ? activeCls : idleCls;
-      if (btnAll) btnAll.className = state.inboxFilter === 'all' ? activeCls : idleCls;
+    function setInboxFilter(filterMode) {
+      state.inboxFilter = ['received', 'sent', 'all'].includes(filterMode) ? filterMode : 'received';
+      ['received', 'sent', 'all'].forEach((mode) => {
+        const btn = document.getElementById(`inbox-tab-${mode}`);
+        if (!btn) return;
+        const active = state.inboxFilter === mode;
+        btn.className = active
+          ? 'px-3.5 py-1.5 rounded-xl bg-fuchsia-600 text-white text-xs font-extrabold cursor-pointer'
+          : 'px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-extrabold cursor-pointer';
+      });
       renderInboxList();
-    }
-
-    async function saveInboxRating(msgId) {
-      const item = state.inboxItems.find((m) => m.id === msgId);
-      if (!item) return;
-
-      const starEl = document.getElementById(`inbox-rating-stars-${msgId}`);
-      const noteEl = document.getElementById(`inbox-rating-note-${msgId}`);
-      const stars = Number(starEl?.value || 5);
-      const comment = (noteEl?.value || '').trim();
-      const reviewerName = state.user?.name || state.user?.username || 'Người đánh giá';
-
-      const reviewObj = {
-        stars,
-        comment,
-        reviewerName,
-        updatedAt: new Date().toLocaleString('vi-VN')
-      };
-
-      item.review = reviewObj;
-      renderInboxList();
-
-      const rKey = encodeAccountKey(item.recipientKey || item.recipientId || '');
-      const tasks = [rtdbSet(`shared_submissions/${msgId}/review`, reviewObj)];
-      if (rKey) {
-        tasks.push(rtdbSet(`inbox/${rKey}/${msgId}/review`, reviewObj));
-      }
-      await Promise.all(tasks);
-      showToast(`Đã lưu đánh giá ${stars}/5 sao cho bài gửi!`, 'success');
-    }
-
-    async function deleteInboxItem(msgId) {
-      const item = state.inboxItems.find((m) => m.id === msgId);
-      if (!item) return;
-      const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
-      const canDel = isCurrentUserAdmin()
-        || (myKey && (myKey === encodeAccountKey(item.recipientKey || item.recipientId || '') || myKey === encodeAccountKey(item.senderKey || item.senderId || '')));
-      if (!canDel) {
-        showToast('Bạn không có quyền xóa tin nhắn này!', 'error');
-        return;
-      }
-
-      state.inboxItems = state.inboxItems.filter((m) => m.id !== msgId);
-      updateCountsAndKPIs();
-      renderInboxList();
-
-      const rKey = encodeAccountKey(item.recipientKey || item.recipientId || '');
-      const tasks = [rtdbDelete(`shared_submissions/${msgId}`)];
-      if (rKey) tasks.push(rtdbDelete(`inbox/${rKey}/${msgId}`));
-      await Promise.all(tasks);
-      showToast('Đã xóa bài trong Hộp Thư!', 'info');
     }
 
     function renderInboxList() {
-      const container = document.getElementById('inbox-list');
-      if (!container) return;
-
+      const wrap = document.getElementById('inbox-list');
+      if (!wrap) return;
       const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
-      const filtered = state.inboxItems.filter((item) => {
+
+      const items = state.inboxItems.filter((item) => {
         if (!item) return false;
+        const recKey = encodeAccountKey(item.recipientKey || item.recipientId || '');
+        const sndKey = encodeAccountKey(item.senderKey || item.senderId || '');
         if (state.inboxFilter === 'sent') {
-          return Boolean(myKey) && encodeAccountKey(item.senderKey || item.senderId || '') === myKey;
+          return myKey ? sndKey === myKey : false;
         }
         if (state.inboxFilter === 'all') {
-          return true;
+          return !myKey || recKey === myKey || sndKey === myKey;
         }
-        if (!myKey) return true;
-        return encodeAccountKey(item.recipientKey || item.recipientId || '') === myKey;
+        return !myKey || recKey === myKey;
       });
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Chưa có bài viết nào trong mục Hộp Thư này.</div>`;
+      if (!items.length) {
+        wrap.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Chưa có thư hoặc bài gửi nào trong mục này.</div>`;
         return;
       }
 
-      container.innerHTML = filtered
+      wrap.innerHTML = items
         .map((item) => {
-          const imagesToRender = Array.isArray(item.uploadedImages) && item.uploadedImages.length > 0
-            ? item.uploadedImages
-            : (item.uploadedPhoto ? [{ name: 'attached-image.png', dataUrl: item.uploadedPhoto }] : []);
-          const hasVisualSpec = item.taskCode !== 'task2' && item.taskType !== 'Writing Task 2' && Boolean(item.visualSpec);
-          const sectionsHtml = Array.isArray(item.sections) && item.sections.some((s) => s && s.text)
-            ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                ${item.sections.filter((s) => s && s.text).map((sec) => `
-                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-1">
-                    <div class="flex items-center justify-between text-[11px]">
-                      <span class="font-extrabold text-brand-700 dark:text-brand-300">${escapeHtml(sec.label || 'Phần viết')}</span>
-                      <span class="text-slate-400 font-semibold">${Number(sec.words) || countWords(sec.text)} từ</span>
-                    </div>
-                    <p class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(sec.text)}</p>
-                  </div>
-                `).join('')}
-              </div>`
-            : `<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
-                <p class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(item.essay || '')}</p>
-              </div>`;
-
-          const currentStars = Number(item.review?.stars) || 5;
-          const currentComment = item.review?.comment || '';
-          const canDeleteMsg = isCurrentUserAdmin()
-            || (myKey && (myKey === encodeAccountKey(item.recipientKey || item.recipientId || '') || myKey === encodeAccountKey(item.senderKey || item.senderId || '')));
-
+          const recKey = encodeAccountKey(item.recipientKey || item.recipientId || '');
+          const photoUrl = item.uploadedPhoto || (Array.isArray(item.uploadedImages) && item.uploadedImages[0]?.dataUrl) || '';
+          const rev = item.review;
           return `
-            <article class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-                <div class="space-y-0.5">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-950/50 dark:text-fuchsia-300 text-[10px] font-extrabold">${escapeHtml(item.taskType || 'Writing')}</span>
-                    <span class="text-xs font-extrabold text-slate-900 dark:text-white">Từ: ${escapeHtml(item.senderName || item.senderId || 'Thành viên')}</span>
-                    <span class="text-xs font-bold text-slate-400">→</span>
-                    <span class="text-xs font-extrabold text-brand-600">Đến: ${escapeHtml(item.recipientId || '')}</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400">${escapeHtml(item.createdAt || '')}</p>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-fuchsia-100 text-fuchsia-700 text-[10px] font-extrabold">${escapeHtml(item.type || 'Writing')}</span>
+                  <span class="text-xs font-extrabold">Từ: ${escapeHtml(item.senderName || item.senderId || 'Ẩn danh')} → Đến: ${escapeHtml(item.recipientName || item.recipientId || '')}</span>
                 </div>
-                ${canDeleteMsg ? `
-                  <button type="button" onclick="deleteInboxItem('${escapeHtml(item.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 text-xs font-extrabold cursor-pointer">
-                    <i class="fa-solid fa-trash mr-1"></i> Xóa
-                  </button>
-                ` : ''}
+                <span class="text-[11px] text-slate-400">${escapeHtml(item.createdAt || '')}</span>
               </div>
-
-              ${item.prompt ? `
-                <div class="p-3 rounded-xl bg-brand-50/60 dark:bg-brand-950/20 border border-brand-200/60 dark:border-brand-800/40 space-y-1">
-                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600">Đề bài</p>
-                  <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${escapeHtml(item.prompt)}</p>
-                </div>
-              ` : ''}
-
-              ${imagesToRender.length > 0 ? `
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  ${imagesToRender.map((img) => `
-                    <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2">
-                      <img src="${img.dataUrl}" alt="${escapeHtml(img.name || 'Hình đính kèm')}" class="sharp-img max-h-60 w-auto mx-auto object-contain rounded-lg" />
-                    </div>
-                  `).join('')}
-                </div>
-              ` : ''}
-
-              ${hasVisualSpec ? `
-                <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 overflow-x-auto">
-                  ${renderVisualSpecHtml(item.visualSpec)}
-                </div>
-              ` : ''}
-
-              <div class="space-y-1.5">
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">Nội dung bài viết (${countWords(item.essay)} từ)</p>
-                ${sectionsHtml}
+              ${item.prompt ? `<p class="text-xs font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(item.prompt)}</p>` : ''}
+              ${photoUrl ? `<img src="${photoUrl}" class="sharp-img max-h-60 w-auto object-contain rounded-xl border border-slate-200 dark:border-slate-700" />` : (item.visualSpec ? `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">${renderVisualSpecHtml(item.visualSpec)}</div>` : '')}
+              ${item.essay ? `<pre class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs whitespace-pre-wrap leading-relaxed font-sans">${escapeHtml(item.essay)}</pre>` : ''}
+              ${rev ? `<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 text-xs"><p class="font-extrabold text-emerald-700 dark:text-emerald-300">Đánh giá: Band ${escapeHtml(String(rev.band || ''))} — ${escapeHtml(rev.reviewerName || '')}</p><p class="mt-1">${escapeHtml(rev.comment || '')}</p></div>` : ''}
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <input id="rev-band-${escapeHtml(item.id)}" type="number" step="0.5" min="1" max="9" value="${escapeHtml(String(rev?.band || '7.0'))}" placeholder="Band (vd 7.0)" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold" />
+                <input id="rev-note-${escapeHtml(item.id)}" type="text" value="${escapeHtml(rev?.comment || '')}" placeholder="Nhận xét bài làm..." class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                <button type="button" onclick="saveInboxReview('${escapeHtml(item.id)}', '${escapeHtml(recKey)}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">Lưu đánh giá</button>
               </div>
-
-              <!-- Rating Box -->
-              <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold text-amber-800 dark:text-amber-300">
-                    <i class="fa-solid fa-star mr-1"></i> Phần Đánh Giá Bài Viết
-                  </span>
-                  ${item.review ? `
-                    <span class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
-                      Đã đánh giá ${Number(item.review.stars) || 5}/5 ★ bởi ${escapeHtml(item.review.reviewerName || 'Thành viên')} (${escapeHtml(item.review.updatedAt || '')})
-                    </span>
-                  ` : `<span class="text-[11px] text-slate-500">Chưa có đánh giá</span>`}
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
-                  <select id="inbox-rating-stars-${escapeHtml(item.id)}" class="sm:col-span-3 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 text-xs font-extrabold">
-                    <option value="5" ${currentStars === 5 ? 'selected' : ''}>5 Sao — Xuất sắc</option>
-                    <option value="4" ${currentStars === 4 ? 'selected' : ''}>4 Sao — Tốt</option>
-                    <option value="3" ${currentStars === 3 ? 'selected' : ''}>3 Sao — Khá / Cần sửa</option>
-                    <option value="2" ${currentStars === 2 ? 'selected' : ''}>2 Sao — Nhiều lỗi</option>
-                    <option value="1" ${currentStars === 1 ? 'selected' : ''}>1 Sao — Cần làm lại</option>
-                  </select>
-                  <input
-                    id="inbox-rating-note-${escapeHtml(item.id)}"
-                    type="text"
-                    value="${escapeHtml(currentComment)}"
-                    placeholder="Nhập nhận xét góp ý cho bài viết này..."
-                    class="sm:col-span-6 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 text-xs"
-                  />
-                  <button type="button" onclick="saveInboxRating('${escapeHtml(item.id)}')" class="sm:col-span-3 py-2 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold cursor-pointer">
-                    Lưu đánh giá
-                  </button>
-                </div>
-              </div>
-            </article>
+            </div>
           `;
         })
         .join('');
     }
 
-    async function deleteCommunityPrompt(promptId) {
-      const target = state.communityPrompts.find((p) => p.id === promptId);
-      if (!target) return;
+    async function saveInboxReview(msgId, recipientKey) {
+      const bandVal = (document.getElementById(`rev-band-${msgId}`)?.value || '').trim();
+      const noteVal = (document.getElementById(`rev-note-${msgId}`)?.value || '').trim();
+      const reviewerName = state.user?.name || state.user?.username || 'Giám khảo';
+      const reviewObj = {
+        band: bandVal || '7.0',
+        comment: noteVal || 'Bài làm rõ ràng, cần trau chuốt thêm từ vựng học thuật.',
+        reviewerName,
+        reviewedAt: new Date().toLocaleString('vi-VN')
+      };
 
-      const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
-      const ownerKey = encodeAccountKey(target.authorId || target.author || '');
-      const canDelete = isCurrentUserAdmin() || (myKey && ownerKey && myKey === ownerKey);
+      const target = state.inboxItems.find((m) => m.id === msgId);
+      if (target) target.review = reviewObj;
+      renderInboxList();
 
-      if (!canDelete) {
-        showToast('Chỉ tác giả của bài này hoặc Admin (thientan) mới có quyền xóa!', 'error');
-        return;
+      const recKey = encodeAccountKey(recipientKey || target?.recipientKey || target?.recipientId || '');
+      if (recKey) {
+        await rtdbSet(`inbox/${recKey}/${msgId}/review`, reviewObj);
       }
+      await rtdbSet(`shared_submissions/${msgId}/review`, reviewObj);
+      showToast('Đã lưu đánh giá bài gửi!', 'success');
+    }
 
-      state.communityPrompts = state.communityPrompts.filter((p) => p.id !== promptId);
-      updateCountsAndKPIs();
-      renderCommunity();
-      renderHubCommunityCards();
-      await rtdbDelete(`community_prompts/${promptId}`);
-      showToast('Đã xóa đề khỏi Kho Đề Cộng Đồng!', 'info');
+    function renderCommunityCardPreviewHtml(item) {
+      const photoUrl = item.uploadedPhoto || (Array.isArray(item.uploadedImages) && item.uploadedImages[0]?.dataUrl) || '';
+      if (photoUrl) {
+        return `
+          <div class="my-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-2 h-36 flex items-center justify-center overflow-hidden">
+            <img src="${photoUrl}" alt="${escapeHtml(item.title || 'Task 1 visual')}" class="sharp-img max-h-full w-auto object-contain rounded-lg" />
+          </div>
+        `;
+      }
+      if (item.visualSpec) {
+        return `
+          <div class="my-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-2.5 h-36 overflow-hidden">
+            <div class="transform scale-[0.72] origin-top-left w-[138%]">
+              ${renderVisualSpecHtml(item.visualSpec)}
+            </div>
+          </div>
+        `;
+      }
+      return '';
     }
 
     function renderCommunity() {
       const grid = document.getElementById('community-grid');
       if (!grid) return;
-
       const q = (document.getElementById('comm-search')?.value || '').trim().toLowerCase();
       const filterType = document.getElementById('comm-filter')?.value || 'ALL';
-      const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
       const admin = isCurrentUserAdmin();
+      const myKey = state.user ? encodeAccountKey(state.user.username || state.user.id || '') : '';
 
       const filtered = state.communityPrompts.filter((item) => {
         if (!item || !item.prompt) return false;
@@ -4170,7 +3676,7 @@
         return matchType && matchQuery;
       });
 
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         grid.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Không tìm thấy đề bài phù hợp.</div>`;
         return;
       }
@@ -4180,33 +3686,27 @@
           const typeLabel = item.taskType || (item.taskCode === 'task2' ? 'Writing Task 2' : 'Writing Task 1');
           const ownerKey = encodeAccountKey(item.authorId || item.author || '');
           const canDelete = admin || (myKey && ownerKey && myKey === ownerKey);
-          const hasVisual = typeLabel !== 'Writing Task 2' && (item.uploadedPhoto || item.visualSpec);
+          const isT1Badge = typeLabel.includes('1');
+          const previewHtml = renderCommunityCardPreviewHtml(item);
 
           return `
-            <article class="elevate-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-4">
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 dark:bg-brand-600/30 dark:text-brand-200 text-[10px] font-extrabold">${escapeHtml(typeLabel)}</span>
-                  <span class="text-[11px] font-semibold text-slate-400 truncate">${escapeHtml(item.author || 'Cộng đồng')}</span>
+            <article class="elevate-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2.5 py-1 rounded-md ${isT1Badge ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300' : 'bg-violet-50 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300'} text-[11px] font-extrabold">${escapeHtml(typeLabel)}</span>
+                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">${escapeHtml(item.author || 'Thiện Tân')}</span>
                 </div>
                 <h3 class="font-extrabold text-sm text-slate-900 dark:text-white line-clamp-1">${escapeHtml(item.title || typeLabel)}</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">${escapeHtml(item.prompt || '')}</p>
-                ${hasVisual ? `
-                  <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2 overflow-x-auto max-h-44">
-                    ${item.uploadedPhoto
-                      ? `<img src="${item.uploadedPhoto}" alt="${escapeHtml(item.title || 'Visual')}" class="sharp-img max-h-36 w-auto mx-auto object-contain rounded-lg" />`
-                      : renderVisualSpecHtml(item.visualSpec)}
-                  </div>
-                ` : ''}
+                <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-1 leading-relaxed">${escapeHtml(item.prompt || '')}</p>
+                ${previewHtml}
               </div>
-
-              <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <button type="button" onclick="loadCommunityPromptIntoExam('${escapeHtml(item.id)}')" class="flex-1 py-2 px-3 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
+              <div class="flex items-center gap-2.5 pt-1">
+                <button type="button" onclick="loadCommunityPromptIntoExam('${escapeHtml(item.id)}')" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold cursor-pointer shadow-xs">
                   Làm đề này
                 </button>
                 ${canDelete ? `
-                  <button type="button" onclick="deleteCommunityPrompt('${escapeHtml(item.id)}')" class="py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 text-xs font-extrabold cursor-pointer" title="${admin ? 'Xóa (Admin)' : 'Xóa bài của bạn'}">
-                    <i class="fa-solid fa-trash"></i>
+                  <button type="button" onclick="deleteCommunityPrompt('${escapeHtml(item.id)}')" title="Xóa đề" class="w-10 h-10 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 flex items-center justify-center text-xs cursor-pointer shrink-0">
+                    <i class="fa-solid fa-trash-can"></i>
                   </button>
                 ` : ''}
               </div>
@@ -4224,39 +3724,49 @@
 
       const filtered = state.communityPrompts.filter((p) => {
         const code = p.taskCode || (p.taskType === 'Writing Task 2' ? 'task2' : 'task1');
-        const sameType = code === targetTaskCode;
-        const matchQ = !q
-          || String(p.title || '').toLowerCase().includes(q)
-          || String(p.prompt || '').toLowerCase().includes(q);
-        return sameType && matchQ;
+        return code === targetTaskCode && (!q || String(p.title || '').toLowerCase().includes(q) || String(p.prompt || '').toLowerCase().includes(q));
       });
 
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         grid.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Chưa có đề nào trong mục này.</div>`;
         return;
       }
 
       grid.innerHTML = filtered
-        .map((p) => `
-          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2 text-[10px] font-extrabold text-slate-400">
-                <span class="text-brand-600">${escapeHtml(p.taskType || 'Writing')}</span>
-                <span>${escapeHtml(p.author || 'Cộng đồng')}</span>
+        .map((p) => {
+          const typeLabel = p.taskType || (targetTaskCode === 'task2' ? 'Writing Task 2' : 'Writing Task 1');
+          const previewHtml = renderCommunityCardPreviewHtml(p);
+          return `
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[10px] font-extrabold">${escapeHtml(typeLabel)}</span>
+                  <span class="text-[11px] font-semibold text-slate-500 truncate">${escapeHtml(p.author || 'Thiện Tân')}</span>
+                </div>
+                <p class="font-extrabold text-xs text-slate-900 dark:text-white line-clamp-1">${escapeHtml(p.title || typeLabel)}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-1">${escapeHtml(p.prompt || '')}</p>
+                ${previewHtml}
               </div>
-              <p class="font-extrabold text-xs text-slate-900 dark:text-white line-clamp-1">${escapeHtml(p.title || p.taskType || 'Đề bài')}</p>
-              <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3">${escapeHtml(p.prompt || '')}</p>
+              <button type="button" onclick="loadCommunityPromptIntoExam('${escapeHtml(p.id)}')" class="w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold cursor-pointer">
+                Làm đề này
+              </button>
             </div>
-            <button type="button" onclick="loadCommunityPromptIntoExam('${escapeHtml(p.id)}')" class="w-full py-2 px-3 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
-              Làm bài này
-            </button>
-          </div>
-        `)
+          `;
+        })
         .join('');
     }
 
+    async function deleteCommunityPrompt(promptId) {
+      state.communityPrompts = state.communityPrompts.filter((p) => p.id !== promptId);
+      updateCountsAndKPIs();
+      renderCommunity();
+      renderHubCommunityCards();
+      await rtdbDelete(`community_prompts/${promptId}`);
+      showToast('Đã xóa đề khỏi Kho Đề Cộng Đồng!', 'info');
+    }
+
     // -----------------------------------------------------------------------
-    // WRITING GRADING, SAVED ESSAYS, VOCABULARY, SPEAKING & CHARTS
+    // WRITING GRADING, SAVED ESSAYS, VOCABULARY, SPEAKING (IELTS VOICE) & CHARTS
     // -----------------------------------------------------------------------
     async function gradeWritingIDP() {
       const prompt = (document.getElementById('w-prompt-textarea')?.value || '').trim();
@@ -4280,59 +3790,31 @@
         const minWords = isT2 ? 250 : 150;
         const currentVisual = !isT2 ? getCurrentActivePromptAndVisual() : null;
         const visualImages = !isT2 && currentVisual?.uploadedImages?.length ? currentVisual.uploadedImages : [];
-        const expectedParts = isT2
-          ? 'Introduction, Body 1, Body 2, Conclusion'
-          : 'Introduction, Overview, Body 1, Body 2';
+        const expectedParts = isT2 ? 'Introduction, Body 1, Body 2, Conclusion' : 'Introduction, Overview, Body 1, Body 2';
 
         const res = await callGeminiWithFallback(
-          `You are a strict, authentic IELTS IDP examiner. Grade this IELTS ${isT2 ? 'Task 2' : 'Task 1'} essay strictly against official IELTS band descriptors.
-CRITICAL CALIBRATION RULES (DO NOT INFLATE SCORES):
-- Never inflate a weak/broken/short/off-topic essay to 6.0 or 6.5. If English has frequent grammar/spelling errors, awkward unnatural phrasing, weak coherence, missing overview/key trends, or is under ${minWords} words (actual word count: ${wordCount} words), score realistically in Band 4.0–5.5 (or lower if incoherent/incomplete).
-- Reserve Band 6.5+ ONLY for genuinely clear, accurate, well-structured academic English with few distracting errors and full task coverage.
-- Compute overall strictly as the average of the 4 criteria rounded to the nearest 0.5 (e.g. .25 rounds up to .5, .75 rounds up to next whole band).
-- In "modelEssay", write a complete Band 8.0+ model essay organized into 4 clearly labeled sections separated by blank lines: ${expectedParts}.
-
+          `You are a strict IELTS IDP examiner. Grade this IELTS ${isT2 ? 'Task 2' : 'Task 1'} essay strictly.
 Prompt: ${prompt}
 Actual word count: ${wordCount} (minimum recommended: ${minWords})
 Essay:
 ${essay}
 
-Return JSON with keys: overall (number), summary (string), crit1Score (number), crit1Feedback (string), crit2Score (number), crit2Feedback (string), crit3Score (number), crit3Feedback (string), crit4Score (number), crit4Feedback (string), errors (array of {original, fix, reason}), vocab (array of {word, meaning, example}), modelEssay (string).`,
+Return JSON with keys: overall (number), summary (string), crit1Score (number), crit1Feedback (string), crit2Score (number), crit2Feedback (string), crit3Score (number), crit3Feedback (string), crit4Score (number), crit4Feedback (string), errors (array of {original, fix, reason}), vocab (array of {word, meaning, example}), modelEssay (string). Write modelEssay in 4 sections: ${expectedParts}.`,
           visualImages,
           { jsonMode: true, maxOutputTokens: 2800, temperature: 0.15, timeoutMs: 45000 }
         );
 
         const cleanedJson = res.text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
-        let parsed = null;
-        try {
-          parsed = JSON.parse(cleanedJson);
-        } catch (_) {
-          parsed = {
-            overall: 4.5,
-            summary: res.text,
-            crit1Score: 4.5,
-            crit1Feedback: 'Cần đánh giá lại chi tiết từng tiêu chí.',
-            crit2Score: 4.5,
-            crit2Feedback: 'Cần kiểm tra mạch văn và liên kết câu.',
-            crit3Score: 4.5,
-            crit3Feedback: 'Vốn từ chưa đủ độ chính xác học thuật.',
-            crit4Score: 4.5,
-            crit4Feedback: 'Còn lỗi ngữ pháp và cấu trúc câu.',
-            errors: [],
-            vocab: [],
-            modelEssay: ''
-          };
-        }
+        const parsed = JSON.parse(cleanedJson);
 
-        const c1 = Number(parsed.crit1Score ?? parsed.overall ?? 4.5) || 4.5;
-        const c2 = Number(parsed.crit2Score ?? parsed.overall ?? 4.5) || 4.5;
-        const c3 = Number(parsed.crit3Score ?? parsed.overall ?? 4.5) || 4.5;
-        const c4 = Number(parsed.crit4Score ?? parsed.overall ?? 4.5) || 4.5;
-        const computedAvg = (c1 + c2 + c3 + c4) / 4;
-        const calibratedOverall = Math.max(1.0, Math.min(9.0, Math.round(computedAvg * 2) / 2));
+        const c1 = Number(parsed.crit1Score ?? parsed.overall ?? 5.0) || 5.0;
+        const c2 = Number(parsed.crit2Score ?? parsed.overall ?? 5.0) || 5.0;
+        const c3 = Number(parsed.crit3Score ?? parsed.overall ?? 5.0) || 5.0;
+        const c4 = Number(parsed.crit4Score ?? parsed.overall ?? 5.0) || 5.0;
+        const avg = (c1 + c2 + c3 + c4) / 4;
         const overall = typeof parsed.overall === 'number' && !Number.isNaN(parsed.overall)
-          ? Math.max(1.0, Math.min(9.0, Math.round(((calibratedOverall + parsed.overall) / 2) * 2) / 2))
-          : calibratedOverall;
+          ? Math.max(1.0, Math.min(9.0, Math.round(parsed.overall * 2) / 2))
+          : Math.max(1.0, Math.min(9.0, Math.round(avg * 2) / 2));
 
         document.getElementById('w-used-model-tag').textContent = `MODEL: ${res.model}`;
         document.getElementById('w-res-overall').textContent = overall.toFixed(1);
@@ -4347,9 +3829,8 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
         document.getElementById('w-crit4-score').textContent = c4.toFixed(1);
         document.getElementById('w-crit4-text').textContent = parsed.crit4Feedback || '';
 
-        const errBox = document.getElementById('w-res-errors');
         const errs = Array.isArray(parsed.errors) ? parsed.errors : [];
-        errBox.innerHTML = errs.length
+        document.getElementById('w-res-errors').innerHTML = errs.length
           ? errs.map((e) => `
               <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/40 text-xs space-y-1">
                 <p class="line-through text-rose-600 font-semibold">${escapeHtml(e.original || '')}</p>
@@ -4359,9 +3840,8 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
             `).join('')
           : `<p class="text-xs text-slate-400">Không phát hiện lỗi lớn nổi bật.</p>`;
 
-        const vocabBox = document.getElementById('w-res-vocab');
         const vocabs = Array.isArray(parsed.vocab) ? parsed.vocab : [];
-        vocabBox.innerHTML = vocabs.length
+        document.getElementById('w-res-vocab').innerHTML = vocabs.length
           ? vocabs.map((v) => `
               <button type="button" onclick='saveSuggestedVocab(${JSON.stringify(v.word || '')}, ${JSON.stringify(v.meaning || '')}, ${JSON.stringify(v.example || '')})'
                 class="px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-600/20 text-brand-700 dark:text-brand-200 text-xs font-extrabold cursor-pointer">
@@ -4378,13 +3858,12 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
         );
         document.getElementById('w-res-model').innerHTML = renderFormattedModelEssayHtml(structuredModel);
 
-        state.skillScores = [
-          Number(parsed.crit1Score || overall),
-          Number(parsed.crit2Score || overall),
-          Number(parsed.crit3Score || overall),
-          Number(parsed.crit4Score || overall)
-        ];
-        state.scoreHistory.push({ label: `Bài ${state.scoreHistory.length + 1}`, band: overall });
+        state.skillScores = [c1, c2, c3, c4];
+        state.scoreHistory.push({
+          label: `${isT2 ? 'Task 2' : 'Task 1'} #${state.scoreHistory.length + 1}`,
+          band: overall
+        });
+        updateCountsAndKPIs();
         renderCharts();
 
         const current = getCurrentActivePromptAndVisual();
@@ -4425,8 +3904,7 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
         showToast(`"${cleanWord}" đã có trong sổ tay!`, 'info');
         return;
       }
-      const item = { word: cleanWord, meaning: meaning || 'Từ vựng IELTS', example: example || '' };
-      state.vocabList.unshift(item);
+      state.vocabList.unshift({ word: cleanWord, meaning: meaning || 'Từ vựng IELTS', example: example || '' });
       updateCountsAndKPIs();
       renderVocabList();
       await rtdbSet('vocab_list', state.vocabList);
@@ -4441,8 +3919,7 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
         showToast('Vui lòng nhập từ hoặc cụm từ tiếng Anh!', 'error');
         return;
       }
-      const item = { word, meaning: meaning || 'Nghĩa IELTS', example };
-      state.vocabList.unshift(item);
+      state.vocabList.unshift({ word, meaning: meaning || 'Nghĩa IELTS', example });
       document.getElementById('vocab-word-input').value = '';
       document.getElementById('vocab-meaning-input').value = '';
       document.getElementById('vocab-example-input').value = '';
@@ -4465,10 +3942,10 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
             <div class="space-y-1">
               <div class="flex items-center justify-between gap-2">
                 <p class="font-black text-sm text-brand-700 dark:text-brand-300">${escapeHtml(v.word)}</p>
-                <button type="button" onclick="deleteVocabItem(${idx})" class="text-rose-500 hover:text-rose-700 text-xs cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+                <button type="button" onclick="deleteVocabItem(${idx})" class="text-rose-500 text-xs cursor-pointer"><i class="fa-solid fa-trash"></i></button>
               </div>
-              <p class="text-xs font-bold text-slate-700 dark:text-slate-200">${escapeHtml(v.meaning || '')}</p>
-              ${v.example ? `<p class="text-xs italic text-slate-500 dark:text-slate-400">"${escapeHtml(v.example)}"</p>` : ''}
+              <p class="text-xs font-bold">${escapeHtml(v.meaning || '')}</p>
+              ${v.example ? `<p class="text-xs italic text-slate-500">"${escapeHtml(v.example)}"</p>` : ''}
             </div>
           </div>
         `)
@@ -4499,12 +3976,12 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
                 <span class="text-xs font-black text-brand-600">Band ${escapeHtml(String(item.band || '—'))}</span>
                 <span class="text-[11px] text-slate-400">${escapeHtml(item.createdAt || '')}</span>
               </div>
-              <p class="font-extrabold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(item.prompt || 'Bài viết IELTS')}</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">${escapeHtml(item.essay || '')}</p>
+              <p class="font-extrabold text-sm truncate">${escapeHtml(item.prompt || 'Bài viết IELTS')}</p>
+              <p class="text-xs text-slate-500 line-clamp-2">${escapeHtml(item.essay || '')}</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="openSavedDetailModal('${escapeHtml(item.id)}')" class="px-3.5 py-2 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">Xem bài</button>
-              <button type="button" onclick="deleteSavedItem('${escapeHtml(item.id)}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-extrabold cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+              <button type="button" onclick="deleteSavedItem('${escapeHtml(item.id)}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-extrabold cursor-pointer"><i class="fa-solid fa-trash"></i></button>
             </div>
           </div>
         `)
@@ -4539,9 +4016,6 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
               const box = document.getElementById(`essay-box-${idx + 1}`);
               if (box) box.value = sec.text || '';
             });
-          } else {
-            const b1 = document.getElementById('essay-box-1');
-            if (b1) b1.value = item.essay || '';
           }
           recalcWordCounts();
           showExamWorkspace();
@@ -4558,10 +4032,55 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
       showToast('Đã xóa bài viết đã lưu!', 'info');
     }
 
-    function setSpeakingPart(partNum) {
+    // -----------------------------------------------------------------------
+    // SPEAKING WITH START GATE, MASKED QUESTION, REVEAL BUTTON & GEMINI TTS
+    // -----------------------------------------------------------------------
+    function setSpeakingVoicePreset(voiceName) {
+      state.speakingVoice = voiceName || 'Kore';
+      showToast(`Đã chọn giọng IELTS: ${state.speakingVoice}`, 'info');
+    }
+
+    function syncSpeakingRoomVisibility() {
+      const startScreen = document.getElementById('sp-start-screen');
+      const activeRoom = document.getElementById('sp-active-room');
+      const promptBox = document.getElementById('sp-prompt-box');
+      const maskedBox = document.getElementById('sp-question-masked-box');
+      const revealLabel = document.getElementById('sp-reveal-label');
+      const revealIcon = document.getElementById('sp-reveal-icon');
+
+      if (startScreen) startScreen.classList.toggle('hidden', state.speakingStarted);
+      if (activeRoom) activeRoom.classList.toggle('hidden', !state.speakingStarted);
+
+      const revealed = Boolean(state.speakingQuestionRevealed);
+      if (promptBox) promptBox.classList.toggle('hidden', !revealed);
+      if (maskedBox) maskedBox.classList.toggle('hidden', revealed);
+      if (revealLabel) revealLabel.textContent = revealed ? 'Che câu hỏi' : 'Xem câu hỏi';
+      if (revealIcon) revealIcon.className = revealed ? 'fa-solid fa-eye-slash mr-1' : 'fa-solid fa-eye mr-1';
+    }
+
+    function toggleRevealSpeakingQuestion() {
+      state.speakingQuestionRevealed = !state.speakingQuestionRevealed;
+      syncSpeakingRoomVisibility();
+    }
+
+    async function startSpeakingSession() {
+      const box = document.getElementById('sp-prompt-box');
+      if (box && !box.value.trim()) {
+        loadSpeakingSample(false);
+      }
+      state.speakingStarted = true;
+      state.speakingQuestionRevealed = false;
+      syncSpeakingRoomVisibility();
+      await readSpeakingQuestion();
+    }
+
+    function setSpeakingPart(partNum, options = {}) {
       state.speakingPart = [1, 2, 3].includes(Number(partNum)) ? Number(partNum) : 1;
       document.getElementById('sp-badge').textContent = `SPEAKING PART ${state.speakingPart}`;
       document.getElementById('sp-heading').textContent = `Phòng Luyện IELTS Speaking — Part ${state.speakingPart}`;
+      const startLbl = document.getElementById('sp-start-part-label');
+      if (startLbl) startLbl.textContent = `IELTS SPEAKING PART ${state.speakingPart}`;
+
       [1, 2, 3].forEach((n) => {
         const tab = document.getElementById(`sp-tab-${n}`);
         if (tab) {
@@ -4570,17 +4089,24 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
             : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer';
         }
       });
-      loadSpeakingSample();
+
+      if (options.resetSession) {
+        state.speakingStarted = false;
+      }
+      state.speakingQuestionRevealed = false;
+      loadSpeakingSample(false);
+      syncSpeakingRoomVisibility();
     }
 
-    function loadSpeakingSample() {
+    function loadSpeakingSample(shouldAutoRead = false) {
       const banks = {
         1: [
           'Do you prefer reading books on paper or on a digital screen? Why?',
-          'How often do you use public transport in your city?'
+          'How often do you use public transport in your city?',
+          'What kind of music do you usually enjoy listening to?'
         ],
         2: [
-          'Describe a skill you learned that still helps you in daily life.\nYou should say:\n- what the skill is\n- how you learned it\n- when you use it\n- and explain why it is helpful.'
+          'Describe a skill you learned that still helps you in daily life. You should say what the skill is, how you learned it, when you use it, and explain why it is helpful.'
         ],
         3: [
           'How has the way young people learn new skills changed over the past decade?',
@@ -4590,15 +4116,115 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
       const list = banks[state.speakingPart] || banks[1];
       const box = document.getElementById('sp-prompt-box');
       if (box) box.value = pickRandomElement(list);
+      state.speakingQuestionRevealed = false;
+      syncSpeakingRoomVisibility();
+      if (shouldAutoRead && state.speakingStarted) {
+        readSpeakingQuestion();
+      }
     }
 
-    function readSpeakingQuestion() {
-      const text = (document.getElementById('sp-prompt-box')?.value || '').trim();
-      if (!text || !('speechSynthesis' in window)) return;
+    function pcm16Base64ToWavUrl(base64Pcm, mimeType = 'audio/L16;rate=24000') {
+      const binaryStr = atob(base64Pcm);
+      const bytes = new Uint8Array(binaryStr.length);
+      for (let i = 0; i < binaryStr.length; i += 1) {
+        bytes[i] = binaryStr.charCodeAt(i);
+      }
+      const rateMatch = String(mimeType).match(/rate=(\d+)/i);
+      const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+      const numChannels = 1;
+      const bitsPerSample = 16;
+      const blockAlign = (numChannels * bitsPerSample) / 8;
+      const byteRate = sampleRate * blockAlign;
+      const dataSize = bytes.length;
+
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
+      const writeAscii = (offset, str) => {
+        for (let i = 0; i < str.length; i += 1) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      };
+
+      writeAscii(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      writeAscii(8, 'WAVE');
+      writeAscii(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, byteRate, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, bitsPerSample, true);
+      writeAscii(36, 'data');
+      view.setUint32(40, dataSize, true);
+      new Uint8Array(buffer, 44).set(bytes);
+
+      return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+    }
+
+    function fallbackBrowserIeltsSpeech(text) {
+      if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-GB';
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const ukVoice = voices.find((v) => /en-GB|British|Daniel|Arthur|Oliver/i.test(`${v.lang} ${v.name}`));
+      const enVoice = ukVoice || voices.find((v) => /^en/i.test(v.lang));
+      if (enVoice) utter.voice = enVoice;
+      utter.lang = ukVoice ? 'en-GB' : 'en-US';
+      utter.rate = 0.95;
       window.speechSynthesis.speak(utter);
+    }
+
+    async function readSpeakingQuestion() {
+      const text = (document.getElementById('sp-prompt-box')?.value || '').trim();
+      if (!text) return;
+
+      const statusEl = document.getElementById('sp-status-text');
+      const player = document.getElementById('sp-audio-player');
+      const key = (state.apiKey || document.getElementById('sidebar-api-key')?.value || '').trim();
+
+      if (statusEl) statusEl.textContent = 'Đang phát giọng chuẩn IELTS (câu hỏi đang được che)...';
+
+      if (key) {
+        try {
+          const ttsUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_TTS_MODEL}:generateContent?key=${encodeURIComponent(key)}`;
+          const res = await fetch(ttsUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `Speak like an official, clear, well-paced IELTS Speaking examiner in natural English: ${text}`
+                }]
+              }],
+              generationConfig: {
+                responseModalities: ['AUDIO'],
+                speechConfig: {
+                  voiceConfig: {
+                    prebuiltVoiceConfig: { voiceName: state.speakingVoice || 'Kore' }
+                  }
+                }
+              }
+            })
+          });
+          const data = await res.json();
+          const audioPart = data?.candidates?.[0]?.content?.parts?.find((p) => p?.inlineData?.data);
+          if (res.ok && audioPart?.inlineData?.data) {
+            const wavUrl = pcm16Base64ToWavUrl(audioPart.inlineData.data, audioPart.inlineData.mimeType || 'audio/L16;rate=24000');
+            if (player) {
+              player.src = wavUrl;
+              player.classList.remove('hidden');
+              await player.play().catch(() => {});
+            }
+            if (statusEl) statusEl.textContent = `Giám khảo IELTS (${state.speakingVoice}) đang hỏi — bấm "Xem câu hỏi" nếu nghe chưa rõ.`;
+            return;
+          }
+        } catch (_) {}
+      }
+
+      fallbackBrowserIeltsSpeech(text);
+      if (statusEl) statusEl.textContent = 'Đang đọc câu hỏi — bấm "Xem câu hỏi" nếu nghe chưa rõ.';
     }
 
     function toggleSpeakingRecord() {
@@ -4613,41 +4239,58 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
           rec.lang = 'en-US';
           rec.interimResults = true;
           rec.onresult = (ev) => {
-            let transcript = '';
+            let txt = '';
             for (let i = 0; i < ev.results.length; i += 1) {
-              transcript += ev.results[i][0].transcript;
+              txt += ev.results[i][0].transcript + ' ';
             }
             const tBox = document.getElementById('sp-transcript-box');
-            if (tBox) tBox.value = transcript;
+            if (tBox) tBox.value = txt.trim();
           };
           rec.start();
           state.speechRecognition = rec;
+        }
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+            state.audioChunks = [];
+            const mr = new MediaRecorder(stream);
+            mr.ondataavailable = (e) => {
+              if (e.data && e.data.size > 0) state.audioChunks.push(e.data);
+            };
+            mr.onstop = () => {
+              const blob = new Blob(state.audioChunks, { type: 'audio/webm' });
+              const player = document.getElementById('sp-audio-player');
+              if (player) {
+                player.src = URL.createObjectURL(blob);
+                player.classList.remove('hidden');
+              }
+              stream.getTracks().forEach((tr) => tr.stop());
+            };
+            mr.start();
+            state.mediaRecorder = mr;
+          }).catch(() => {});
         }
         showToast('Đang ghi âm câu trả lời Speaking...', 'info');
       } else {
         state.isRecording = false;
         if (btnLabel) btnLabel.textContent = 'Bắt đầu ghi âm';
-        try {
-          state.speechRecognition?.stop();
-        } catch (_) {}
+        try { state.speechRecognition?.stop(); } catch (_) {}
+        try { state.mediaRecorder?.stop(); } catch (_) {}
         showToast('Đã dừng ghi âm!', 'success');
       }
     }
 
     async function gradeSpeakingIDP() {
       const question = (document.getElementById('sp-prompt-box')?.value || '').trim();
-      const transcript = (document.getElementById('sp-transcript-box')?.value || '').trim();
+      const answer = (document.getElementById('sp-transcript-box')?.value || '').trim();
       const out = document.getElementById('sp-feedback-output');
-      if (!transcript) {
-        showToast('Vui lòng ghi âm hoặc nhập câu trả lời Speaking trước!', 'error');
+      if (!answer) {
+        showToast('Hãy ghi âm hoặc nhập câu trả lời Speaking trước nhé!', 'error');
         return;
       }
-      if (out) out.innerHTML = `<p class="text-brand-600 font-bold">Đang chấm điểm Speaking...</p>`;
+      if (out) out.innerHTML = `<p class="text-brand-600 font-bold">Đang chấm điểm Speaking AI...</p>`;
       try {
         const res = await callGeminiWithFallback(
-          `You are a strict IELTS Speaking examiner. Do NOT inflate scores; if the response has frequent grammar errors, awkward phrasing, or is too brief/off-point, score realistically (e.g., 4.0–5.5) and explain clearly.\nEvaluate this IELTS Speaking Part ${state.speakingPart} response.\nQuestion: ${question}\nAnswer: ${transcript}\nProvide band score estimate, strengths, grammar/vocabulary improvements, and a Band 8.0 sample answer in Vietnamese + English.`,
-          [],
-          { maxOutputTokens: 1800, temperature: 0.2, timeoutMs: 40000 }
+          `Evaluate this IELTS Speaking Part ${state.speakingPart} response in Vietnamese with an estimated band score, strengths, and an improved Band 8.0 sample answer.\nQuestion: ${question}\nResponse: ${answer}`
         );
         if (out) out.innerHTML = `<div class="whitespace-pre-line text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(res.text)}</div>`;
       } catch (err) {
@@ -4658,150 +4301,167 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
     async function runAICoach() {
       const out = document.getElementById('coach-output-text');
       if (!out) return;
-      out.textContent = 'Đang phân tích tiến độ và xây dựng lộ trình AI...';
+      out.textContent = 'Đang phân tích dữ liệu luyện tập & lập lộ trình...';
       try {
         const res = await callGeminiWithFallback(
-          `Give a concise 4-step IELTS study action plan in Vietnamese based on current skill bands [Task: ${state.skillScores[0]}, Coherence: ${state.skillScores[1]}, Lexical: ${state.skillScores[2]}, Grammar: ${state.skillScores[3]}].`
+          `Give a concise IELTS study plan in Vietnamese based on skill scores [${state.skillScores.join(', ')}] and ${state.savedItems.length} saved essays.`
         );
         out.textContent = res.text;
       } catch (err) {
-        out.textContent = 'Không thể gọi AI Coach: ' + err.message;
+        out.textContent = 'Lỗi AI Coach: ' + err.message;
       }
     }
 
     function renderCharts() {
-      if (typeof Chart === 'undefined') return;
-      const radarCanvas = document.getElementById('skillRadarCanvas');
-      const lineCanvas = document.getElementById('progressLineCanvas');
-      const brandHex = getComputedStyle(document.documentElement).getPropertyValue('--brand-600').trim() || '#6d28d9';
+      const radarCtx = document.getElementById('skillRadarCanvas');
+      const lineCtx = document.getElementById('progressLineCanvas');
+      if (!radarCtx || !lineCtx || typeof Chart === 'undefined') return;
 
-      if (radarCanvas) {
-        if (radarChart) radarChart.destroy();
-        radarChart = new Chart(radarCanvas.getContext('2d'), {
-          type: 'radar',
-          data: {
-            labels: ['Task Response', 'Coherence', 'Lexical', 'Grammar'],
-            datasets: [{
-              label: 'Band hiện tại',
-              data: state.skillScores,
-              borderColor: brandHex,
-              backgroundColor: 'rgba(109, 40, 217, 0.16)',
-              borderWidth: 2
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { r: { min: 0, max: 9, ticks: { stepSize: 1 } } }
-          }
-        });
-      }
+      const rootStyle = getComputedStyle(document.documentElement);
+      const brandColor = rootStyle.getPropertyValue('--brand-600').trim() || '#6d28d9';
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridColor = isDark ? 'rgba(148,163,184,0.18)' : 'rgba(15,23,42,0.08)';
+      const textColor = isDark ? '#cbd5e1' : '#334155';
 
-      if (lineCanvas) {
-        if (progressChart) progressChart.destroy();
-        progressChart = new Chart(lineCanvas.getContext('2d'), {
-          type: 'line',
-          data: {
-            labels: state.scoreHistory.map((h) => h.label),
-            datasets: [{
-              label: 'Overall Band',
-              data: state.scoreHistory.map((h) => h.band),
-              borderColor: brandHex,
-              backgroundColor: brandHex,
-              tension: 0.3,
-              fill: false
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { y: { min: 4, max: 9, ticks: { stepSize: 0.5 } } }
+      if (radarChart) radarChart.destroy();
+      radarChart = new Chart(radarCtx, {
+        type: 'radar',
+        data: {
+          labels: ['TA / TR', 'CC', 'LR', 'GRA'],
+          datasets: [{
+            label: 'Band 4 Tiêu Chí',
+            data: state.skillScores,
+            backgroundColor: 'rgba(109, 40, 217, 0.18)',
+            borderColor: brandColor,
+            pointBackgroundColor: brandColor
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 9,
+              ticks: { stepSize: 1.5, color: textColor, backdropColor: 'transparent' },
+              grid: { color: gridColor },
+              pointLabels: { color: textColor, font: { weight: 'bold', size: 11 } }
+            }
           }
-        });
-      }
+        }
+      });
+
+      const historyLabels = state.scoreHistory.length ? state.scoreHistory.map((h) => h.label) : ['Chưa có bài'];
+      const historyData = state.scoreHistory.length ? state.scoreHistory.map((h) => h.band) : [0];
+
+      if (progressChart) progressChart.destroy();
+      progressChart = new Chart(lineCtx, {
+        type: 'line',
+        data: {
+          labels: historyLabels,
+          datasets: [{
+            label: 'Band Bài Đã Làm',
+            data: historyData,
+            borderColor: brandColor,
+            backgroundColor: 'rgba(109, 40, 217, 0.12)',
+            tension: 0.35,
+            fill: true
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { min: 0, max: 9, ticks: { stepSize: 1, color: textColor }, grid: { color: gridColor } },
+            x: { ticks: { color: textColor }, grid: { display: false } }
+          }
+        }
+      });
     }
 
     function openEmbedModal() {
       if (!isCurrentUserAdmin()) {
-        showToast('Chỉ tài khoản Admin (thientan) mới được lấy code nhúng!', 'error');
+        showToast('Chỉ tài khoản Admin mới có thể lấy code nhúng!', 'error');
         return;
       }
-      const snippet = `<script>\nasync function askIeltsGemini(apiKey, promptText) {\n  const res = await fetch(\`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=\${encodeURIComponent(apiKey)}\`, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: promptText }] }] })\n  });\n  const data = await res.json();\n  return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';\n}\n<\/script>`;
-      document.getElementById('embed-code-block').textContent = snippet;
+      const block = document.getElementById('embed-code-block');
+      if (block) {
+        block.textContent = `<iframe src="${window.location.href}" style="width:100%;height:920px;border:0;border-radius:16px;" loading="lazy"></iframe>`;
+      }
       openModal('embed-modal');
     }
 
     function copyEmbedCode() {
       const code = document.getElementById('embed-code-block')?.textContent || '';
-      const ta = document.createElement('textarea');
-      ta.value = code;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
+      if (!code) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => showToast('Đã sao chép code nhúng!', 'success')).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
         document.execCommand('copy');
+        ta.remove();
         showToast('Đã sao chép code nhúng!', 'success');
-      } catch (_) {
-        showToast('Không thể sao chép tự động.', 'error');
       }
-      ta.remove();
     }
 
     function downloadHtmlFile() {
       if (!isCurrentUserAdmin()) {
-        showToast('Chỉ tài khoản Admin (thientan) mới được tải file HTML hệ thống!', 'error');
+        showToast('Chỉ tài khoản Admin mới có thể tải file HTML!', 'error');
         return;
       }
-      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'ielts-ai-master.html';
+      a.download = 'ielts-ai-master-realtime.html';
       a.click();
       URL.revokeObjectURL(url);
       showToast('Đã tải file HTML thành công!', 'success');
     }
 
-    // -----------------------------------------------------------------------
-    // INITIALIZATION
-    // -----------------------------------------------------------------------
     async function initApp() {
       const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
       if (savedTheme === 'dark') {
         document.documentElement.classList.add('dark');
       }
-
       const savedColor = localStorage.getItem(STORAGE_KEYS.COLOR) || 'purple';
       applyColorTheme(savedColor);
 
-      const savedRtdb = localStorage.getItem(STORAGE_KEYS.RTDB_URL);
-      if (savedRtdb) state.rtdbUrl = savedRtdb;
-
       restorePersistedSession();
       renderUserHeader();
-      startWritingTimer();
 
-      if (state.user?.id) {
-        const accKey = encodeAccountKey(state.user.username || state.user.id);
-        const remoteUser = (await rtdbGet(`users/${accKey}`, null)) || (await rtdbGet(`accounts/${accKey}`, null));
-        if (remoteUser) {
-          persistCurrentSession({
-            ...state.user,
-            name: remoteUser.name || state.user.name,
-            isAdmin: Boolean(remoteUser.isAdmin) || accKey === ADMIN_USERNAME,
-            targetBand: remoteUser.targetBand || state.user.targetBand || '7.0'
-          });
-          renderUserHeader();
-        }
-        await loadAndBindAccountApiKey(accKey, remoteUser);
-      } else {
-        const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
-        applyApiKeyToUiAndState(savedKey, false);
+      if (state.user?.id || state.user?.username) {
+        await loadAndBindAccountApiKey(state.user.username || state.user.id);
+      } else if (state.apiKey) {
+        applyApiKeyToUiAndState(state.apiKey, false);
       }
+
+      startWritingTimer();
+      updateCountsAndKPIs();
+      renderCommunity();
+      renderHubCommunityCards();
+      renderSavedList();
+      renderInboxList();
+      renderVocabList();
+
+      document.querySelectorAll('.page-view').forEach((v) => v.classList.add('hidden'));
+      document.getElementById('view-writing')?.classList.remove('hidden');
+      document.querySelector('[data-nav="writing-task1"]')?.classList.add('bg-brand-50', 'text-brand-700', 'dark:bg-brand-600/20', 'dark:text-brand-200');
 
       await syncFromFirebase(false);
       setWritingTaskMode('task1', { openSelectionPicker: true });
       renderCharts();
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && state.writingExamActive) {
+          e.preventDefault();
+          gradeWritingIDP();
+        }
+      });
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
