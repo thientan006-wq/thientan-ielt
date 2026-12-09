@@ -404,8 +404,6 @@
           <input
             id="sidebar-api-key"
             type="password"
-            autocomplete="off"
-            spellcheck="false"
             oninput="autoSaveApiKey(this.value)"
             onchange="saveApiKeyFromInput(this.value)"
             placeholder="AIzaSy..."
@@ -415,7 +413,6 @@
             Test
           </button>
         </div>
-        <p id="api-key-status-detail" class="text-[10px] text-slate-400 leading-relaxed">Dán Gemini API Key rồi bấm Test để kiểm tra trực tiếp.</p>
       </div>
 
       <!-- Navigation -->
@@ -444,9 +441,9 @@
         <div>
           <button type="button" onclick="toggleSubmenu('submenu-speaking', 'arrow-speaking')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">
             <span class="flex items-center gap-2.5"><i class="fa-solid fa-microphone-lines w-4 text-rose-500"></i> Phòng Luyện Speaking</span>
-            <i id="arrow-speaking" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+            <i id="arrow-speaking" class="fa-solid fa-chevron-down text-[10px] transition-transform rotate-180"></i>
           </button>
-          <div id="submenu-speaking" class="submenu pl-7 pr-1 space-y-1 mt-1">
+          <div id="submenu-speaking" class="submenu open pl-7 pr-1 space-y-1 mt-1">
             <button type="button" data-nav="speaking-1" onclick="navigateTo('speaking-1')" class="nav-item w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">Speaking Part 1</button>
             <button type="button" data-nav="speaking-2" onclick="navigateTo('speaking-2')" class="nav-item w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">Speaking Part 2</button>
             <button type="button" data-nav="speaking-3" onclick="navigateTo('speaking-3')" class="nav-item w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">Speaking Part 3</button>
@@ -775,9 +772,6 @@
                 <span class="font-extrabold"><span id="w-total-words" class="text-brand-600">0</span> <span id="w-target-words" class="text-slate-400">/ 150+</span> từ</span>
                 <span id="w-timer-display" class="font-mono font-bold text-slate-500">00:00:00</span>
                 <button type="button" id="w-timer-btn" onclick="toggleWritingTimer()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-[11px] cursor-pointer">Dừng</button>
-                <button type="button" id="w-timer-reset-btn" onclick="resetWritingTimer()" title="Đặt lại thời gian làm bài" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 font-extrabold text-[11px] cursor-pointer">
-                  <i class="fa-solid fa-rotate-left mr-1"></i>Reset giờ
-                </button>
               </div>
             </div>
 
@@ -934,84 +928,38 @@
           <span id="sp-badge" class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[10px] font-black">SPEAKING PART 1</span>
           <h1 id="sp-heading" class="text-lg sm:text-xl font-black mt-1">Phòng Luyện IELTS Speaking — Part 1</h1>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="sp-ielts-voice" onchange="setSpeakingVoicePreset(this.value)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-extrabold cursor-pointer">
-            <option value="en-GB" selected>Giọng tiếng Anh Anh (British)</option>
-            <option value="en-US">Giọng tiếng Anh Mỹ (American)</option>
-            <option value="default">Giọng mặc định của trình duyệt</option>
-          </select>
-          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
-            <button type="button" id="sp-tab-1" onclick="setSpeakingPart(1, { resetSession: true })" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer">Part 1</button>
-            <button type="button" id="sp-tab-2" onclick="setSpeakingPart(2, { resetSession: true })" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Part 2</button>
-            <button type="button" id="sp-tab-3" onclick="setSpeakingPart(3, { resetSession: true })" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Part 3</button>
-          </div>
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <button type="button" id="sp-tab-1" onclick="setSpeakingPart(1)" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer">Part 1</button>
+          <button type="button" id="sp-tab-2" onclick="setSpeakingPart(2)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Part 2</button>
+          <button type="button" id="sp-tab-3" onclick="setSpeakingPart(3)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Part 3</button>
         </div>
       </div>
 
-      <!-- Màn hình chờ: Bấm Bắt đầu mới vào phần hỏi & che câu hỏi -->
-      <div id="sp-start-screen" class="bg-white dark:bg-slate-900 rounded-3xl p-8 sm:p-10 border border-slate-200/80 dark:border-slate-800 text-center space-y-5">
-        <div class="w-16 h-16 rounded-2xl brand-gradient-bg text-white flex items-center justify-center text-2xl mx-auto shadow-lg">
-          <i class="fa-solid fa-headphones-simple"></i>
-        </div>
-        <div class="space-y-1.5 max-w-lg mx-auto">
-          <p id="sp-start-part-label" class="text-xs font-black uppercase tracking-wider text-brand-600">IELTS SPEAKING PART 1</p>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">Sẵn Sàng Vào Phòng Hỏi Speaking?</h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            Khi bấm <strong>Bắt đầu</strong>, hệ thống sẽ dùng giọng chuẩn IELTS để hỏi và <strong>che câu hỏi</strong>. Nếu nghe chưa rõ, bạn có thể bấm <strong>Xem câu hỏi</strong>.
-          </p>
-        </div>
-        <button type="button" id="sp-btn-start-session" onclick="startSpeakingSession()" class="px-7 py-3.5 rounded-2xl brand-gradient-bg text-white text-sm font-black shadow-md hover:opacity-95 cursor-pointer">
-          <i class="fa-solid fa-play mr-2"></i> Bắt đầu
-        </button>
-      </div>
-
-      <!-- Giao diện hỏi chính sau khi bấm Bắt đầu -->
-      <div id="sp-active-room" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold">Câu Hỏi Phỏng Vấn</span>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" id="sp-btn-reveal" onclick="toggleRevealSpeakingQuestion()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 text-xs font-extrabold cursor-pointer">
-                <i id="sp-reveal-icon" class="fa-solid fa-eye mr-1"></i> <span id="sp-reveal-label">Xem câu hỏi</span>
-              </button>
-              <button type="button" onclick="readSpeakingQuestion()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-bold cursor-pointer">
-                <i class="fa-solid fa-volume-high mr-1 text-brand-600"></i> Nghe lại
-              </button>
-              <button type="button" onclick="loadSpeakingSample(true)" class="px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-extrabold cursor-pointer">
-                Đổi câu hỏi
-              </button>
+            <div class="flex gap-2">
+              <button type="button" onclick="readSpeakingQuestion()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer"><i class="fa-solid fa-volume-high mr-1"></i> Nghe</button>
+              <button type="button" onclick="loadSpeakingSample()" class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 text-xs font-extrabold cursor-pointer">Đổi câu hỏi</button>
             </div>
           </div>
-
-          <div id="sp-question-masked-box" class="p-5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2 min-h-[132px] flex flex-col items-center justify-center">
-            <i class="fa-solid fa-ear-listen text-xl text-brand-600 animate-pulse"></i>
-            <p id="sp-status-text" class="text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200">Đang hỏi bằng giọng chuẩn IELTS — câu hỏi đang được che...</p>
-            <p class="text-[11px] text-slate-400">Nghe không rõ hãy bấm "Xem câu hỏi" ở phía trên.</p>
-          </div>
-
-          <textarea id="sp-prompt-box" rows="5" class="hidden w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold"></textarea>
-
-          <div class="flex flex-wrap items-center gap-3">
+          <textarea id="sp-prompt-box" rows="5" class="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold"></textarea>
+          <div class="flex flex-wrap items-center gap-2.5">
             <button type="button" id="sp-mic-btn" onclick="toggleSpeakingRecord()" class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer">
               <i id="sp-mic-icon" class="fa-solid fa-microphone"></i>
               <span id="sp-mic-label">Bắt đầu ghi âm</span>
             </button>
-            <span id="sp-rec-status" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Sẵn sàng ghi âm</span>
-            <audio id="sp-audio-player" controls class="hidden h-9 max-w-full"></audio>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-extrabold cursor-pointer">
-              <i class="fa-solid fa-file-audio mr-1 text-brand-600"></i> Tải audio lên
-              <input id="sp-audio-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.webm,.flac" onchange="onSpeakingAudioUpload(event)" class="hidden" />
+            <label class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-bold cursor-pointer">
+              <i class="fa-solid fa-file-audio mr-1.5"></i> Tải audio lên
+              <input id="sp-audio-file" type="file" accept="audio/*" onchange="handleSpeakingAudioUpload(event)" class="hidden" />
             </label>
-            <button type="button" id="sp-btn-transcribe" onclick="retrySpeakingTranscription()" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold cursor-pointer">
-              <i class="fa-solid fa-language mr-1"></i> Chuyển audio thành text
+            <button type="button" id="sp-clear-audio-btn" onclick="clearSpeakingAudio()" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">
+              <i class="fa-solid fa-trash-can mr-1"></i> Xóa audio
             </button>
-            <a id="sp-audio-download" class="hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-extrabold" download="ielts-speaking-recording.wav">
-              <i class="fa-solid fa-download mr-1"></i> Tải bản ghi âm
-            </a>
           </div>
-          <p class="text-[10px] text-slate-400">Bản ghi được chuẩn hóa thành WAV 24 kHz mono để tăng khả năng tương thích khi nhận diện giọng nói.</p>
+          <p id="sp-record-status" class="text-[11px] text-slate-400" aria-live="polite">Bạn có thể ghi âm trực tiếp hoặc tải file audio có sẵn lên.</p>
+          <audio id="sp-audio-player" controls class="hidden w-full h-10"></audio>
         </div>
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4">
@@ -1028,7 +976,6 @@
     </section>
 
     <!-- ===================================================================== -->
-
     <!-- VIEW 4: COMMUNITY PROMPTS BANK                                        -->
     <!-- ===================================================================== -->
     <section id="view-community" class="page-view hidden space-y-5">
@@ -1047,13 +994,6 @@
         </div>
       </div>
       <div id="community-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      <div class="pt-3 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm font-black">Bài viết đã chia sẻ trước đây</h2>
-          <span id="community-essays-count" class="text-[11px] text-slate-400">0 bài</span>
-        </div>
-        <div id="community-essays-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </div>
     </section>
 
     <!-- ===================================================================== -->
@@ -1084,23 +1024,8 @@
     <!-- VIEW 6: SAVED ESSAYS                                                  -->
     <!-- ===================================================================== -->
     <section id="view-saved" class="page-view hidden space-y-5">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h1 class="text-lg sm:text-xl font-black">Bài Viết Đã Lưu</h1>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="refreshSavedData()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-extrabold cursor-pointer">
-              <i class="fa-solid fa-rotate mr-1"></i>Tải lại dữ liệu
-            </button>
-            <button type="button" onclick="exportUserDataBackup()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
-              <i class="fa-solid fa-download mr-1"></i>Xuất bản sao lưu
-            </button>
-            <label class="px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold cursor-pointer">
-              <i class="fa-solid fa-upload mr-1"></i>Nhập bản sao lưu
-              <input type="file" accept="application/json,.json" onchange="importUserDataBackup(event)" class="hidden" />
-            </label>
-          </div>
-        </div>
-        <p id="saved-sync-status" class="text-[11px] text-slate-500 dark:text-slate-400">Dữ liệu được tải từ Firebase và bộ nhớ dự phòng của trình duyệt.</p>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800">
+        <h1 class="text-lg sm:text-xl font-black">Bài Viết Đã Lưu</h1>
       </div>
       <div id="saved-list" class="space-y-3"></div>
     </section>
@@ -1133,13 +1058,14 @@
     const ADMIN_PASSWORD = String.fromCharCode(84, 97, 110, 48, 48, 54, 116, 101, 111);
     const FALLBACK_GEMINI_MODELS = [
       'gemini-3.8-flash',
-      'gemini-3.5-flash',
-      'gemini-3.5-flash-lite',
-      'gemini-3.1-flash-lite'
+      'gemini-3.8-pro',
+      'gemini-3-flash-preview',
+      'gemini-3-pro-preview'
     ];
     const RETIRED_GEMINI_MODEL_PATTERNS = [
       /^gemini-1\./i,
       /^gemini-2\.0/i,
+      /^gemini-2\.5/i,
       /^gemini-pro/i
     ];
     const GEMINI_MODELS = [...FALLBACK_GEMINI_MODELS];
@@ -1153,13 +1079,6 @@
       THEME: 'ielts_ai_theme_v1',
       COLOR: 'ielts_ai_color_v1',
       CACHE_PREFIX: 'ielts_rtdb_cache_'
-    };
-    const LEGACY_RTDB_URL_KEY = 'ielts_ai_legacy_rtdb_url_v1';
-    const LOCAL_BACKUP_KEYS = {
-      SAVED: 'ielts_local_saved_items_backup_v1',
-      SUBMISSIONS: 'ielts_local_submissions_backup_v1',
-      PROMPTS: 'ielts_local_community_prompts_backup_v1',
-      VOCAB: 'ielts_local_vocab_backup_v1'
     };
 
     const COLOR_THEMES = {
@@ -1402,7 +1321,6 @@
     const state = {
       apiKey: localStorage.getItem(STORAGE_KEYS.API_KEY) || '',
       rtdbUrl: localStorage.getItem(STORAGE_KEYS.RTDB_URL) || DEFAULT_RTDB_URL,
-      rtdbReadStatus: {},
       detectedModels: [...FALLBACK_GEMINI_MODELS],
       activeModel: FALLBACK_GEMINI_MODELS[0],
       lastModelDiscoveryAt: 0,
@@ -1436,8 +1354,12 @@
       skillScores: [6.5, 6.5, 6.5, 6.0],
       isRecording: false,
       mediaRecorder: null,
+      mediaStream: null,
       audioChunks: [],
-      speechRecognition: null
+      speechRecognition: null,
+      speechBaseTranscript: '',
+      speakingAudioBlob: null,
+      speakingAudioUrl: null
     };
 
     let radarChart = null;
@@ -1454,60 +1376,6 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
-    }
-
-
-    // Render basic Markdown emphasis and lists safely in AI feedback.
-    function formatAIInline(value) {
-      let safe = escapeHtml(value);
-      safe = safe
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/__(.+?)__/g, '<strong>$1</strong>')
-        .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
-        .replace(/_([^_\n]+)_/g, '<em>$1</em>')
-        .replace(/`([^`\n]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">$1</code>')
-        .replace(/\*\*/g, '')
-        .replace(/__/g, '');
-      return safe;
-    }
-
-    function formatAIResponse(value) {
-      const lines = String(value ?? '').replace(/\r\n?/g, '\n').split('\n');
-      const output = [];
-      let inList = false;
-      const closeList = () => {
-        if (inList) {
-          output.push('</ul>');
-          inList = false;
-        }
-      };
-
-      lines.forEach((rawLine) => {
-        const line = rawLine.trim();
-        if (!line) {
-          closeList();
-          return;
-        }
-        const heading = line.match(/^#{1,4}\s+(.+)$/);
-        if (heading) {
-          closeList();
-          output.push(`<h4 class="font-extrabold text-sm mt-2 mb-1">${formatAIInline(heading[1])}</h4>`);
-          return;
-        }
-        const bullet = line.match(/^(?:[-*•]|\d+[.)])\s+(.+)$/);
-        if (bullet) {
-          if (!inList) {
-            output.push('<ul class="list-disc pl-5 space-y-1 my-1">');
-            inList = true;
-          }
-          output.push(`<li>${formatAIInline(bullet[1])}</li>`);
-          return;
-        }
-        closeList();
-        output.push(`<p class="my-1">${formatAIInline(line)}</p>`);
-      });
-      closeList();
-      return `<div class="space-y-1 leading-relaxed">${output.join('')}</div>`;
     }
 
     function showToast(message, type = 'info') {
@@ -1794,7 +1662,7 @@
     }
 
     function applyApiKeyToUiAndState(newKey, persistGlobal = true) {
-      const clean = normalizeGeminiApiKey(newKey);
+      const clean = String(newKey || '').trim();
       state.apiKey = clean;
       if (persistGlobal) {
         try {
@@ -1806,8 +1674,6 @@
         inp.value = clean;
       }
       const dot = document.getElementById('api-status-dot');
-      const detail = document.getElementById('api-key-status-detail');
-      if (detail) detail.textContent = clean ? 'Đã nạp key vào ứng dụng. Bấm Test để xác minh quyền gọi Gemini API.' : 'Chưa có API Key.';
       if (dot) {
         if (clean) {
           dot.textContent = 'Đã tự lưu';
@@ -1831,10 +1697,8 @@
       if (!profile) {
         profile = (await rtdbGet(`users/${cleanAcc}`, null)) || (await rtdbGet(`accounts/${cleanAcc}`, null));
       }
-      const remoteKey = normalizeGeminiApiKey(profile?.apiKey || '');
-      const globalKey = normalizeGeminiApiKey(localStorage.getItem(STORAGE_KEYS.API_KEY) || '');
-      // A key manually updated in this browser should not be overwritten by an older remote profile key.
-      const chosenKey = normalizeGeminiApiKey(localAccKey) || remoteKey || globalKey || '';
+      const remoteKey = String(profile?.apiKey || '').trim();
+      const chosenKey = remoteKey || localAccKey || '';
 
       applyApiKeyToUiAndState(chosenKey, true);
       if (chosenKey) {
@@ -1850,47 +1714,45 @@
     }
 
     function autoSaveApiKey(val) {
-      const clean = normalizeGeminiApiKey(val);
+      const clean = String(val || '').trim();
       state.apiKey = clean;
       try {
         localStorage.setItem(STORAGE_KEYS.API_KEY, clean);
         if (state.user?.id || state.user?.username) {
-          const accountKey = encodeAccountKey(state.user.username || state.user.id);
-          if (accountKey) localStorage.setItem(STORAGE_KEYS.ACCOUNT_KEY_PREFIX + accountKey, clean);
+          const accKey = encodeAccountKey(state.user.username || state.user.id);
+          if (accKey) {
+            localStorage.setItem(STORAGE_KEYS.ACCOUNT_KEY_PREFIX + accKey, clean);
+          }
         }
       } catch (_) {}
 
       const dot = document.getElementById('api-status-dot');
-      const detail = document.getElementById('api-key-status-detail');
-      if (detail) detail.textContent = clean ? 'Key đã lưu trên trình duyệt. Bấm Test để xác minh API.' : 'Chưa có API Key.';
-      if (dot) {
-        dot.textContent = clean ? 'Đã lưu trên máy' : 'Chưa nhập key';
-        dot.className = clean
-          ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700'
-          : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700';
+      if (dot && clean) {
+        dot.textContent = 'Đã tự lưu';
+        dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
       }
 
       if (apiKeySaveTimer) clearTimeout(apiKeySaveTimer);
       apiKeySaveTimer = setTimeout(async () => {
-        if (!clean) return;
-        if (state.user?.id || state.user?.username) {
-          const accountKey = encodeAccountKey(state.user.username || state.user.id);
-          if (accountKey) {
-            try { await rtdbSet(`users/${accountKey}/apiKey`, clean); } catch (_) {}
+        if (clean && (state.user?.id || state.user?.username)) {
+          const accKey = encodeAccountKey(state.user.username || state.user.id);
+          if (accKey) {
+            await rtdbSet(`users/${accKey}/apiKey`, clean);
           }
         }
-        await autoDetectGeminiModels(clean, false);
-      }, 400);
+        if (clean) {
+          await autoDetectGeminiModels(clean, false);
+        }
+      }, 450);
     }
 
     async function saveApiKeyFromInput(val) {
-      const clean = normalizeGeminiApiKey(val);
-      autoSaveApiKey(clean);
-      if (!clean) return;
-      if (state.user?.id || state.user?.username) {
-        const accountKey = encodeAccountKey(state.user.username || state.user.id);
-        if (accountKey) {
-          try { await rtdbSet(`users/${accountKey}/apiKey`, clean); } catch (_) {}
+      autoSaveApiKey(val);
+      const clean = String(val || '').trim();
+      if (clean && (state.user?.id || state.user?.username)) {
+        const accKey = encodeAccountKey(state.user.username || state.user.id);
+        if (accKey) {
+          await rtdbSet(`users/${accKey}/apiKey`, clean);
         }
       }
     }
@@ -1948,26 +1810,22 @@
       const cacheKey = STORAGE_KEYS.CACHE_PREFIX + encodeAccountKey(path);
       try {
         const res = await fetch(buildRtdbEndpoint(path), { cache: 'no-store' });
-        if (!res.ok) {
-          state.rtdbReadStatus[path] = `http-${res.status}`;
-          throw new Error(`HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        state.rtdbReadStatus[path] = data === null || data === undefined ? 'empty' : 'ok';
         if (data !== null && data !== undefined) {
-          try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch (_) {}
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify(data));
+          } catch (_) {}
           return data;
         }
-      } catch (err) {
-        state.rtdbReadStatus[path] = `error:${err?.message || 'unknown'}`;
+        return fallbackValue;
+      } catch (_) {
+        try {
+          const cached = localStorage.getItem(cacheKey);
+          if (cached !== null) return JSON.parse(cached);
+        } catch (_) {}
+        return fallbackValue;
       }
-
-      // A 200/null response is not proof that the browser's last known copy is absent.
-      try {
-        const cached = localStorage.getItem(cacheKey);
-        if (cached !== null) return JSON.parse(cached);
-      } catch (_) {}
-      return fallbackValue;
     }
 
     async function rtdbSet(path, payload) {
@@ -2009,294 +1867,77 @@
       return [];
     }
 
-    function mergeRecordsById(...recordGroups) {
-      const byId = new Map();
-      recordGroups.flat().forEach((item) => {
-        if (!item || typeof item !== 'object') return;
-        const explicitId = String(item.id || item.key || '').trim();
-        // Vocab seed entries in older versions have no id. Preserve and deduplicate them by content.
-        const stableParts = [item.word, item.prompt, item.essay, item.title, item.meaning, item.example]
-          .filter((part) => part !== undefined && part !== null && String(part).trim() !== '')
-          .map((part) => String(part).trim().toLowerCase());
-        const internalKey = explicitId || `__content__${stableParts.join('|') || JSON.stringify(item)}`;
-        const existing = byId.get(internalKey) || {};
-        const merged = { ...existing, ...item };
-        if (explicitId) merged.id = explicitId;
-        byId.set(internalKey, merged);
-      });
-      return Array.from(byId.values());
-    }
-
-    function readLocalBackup(key) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? objectToArray(JSON.parse(raw)) : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function readCachedCollectionRecords(collectionPath) {
-      const rootCacheKey = STORAGE_KEYS.CACHE_PREFIX + encodeAccountKey(collectionPath);
-      const records = [];
-      try {
-        const exact = localStorage.getItem(rootCacheKey);
-        if (exact !== null) records.push(...objectToArray(JSON.parse(exact)));
-      } catch (_) {}
-
-      // Older versions wrote every record to collection/id separately instead of caching the root.
-      const childPrefix = rootCacheKey + '_';
-      try {
-        for (let index = 0; index < localStorage.length; index += 1) {
-          const key = localStorage.key(index);
-          if (!key || !key.startsWith(childPrefix)) continue;
-          try {
-            const value = JSON.parse(localStorage.getItem(key) || 'null');
-            if (value && typeof value === 'object') {
-              const id = value.id || key.slice(childPrefix.length);
-              records.push({ ...value, id });
-            }
-          } catch (_) {}
-        }
-      } catch (_) {}
-
-      const backupKey = collectionPath === 'saved_items' ? LOCAL_BACKUP_KEYS.SAVED
-        : collectionPath === 'submissions' ? LOCAL_BACKUP_KEYS.SUBMISSIONS
-        : collectionPath === 'community_prompts' ? LOCAL_BACKUP_KEYS.PROMPTS
-        : collectionPath === 'vocab_list' ? LOCAL_BACKUP_KEYS.VOCAB
-        : '';
-      if (backupKey) records.push(...readLocalBackup(backupKey));
-      return mergeRecordsById(records);
-    }
-
-    async function readRtdbFromBase(baseUrl, path) {
-      const base = String(baseUrl || '').trim().replace(/\/+$/, '');
-      const cleanPath = String(path || '').replace(/^\/+|\/+$/g, '');
-      if (!base || !cleanPath) return null;
-      const response = await fetch(`${base}/${cleanPath}.json`, { cache: 'no-store' });
-      if (!response.ok) throw new Error(`HTTP ${response.status} at ${cleanPath}`);
-      return response.json();
-    }
-
-    function cacheCollectionLocally(collectionPath, records) {
-      const key = collectionPath === 'saved_items' ? LOCAL_BACKUP_KEYS.SAVED
-        : collectionPath === 'submissions' ? LOCAL_BACKUP_KEYS.SUBMISSIONS
-        : collectionPath === 'community_prompts' ? LOCAL_BACKUP_KEYS.PROMPTS
-        : collectionPath === 'vocab_list' ? LOCAL_BACKUP_KEYS.VOCAB
-        : '';
-      if (!key) return;
-      try { localStorage.setItem(key, JSON.stringify(records || [])); } catch (_) {}
-    }
-
-    async function restoreMissingRecordsToCurrentDb(collectionPath, sourceRecords, activeRecords) {
-      const presentIds = new Set((activeRecords || []).map((item) => String(item?.id || '')).filter(Boolean));
-      const missing = (sourceRecords || []).filter((item) => item?.id && !presentIds.has(String(item.id)));
-      let restored = 0;
-      for (const item of missing) {
-        const ok = await rtdbSet(`${collectionPath}/${item.id}`, item);
-        if (ok) restored += 1;
-      }
-      return restored;
-    }
-
     async function syncFromFirebase(notifyUser = false) {
       try {
-        const collectionPaths = ['community_prompts', 'saved_items', 'submissions', 'vocab_list', 'shared_submissions'];
-        const [activePromptsRaw, activeSavedRaw, activeSubmissionsRaw, activeVocabRaw, activeSharedRaw] =
-          await Promise.all(collectionPaths.map((path) => rtdbGet(path, null)));
+        const [remotePrompts, remoteSaved, remoteVocab, remoteShared] = await Promise.all([
+          rtdbGet('community_prompts', null),
+          rtdbGet('saved_items', null),
+          rtdbGet('vocab_list', null),
+          rtdbGet('shared_submissions', null)
+        ]);
 
-        let sourcePrompts = objectToArray(activePromptsRaw);
-        let sourceSaved = objectToArray(activeSavedRaw);
-        let sourceSubmissions = objectToArray(activeSubmissionsRaw);
-        let sourceVocab = objectToArray(activeVocabRaw);
-        let sourceShared = objectToArray(activeSharedRaw);
-
-        // If an earlier HTML version used another RTDB URL, read it as a second source.
-        // Data is merged by ID; the previous database is never deleted.
-        let legacyUrl = '';
-        try { legacyUrl = String(localStorage.getItem(LEGACY_RTDB_URL_KEY) || '').trim().replace(/\/+$/, ''); } catch (_) {}
-        if (legacyUrl && legacyUrl !== state.rtdbUrl) {
-          const legacyResults = await Promise.allSettled(collectionPaths.map((path) => readRtdbFromBase(legacyUrl, path)));
-          const legacyValues = legacyResults.map((item) => item.status === 'fulfilled' ? item.value : null);
-          sourcePrompts = mergeRecordsById(sourcePrompts, objectToArray(legacyValues[0]));
-          sourceSaved = mergeRecordsById(sourceSaved, objectToArray(legacyValues[1]));
-          sourceSubmissions = mergeRecordsById(sourceSubmissions, objectToArray(legacyValues[2]));
-          sourceVocab = mergeRecordsById(sourceVocab, objectToArray(legacyValues[3]));
-          sourceShared = mergeRecordsById(sourceShared, objectToArray(legacyValues[4]));
+        const parsedPrompts = objectToArray(remotePrompts);
+        if (parsedPrompts.length > 0) {
+          const byId = new Map();
+          parsedPrompts.forEach((p) => {
+            if (p && p.id) byId.set(p.id, p);
+          });
+          INITIAL_COMMUNITY_PROMPTS.forEach((seed) => {
+            if (!byId.has(seed.id)) byId.set(seed.id, seed);
+          });
+          state.communityPrompts = Array.from(byId.values());
+        } else {
+          state.communityPrompts = [...INITIAL_COMMUNITY_PROMPTS];
         }
 
-        const cachedPrompts = readCachedCollectionRecords('community_prompts');
-        const cachedSaved = readCachedCollectionRecords('saved_items');
-        const cachedSubmissions = readCachedCollectionRecords('submissions');
-        const cachedVocab = readCachedCollectionRecords('vocab_list');
+        const parsedSaved = objectToArray(remoteSaved);
+        if (parsedSaved.length > 0) {
+          state.savedItems = parsedSaved;
+        }
 
-        state.communityPrompts = mergeRecordsById(
-          INITIAL_COMMUNITY_PROMPTS,
-          cachedPrompts,
-          sourcePrompts
-        );
-        state.communityEssays = mergeRecordsById(cachedSubmissions, sourceSubmissions)
-          .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        const parsedVocab = objectToArray(remoteVocab);
+        if (parsedVocab.length > 0) {
+          state.vocabList = parsedVocab;
+        }
 
-        const ownedSubmissions = state.user
-          ? state.communityEssays.filter((item) =>
-              encodeAccountKey(item.authorId || '') === encodeAccountKey(state.user.username || state.user.id || '')
-            ).map((item) => ({
-              ...item,
-              type: item.taskType || (item.taskCode === 'task2' ? 'Writing Task 2' : 'Writing Task 1'),
-              band: item.band || 'Đã chia sẻ'
-            }))
-          : [];
-
-        state.savedItems = mergeRecordsById(cachedSaved, sourceSaved, ownedSubmissions)
-          .sort((a, b) => {
-            const av = Number(a.timestamp) || Date.parse(a.createdAt || '') || 0;
-            const bv = Number(b.timestamp) || Date.parse(b.createdAt || '') || 0;
-            return bv - av;
-          });
-        state.vocabList = mergeRecordsById(INITIAL_VOCAB, cachedVocab, sourceVocab);
-
-        // Keep a local safety copy so a temporarily empty RTDB response does not blank the UI.
-        cacheCollectionLocally('community_prompts', state.communityPrompts);
-        cacheCollectionLocally('saved_items', state.savedItems);
-        cacheCollectionLocally('submissions', state.communityEssays);
-        cacheCollectionLocally('vocab_list', state.vocabList);
-
-        // Merge inbox records from the shared node and the current account's inbox node.
         const mergedInbox = new Map();
-        sourceShared.forEach((msg) => { if (msg?.id) mergedInbox.set(msg.id, msg); });
+        objectToArray(remoteShared).forEach((msg) => {
+          if (msg && msg.id) mergedInbox.set(msg.id, msg);
+        });
+
         if (state.user?.id || state.user?.username) {
           const myKey = encodeAccountKey(state.user.username || state.user.id);
           if (myKey) {
-            const currentInboxRaw = await rtdbGet(`inbox/${myKey}`, null);
-            objectToArray(currentInboxRaw).forEach((msg) => {
-              if (msg?.id) {
-                const old = mergedInbox.get(msg.id) || {};
-                mergedInbox.set(msg.id, { ...old, ...msg, review: msg.review || old.review || null });
+            const myInboxRaw = await rtdbGet(`inbox/${myKey}`, null);
+            objectToArray(myInboxRaw).forEach((msg) => {
+              if (msg && msg.id) {
+                const existing = mergedInbox.get(msg.id);
+                mergedInbox.set(msg.id, {
+                  ...existing,
+                  ...msg,
+                  review: msg.review || existing?.review || null
+                });
               }
             });
-            if (legacyUrl && legacyUrl !== state.rtdbUrl) {
-              try {
-                const oldInbox = objectToArray(await readRtdbFromBase(legacyUrl, `inbox/${myKey}`));
-                oldInbox.forEach((msg) => {
-                  if (msg?.id) {
-                    const old = mergedInbox.get(msg.id) || {};
-                    mergedInbox.set(msg.id, { ...old, ...msg, review: msg.review || old.review || null });
-                  }
-                });
-              } catch (_) {}
-            }
           }
         }
-        state.inboxItems = Array.from(mergedInbox.values())
-          .sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
 
-        // Restore missing records to the active DB only when they are absent there.
-        // This is a per-record merge, not a full overwrite of any collection.
-        const restoredCount = await Promise.all([
-          restoreMissingRecordsToCurrentDb('saved_items', sourceSaved, objectToArray(activeSavedRaw)),
-          restoreMissingRecordsToCurrentDb('submissions', sourceSubmissions, objectToArray(activeSubmissionsRaw)),
-          restoreMissingRecordsToCurrentDb('community_prompts', sourcePrompts, objectToArray(activePromptsRaw))
-        ]).then((values) => values.reduce((sum, count) => sum + count, 0)).catch(() => 0);
+        state.inboxItems = Array.from(mergedInbox.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
         updateCountsAndKPIs();
         renderCommunity();
         renderHubCommunityCards();
-        renderCommunityEssays();
         renderSavedList();
         renderInboxList();
         renderVocabList();
 
-        const status = document.getElementById('saved-sync-status');
-        if (status) {
-          const activeSavedCount = objectToArray(activeSavedRaw).length;
-          const cachedCount = cachedSaved.length + cachedSubmissions.length;
-          const legacyCount = (sourceSaved.length - activeSavedCount) + (sourceSubmissions.length - objectToArray(activeSubmissionsRaw).length);
-          status.textContent = `Trạng thái đọc Firebase: saved_items = ${state.rtdbReadStatus?.saved_items || 'chưa rõ'}, submissions = ${state.rtdbReadStatus?.submissions || 'chưa rõ'}; bộ nhớ dự phòng đang có ${cachedCount} bản ghi; nguồn Firebase cũ có thêm ${Math.max(0, legacyCount)} bản ghi${restoredCount ? ` · đã chuyển thêm ${restoredCount} bản ghi` : ''}.`;
-        }
-
         if (notifyUser) {
-          showToast(`Đã tải dữ liệu: ${state.savedItems.length} bài viết, ${state.communityEssays.length} bài chia sẻ.`, 'success');
+          showToast('Đã đồng bộ dữ liệu mới nhất từ Firebase RTDB!', 'success');
         }
       } catch (err) {
-        const status = document.getElementById('saved-sync-status');
-        if (status) status.textContent = `Không thể đọc dữ liệu: ${err?.message || 'Lỗi Firebase'}. Bản sao lưu trên trình duyệt (nếu có) vẫn được giữ.`;
-        if (notifyUser) showToast('Đồng bộ Firebase gặp sự cố: ' + (err?.message || 'Unknown error'), 'error');
-      }
-    }
-
-    async function refreshSavedData() {
-      const status = document.getElementById('saved-sync-status');
-      if (status) status.textContent = 'Đang đọc lại Firebase, nguồn cũ và bản lưu trong trình duyệt...';
-      await syncFromFirebase(true);
-    }
-
-    function exportUserDataBackup() {
-      const backup = {
-        app: 'IELTS AI Master',
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        savedItems: state.savedItems || [],
-        communityEssays: state.communityEssays || [],
-        communityPrompts: state.communityPrompts || [],
-        vocabList: state.vocabList || [],
-        inboxItems: state.inboxItems || []
-      };
-      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement('a');
-      anchor.href = url;
-      anchor.download = `ielts-ai-master-backup-${new Date().toISOString().slice(0,10)}.json`;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('Đã xuất bản sao lưu dữ liệu IELTS.', 'success');
-    }
-
-    async function importUserDataBackup(event) {
-      const file = event?.target?.files?.[0];
-      if (!file) return;
-      try {
-        const raw = await file.text();
-        const backup = JSON.parse(raw);
-        const saved = objectToArray(backup.savedItems || backup.saved_items || []);
-        const essays = objectToArray(backup.communityEssays || backup.submissions || []);
-        const prompts = objectToArray(backup.communityPrompts || backup.community_prompts || []);
-        const vocab = objectToArray(backup.vocabList || backup.vocab_list || []);
-
-        state.savedItems = mergeRecordsById(state.savedItems, saved);
-        state.communityEssays = mergeRecordsById(state.communityEssays, essays);
-        state.communityPrompts = mergeRecordsById(state.communityPrompts, prompts);
-        state.vocabList = mergeRecordsById(state.vocabList, vocab);
-        cacheCollectionLocally('saved_items', state.savedItems);
-        cacheCollectionLocally('submissions', state.communityEssays);
-        cacheCollectionLocally('community_prompts', state.communityPrompts);
-        cacheCollectionLocally('vocab_list', state.vocabList);
-
-        // Import one record at a time so existing records are not replaced as a collection.
-        const writes = [];
-        state.savedItems.filter((item) => saved.some((entry) => entry.id === item.id))
-          .forEach((item) => writes.push(rtdbSet(`saved_items/${item.id}`, item)));
-        state.communityEssays.filter((item) => essays.some((entry) => entry.id === item.id))
-          .forEach((item) => writes.push(rtdbSet(`submissions/${item.id}`, item)));
-        state.communityPrompts.filter((item) => prompts.some((entry) => entry.id === item.id))
-          .forEach((item) => writes.push(rtdbSet(`community_prompts/${item.id}`, item)));
-        await Promise.allSettled(writes);
-
-        updateCountsAndKPIs();
-        renderSavedList();
-        renderCommunity();
-        renderCommunityEssays();
-        renderHubCommunityCards();
-        renderVocabList();
-        const status = document.getElementById('saved-sync-status');
-        if (status) status.textContent = `Đã nhập bản sao lưu: ${saved.length} bài lưu, ${essays.length} bài chia sẻ, ${prompts.length} đề và ${vocab.length} từ vựng.`;
-        showToast(`Đã nhập dữ liệu từ file backup: ${saved.length + essays.length} bài viết.`, 'success');
-      } catch (err) {
-        showToast(`Không thể đọc file backup: ${err?.message || 'JSON không hợp lệ'}`, 'error');
-      } finally {
-        if (event?.target) event.target.value = '';
+        if (notifyUser) {
+          showToast('Đồng bộ Firebase gặp sự cố: ' + err.message, 'error');
+        }
       }
     }
 
@@ -2356,16 +1997,17 @@
     function scoreGeminiModelPriority(modelId) {
       const m = normalizeGeminiModelId(modelId).toLowerCase();
       if (!m || isRetiredGeminiModel(m)) return -1;
-      if (m.includes('embedding') || m.includes('imagen') || m.includes('veo') || m.includes('aqa') || m.includes('tts') || m.includes('live')) return -1;
-      if (m === 'gemini-3.8-flash') return 120;
-      if (m.startsWith('gemini-3.8-flash-')) return 118;
-      if (m.includes('gemini-3.5-flash')) return 105;
-      if (m.includes('gemini-3.1-flash-lite')) return 95;
-      if (m.includes('gemini-3') && m.includes('flash')) return 90;
-      if (m.includes('gemini-4') && m.includes('flash')) return 85;
+      if (m.includes('embedding') || m.includes('imagen') || m.includes('veo') || m.includes('aqa') || m.includes('tts') || m.includes('live')) {
+        return -1;
+      }
+      if (m === 'gemini-3.8-flash') return 110;
+      if (m.includes('gemini-3.8-flash')) return 105;
+      if (m.includes('gemini-3.8-pro')) return 98;
+      if (m.includes('gemini-3') && m.includes('flash')) return 95;
+      if (m.includes('gemini-3') && m.includes('pro')) return 88;
       if (m.includes('flash')) return 70;
-      if (m.includes('pro')) return 55;
-      return 25;
+      if (m.includes('pro')) return 60;
+      return 50;
     }
 
     function rebuildModelQueue(discoveredIds = []) {
@@ -2393,8 +2035,10 @@
     }
 
     async function autoDetectGeminiModels(keyOverride = '', forceRefresh = false) {
-      const key = normalizeGeminiApiKey(keyOverride || state.apiKey || document.getElementById('sidebar-api-key')?.value || '');
-      if (!key) return rebuildModelQueue([]);
+      const key = String(keyOverride || state.apiKey || document.getElementById('sidebar-api-key')?.value || '').trim();
+      if (!key) {
+        return rebuildModelQueue([]);
+      }
 
       const cacheBucket = MODEL_DISCOVERY_CACHE_PREFIX + key.slice(-8);
       if (!forceRefresh) {
@@ -2402,8 +2046,7 @@
           const cachedRaw = localStorage.getItem(cacheBucket);
           if (cachedRaw) {
             const parsed = JSON.parse(cachedRaw);
-            if (parsed && Array.isArray(parsed.models) && parsed.models.length > 0 &&
-                (Date.now() - (parsed.savedAt || 0) < 3600000)) {
+            if (parsed && Array.isArray(parsed.models) && parsed.models.length > 0 && (Date.now() - (parsed.savedAt || 0) < 3600000)) {
               return rebuildModelQueue(parsed.models);
             }
           }
@@ -2411,212 +2054,128 @@
       }
 
       try {
-        const controller = new AbortController();
-        const timerId = setTimeout(() => controller.abort(), 12000);
-        let res;
-        try {
-          res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
-            method: 'GET',
-            cache: 'no-store',
-            headers: { 'x-goog-api-key': key, 'Accept': 'application/json' },
-            signal: controller.signal
-          });
-        } finally {
-          clearTimeout(timerId);
-        }
-
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          // Model discovery is optional; generation will provide the precise API error.
-          state.modelDiscoveryError = data?.error?.message || `HTTP ${res.status}`;
-          return rebuildModelQueue([]);
-        }
-
+        const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`;
+        const res = await fetch(listUrl);
+        if (!res.ok) return rebuildModelQueue([]);
+        const data = await res.json();
         const availableIds = (Array.isArray(data?.models) ? data.models : [])
-          .filter((m) => Array.isArray(m?.supportedGenerationMethods) &&
-            m.supportedGenerationMethods.includes('generateContent'))
+          .filter((m) => Array.isArray(m?.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
           .map((m) => normalizeGeminiModelId(m.name))
           .filter((id) => scoreGeminiModelPriority(id) > 0);
 
         const queue = rebuildModelQueue(availableIds);
         state.lastModelDiscoveryAt = Date.now();
-        state.modelDiscoveryError = '';
         try {
-          localStorage.setItem(cacheBucket, JSON.stringify({
-            models: queue,
-            savedAt: state.lastModelDiscoveryAt
-          }));
+          localStorage.setItem(cacheBucket, JSON.stringify({ models: queue, savedAt: state.lastModelDiscoveryAt }));
         } catch (_) {}
         return queue;
-      } catch (err) {
-        state.modelDiscoveryError = err?.name === 'AbortError' ? 'Hết thời gian liệt kê model' : (err?.message || 'Không thể liệt kê model');
+      } catch (_) {
         return rebuildModelQueue([]);
       }
     }
 
-    function normalizeGeminiApiKey(value) {
-      return String(value || '').replace(/[\\s\\u200B-\\u200D\\uFEFF]/g, '').trim();
-    }
-
     async function callGeminiWithFallback(promptText, inlineImages = [], options = {}) {
-      const key = normalizeGeminiApiKey(
-        document.getElementById('sidebar-api-key')?.value || state.apiKey || ''
-      );
+      const key = (state.apiKey || document.getElementById('sidebar-api-key')?.value || '').trim();
       if (!key) {
-        throw new Error('Chưa có Gemini API Key. Hãy nhập key ở thanh bên trái rồi bấm Test.');
+        throw new Error('Vui lòng dán Gemini API Key ở thanh bên trái trước khi dùng tính năng AI!');
       }
 
-      // Keep the key in state and in this browser profile before making the request.
-      state.apiKey = key;
-      try { localStorage.setItem(STORAGE_KEYS.API_KEY, key); } catch (_) {}
-
       const modelQueue = await autoDetectGeminiModels(key, false);
-      const candidateModels = (modelQueue && modelQueue.length)
-        ? modelQueue.slice(0, 8)
-        : [...FALLBACK_GEMINI_MODELS];
 
       const parts = [];
-      if (Array.isArray(inlineImages)) {
-        inlineImages.forEach((item) => {
-          if (item && item.base64 && item.mimeType) {
-            parts.push({ inlineData: { mimeType: item.mimeType, data: item.base64 } });
+      if (Array.isArray(inlineImages) && inlineImages.length > 0) {
+        inlineImages.forEach((img) => {
+          if (img && img.base64 && img.mimeType) {
+            parts.push({
+              inlineData: {
+                mimeType: img.mimeType,
+                data: img.base64
+              }
+            });
           }
         });
       }
-      parts.push({ text: String(promptText || '') });
+      parts.push({ text: promptText });
 
       const generationConfig = {
         temperature: typeof options.temperature === 'number' ? options.temperature : 0.35
       };
-      if (options.maxOutputTokens) generationConfig.maxOutputTokens = options.maxOutputTokens;
-      if (options.jsonMode) generationConfig.responseMimeType = 'application/json';
+      if (options.maxOutputTokens) {
+        generationConfig.maxOutputTokens = options.maxOutputTokens;
+      }
+      if (options.jsonMode) {
+        generationConfig.responseMimeType = 'application/json';
+      }
 
       let lastError = null;
-      for (const modelName of candidateModels) {
+      const maxAttempts = Math.min(modelQueue.length, 6);
+      for (let i = 0; i < maxAttempts; i += 1) {
+        const modelName = modelQueue[i];
         try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(key)}`;
           const controller = new AbortController();
-          const timeoutMs = Number(options.timeoutMs) || 30000;
+          const timeoutMs = Number(options.timeoutMs) || 25000;
           const timerId = setTimeout(() => controller.abort(), timeoutMs);
-          let response;
+
+          let res;
           try {
-            response = await fetch(
-              `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent`,
-              {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'x-goog-api-key': key
-                },
-                body: JSON.stringify({
-                  contents: [{ role: 'user', parts }],
-                  generationConfig
-                }),
-                signal: controller.signal
-              }
-            );
+            res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts }],
+                generationConfig
+              }),
+              signal: controller.signal
+            });
           } finally {
             clearTimeout(timerId);
           }
 
-          const data = await response.json().catch(() => ({}));
-          if (!response.ok) {
-            const status = data?.error?.status || response.status;
-            const detail = data?.error?.message || `HTTP ${response.status}`;
-            const error = new Error(`${status}: ${detail}`);
-            error.httpStatus = response.status;
-            lastError = error;
-
-            // A key/authentication failure will not be fixed by trying another model.
-            if (response.status === 401 || response.status === 403 ||
-                /api key not valid|api_key_invalid|permission denied|access_token_type_unsupported/i.test(detail)) {
-              break;
+          const data = await res.json();
+          if (!res.ok) {
+            const errMsg = data?.error?.message || `Lỗi ${res.status} từ ${modelName}`;
+            if (res.status === 400 && /api key not valid/i.test(errMsg)) {
+              throw new Error(errMsg);
             }
-            // Model-specific or temporary errors can try the next discovered model.
-            continue;
+            throw new Error(errMsg);
           }
-
-          const rawText = data?.candidates?.[0]?.content?.parts
-            ?.map((part) => part.text || '').join('\n') || '';
+          const rawText = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n') || '';
           if (!rawText.trim()) {
-            lastError = new Error(`Model ${modelName} phản hồi nhưng không có nội dung. Hãy thử lại.`);
-            continue;
+            throw new Error('Model trả về nội dung rỗng');
           }
           state.activeModel = modelName;
           return { text: rawText.trim(), model: modelName };
         } catch (err) {
-          lastError = err?.name === 'AbortError'
-            ? new Error(`Hết thời gian chờ khi gọi ${modelName}.`)
-            : err;
+          lastError = err.name === 'AbortError' ? new Error(`Hết thời gian chờ từ ${modelName}`) : err;
+          if (/api key not valid/i.test(lastError.message)) break;
         }
       }
-
-      throw lastError || new Error('Không thể kết nối Gemini API. Hãy kiểm tra key và quyền sử dụng model.');
+      throw lastError || new Error('Không thể kết nối Gemini API');
     }
 
     async function testGeminiConnection() {
-      const input = document.getElementById('sidebar-api-key');
       const btn = document.getElementById('btn-test-key');
       const dot = document.getElementById('api-status-dot');
-      const key = normalizeGeminiApiKey(input?.value || state.apiKey || '');
-
-      if (!key) {
-        if (dot) {
-          dot.textContent = 'Chưa nhập key';
-          dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700';
-        }
-        showToast('Hãy dán Gemini API Key vào ô bên trái trước.', 'error');
-        input?.focus();
-        return;
-      }
-
-      state.apiKey = key;
-      if (input) input.value = key;
-      try {
-        localStorage.setItem(STORAGE_KEYS.API_KEY, key);
-        if (state.user?.id || state.user?.username) {
-          const accountKey = encodeAccountKey(state.user.username || state.user.id);
-          if (accountKey) {
-            localStorage.setItem(STORAGE_KEYS.ACCOUNT_KEY_PREFIX + accountKey, key);
-            // Update only the API-key child, preserving all other profile fields.
-            await rtdbSet(`users/${accountKey}/apiKey`, key);
-          }
-        }
-      } catch (_) {}
-
       if (btn) {
         btn.disabled = true;
         btn.textContent = '...';
       }
-      const detail = document.getElementById('api-key-status-detail');
-      if (detail) detail.textContent = 'Đang gửi yêu cầu kiểm tra đến Gemini API...';
-      if (dot) {
-        dot.textContent = 'Đang kiểm tra...';
-        dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700';
-      }
-
       try {
-        await autoDetectGeminiModels(key, true);
-        const result = await callGeminiWithFallback('Reply with exactly: OK', [], {
-          maxOutputTokens: 24,
-          temperature: 0,
-          timeoutMs: 20000
-        });
+        await autoDetectGeminiModels(state.apiKey, true);
+        const res = await callGeminiWithFallback('Reply only with: OK');
         const backupCount = Math.max(0, (state.detectedModels?.length || 1) - 1);
         if (dot) {
-          dot.textContent = `OK · ${result.model}`;
-          dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+          dot.textContent = `OK · ${res.model} (+${backupCount} dự phòng)`;
+          dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
         }
-        if (detail) detail.textContent = `Kết nối thành công. Model đang dùng: ${result.model}.`;
-        showToast(`Gemini kết nối thành công bằng ${result.model}.`, 'success');
+        showToast(`Tự nhận diện xong! Đang dùng ${res.model} (${backupCount} model dự phòng).`, 'success');
       } catch (err) {
-        const message = String(err?.message || 'Không thể kiểm tra API Key.');
         if (dot) {
-          dot.textContent = 'Kết nối lỗi';
-          dot.title = message;
-          dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
+          dot.textContent = 'Lỗi key';
+          dot.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300';
         }
-        if (detail) detail.textContent = `Lỗi Gemini API: ${message}`;
-        showToast(`Gemini API: ${message}`, 'error');
+        showToast(err.message || 'Kiểm tra API Key thất bại', 'error');
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -2656,14 +2215,13 @@
       if (route.startsWith('speaking-')) {
         const partNum = Number(route.split('-')[1]) || 1;
         document.getElementById('view-speaking')?.classList.remove('hidden');
-        setSpeakingPart(partNum, { resetSession: true });
+        setSpeakingPart(partNum);
         return;
       }
 
       if (route === 'community') {
         document.getElementById('view-community')?.classList.remove('hidden');
         renderCommunity();
-        renderCommunityEssays();
         return;
       }
 
@@ -3836,16 +3394,6 @@
       if (btn) btn.textContent = state.timerRunning ? 'Dừng' : 'Tiếp tục';
     }
 
-
-    function resetWritingTimer() {
-      state.timerSeconds = 0;
-      const display = document.getElementById('w-timer-display');
-      if (display) display.textContent = '00:00:00';
-      const btn = document.getElementById('w-timer-btn');
-      if (btn) btn.textContent = state.timerRunning ? 'Dừng' : 'Tiếp tục';
-      showToast('Đã đặt lại thời gian Writing về 00:00:00.', 'success');
-    }
-
     function countWords(text) {
       const clean = String(text || '').trim();
       if (!clean) return 0;
@@ -4260,7 +3808,6 @@
           createdAt: new Date().toLocaleString('vi-VN')
         };
         state.communityEssays.unshift(subRecord);
-        cacheCollectionLocally('submissions', state.communityEssays);
         await rtdbSet(`submissions/${subRecord.id}`, subRecord);
       }
 
@@ -4300,7 +3847,6 @@
           createdAt: new Date().toLocaleString('vi-VN')
         };
         state.savedItems.unshift(savedRecord);
-        cacheCollectionLocally('saved_items', state.savedItems);
         updateCountsAndKPIs();
         renderSavedList();
         await rtdbSet(`saved_items/${savedRecord.id}`, savedRecord);
@@ -4616,50 +4162,6 @@
       showToast('Đã xóa đề khỏi Kho Đề Cộng Đồng!', 'info');
     }
 
-    function renderCommunityEssays() {
-      const grid = document.getElementById('community-essays-grid');
-      const count = document.getElementById('community-essays-count');
-      if (!grid) return;
-      const items = Array.isArray(state.communityEssays) ? state.communityEssays : [];
-      if (count) count.textContent = `${items.length} bài`;
-      if (!items.length) {
-        grid.innerHTML = `<p class="col-span-full text-xs text-slate-400">Chưa có bài viết chia sẻ cũ trong Firebase.</p>`;
-        return;
-      }
-      grid.innerHTML = items.map((item) => `
-        <article class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[10px] font-extrabold">${escapeHtml(item.taskType || 'Writing')}</span>
-            <span class="text-[10px] text-slate-400 truncate">${escapeHtml(item.author || 'Học viên')}</span>
-          </div>
-          <p class="font-extrabold text-sm line-clamp-2">${escapeHtml(item.prompt || 'Bài viết IELTS')}</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">${escapeHtml(item.essay || '')}</p>
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <span class="text-[10px] text-slate-400">${escapeHtml(item.createdAt || '')}</span>
-            <button type="button" onclick="openCommunityEssayDetail('${escapeHtml(item.id)}')" class="px-3 py-1.5 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">Xem bài viết</button>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function openCommunityEssayDetail(essayId) {
-      const item = state.communityEssays.find((entry) => String(entry.id) === String(essayId));
-      if (!item) return;
-      document.getElementById('saved-modal-badge').textContent = item.taskType || 'WRITING';
-      document.getElementById('saved-modal-title').textContent = `Bài chia sẻ · ${item.createdAt || ''}`;
-      document.getElementById('saved-modal-body').innerHTML = `
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 space-y-1">
-          <p class="text-[10px] font-extrabold uppercase text-brand-600">Đề bài</p>
-          <p class="font-semibold">${escapeHtml(item.prompt || '')}</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 space-y-1">
-          <p class="text-[10px] font-extrabold uppercase text-emerald-600">Bài viết đã chia sẻ</p>
-          <p class="whitespace-pre-line leading-relaxed">${escapeHtml(item.essay || '')}</p>
-        </div>`;
-      document.getElementById('saved-modal-reopen-btn')?.classList.add('hidden');
-      openModal('saved-detail-modal');
-    }
-
     function renderCommunity() {
       const grid = document.getElementById('community-grid');
       if (!grid) return;
@@ -4846,25 +4348,25 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
 
         document.getElementById('w-used-model-tag').textContent = `MODEL: ${res.model}`;
         document.getElementById('w-res-overall').textContent = overall.toFixed(1);
-        document.getElementById('w-res-summary').innerHTML = formatAIInline(parsed.summary || '').replace(/\n/g, '<br>');
+        document.getElementById('w-res-summary').textContent = parsed.summary || '';
         document.getElementById('w-crit1-title').textContent = isT2 ? 'Task Response' : 'Task Achievement';
         document.getElementById('w-crit1-score').textContent = c1.toFixed(1);
-        document.getElementById('w-crit1-text').innerHTML = formatAIInline(parsed.crit1Feedback || '').replace(/\n/g, '<br>');
+        document.getElementById('w-crit1-text').textContent = parsed.crit1Feedback || '';
         document.getElementById('w-crit2-score').textContent = c2.toFixed(1);
-        document.getElementById('w-crit2-text').innerHTML = formatAIInline(parsed.crit2Feedback || '').replace(/\n/g, '<br>');
+        document.getElementById('w-crit2-text').textContent = parsed.crit2Feedback || '';
         document.getElementById('w-crit3-score').textContent = c3.toFixed(1);
-        document.getElementById('w-crit3-text').innerHTML = formatAIInline(parsed.crit3Feedback || '').replace(/\n/g, '<br>');
+        document.getElementById('w-crit3-text').textContent = parsed.crit3Feedback || '';
         document.getElementById('w-crit4-score').textContent = c4.toFixed(1);
-        document.getElementById('w-crit4-text').innerHTML = formatAIInline(parsed.crit4Feedback || '').replace(/\n/g, '<br>');
+        document.getElementById('w-crit4-text').textContent = parsed.crit4Feedback || '';
 
         const errBox = document.getElementById('w-res-errors');
         const errs = Array.isArray(parsed.errors) ? parsed.errors : [];
         errBox.innerHTML = errs.length
           ? errs.map((e) => `
               <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/40 text-xs space-y-1">
-                <p class="line-through text-rose-600 font-semibold">${formatAIInline(e.original || '')}</p>
-                <p class="text-emerald-700 dark:text-emerald-300 font-extrabold">${formatAIInline(e.fix || '')}</p>
-                <p class="text-slate-600 dark:text-slate-300">${formatAIInline(e.reason || '')}</p>
+                <p class="line-through text-rose-600 font-semibold">${escapeHtml(e.original || '')}</p>
+                <p class="text-emerald-700 dark:text-emerald-300 font-extrabold">${escapeHtml(e.fix || '')}</p>
+                <p class="text-slate-600 dark:text-slate-300">${escapeHtml(e.reason || '')}</p>
               </div>
             `).join('')
           : `<p class="text-xs text-slate-400">Không phát hiện lỗi lớn nổi bật.</p>`;
@@ -4914,7 +4416,6 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
           createdAt: new Date().toLocaleString('vi-VN')
         };
         state.savedItems.unshift(savedRecord);
-        cacheCollectionLocally('saved_items', state.savedItems);
         updateCountsAndKPIs();
         renderSavedList();
         await rtdbSet(`saved_items/${savedRecord.id}`, savedRecord);
@@ -4938,7 +4439,6 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
       }
       const item = { word: cleanWord, meaning: meaning || 'Từ vựng IELTS', example: example || '' };
       state.vocabList.unshift(item);
-      cacheCollectionLocally('vocab_list', state.vocabList);
       updateCountsAndKPIs();
       renderVocabList();
       await rtdbSet('vocab_list', state.vocabList);
@@ -4955,7 +4455,6 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
       }
       const item = { word, meaning: meaning || 'Nghĩa IELTS', example };
       state.vocabList.unshift(item);
-      cacheCollectionLocally('vocab_list', state.vocabList);
       document.getElementById('vocab-word-input').value = '';
       document.getElementById('vocab-meaning-input').value = '';
       document.getElementById('vocab-example-input').value = '';
@@ -4990,7 +4489,6 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
 
     async function deleteVocabItem(index) {
       state.vocabList.splice(index, 1);
-      cacheCollectionLocally('vocab_list', state.vocabList);
       updateCountsAndKPIs();
       renderVocabList();
       await rtdbSet('vocab_list', state.vocabList);
@@ -5042,7 +4540,6 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
       `;
       const reopenBtn = document.getElementById('saved-modal-reopen-btn');
       if (reopenBtn) {
-        reopenBtn.classList.remove('hidden');
         reopenBtn.onclick = () => {
           closeModal('saved-detail-modal');
           const mode = String(item.type || '').includes('2') ? 'task2' : 'task1';
@@ -5067,674 +4564,386 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
 
     async function deleteSavedItem(savedId) {
       state.savedItems = state.savedItems.filter((s) => s.id !== savedId);
-      cacheCollectionLocally('saved_items', state.savedItems);
       updateCountsAndKPIs();
       renderSavedList();
       await rtdbDelete(`saved_items/${savedId}`);
       showToast('Đã xóa bài viết đã lưu!', 'info');
     }
 
-    // -----------------------------------------------------------------------
-    // SPEAKING SESSION, AUDIO RECORDING, TRANSCRIPTION & IELTS EVALUATION
-    // -----------------------------------------------------------------------
-    const SPEAKING_QUESTION_BANK = {
-      1: [
-        'Do you enjoy working or studying in a quiet environment or a lively one? Why?',
-        'How often do you use public transport in your city, and what could be improved?',
-        'What kind of books or articles do you usually read in your free time?',
-        'Do you prefer sending text messages or making phone calls when catching up with friends?',
-        'What do you usually do to relax after a busy day?',
-        'Do you enjoy learning new skills? Why or why not?'
-      ],
-      2: [
-        'Describe a skill you learned recently that has been useful in your daily life or studies. You should say: what the skill is, how you learned it, how long it took you, and explain why it is useful.',
-        'Describe a place you visited that had a strong impact on you. You should say: where it was, when you went there, what you did there, and explain why it left a strong impression.',
-        'Describe a difficult decision you had to make. You should say: what the decision was, why it was difficult, what you chose to do, and how you felt afterward.'
-      ],
-      3: [
-        'How has technology changed the way people learn new skills compared to the past?',
-        'Do you think schools place enough emphasis on practical life skills alongside academic subjects?',
-        'In what ways can governments encourage people to make more sustainable lifestyle choices?',
-        'Should people change careers more often than they did in the past? Why?',
-        'How can cities encourage more people to use public transport?'
-      ]
-    };
-
-    const MAX_SPEAKING_AUDIO_BYTES = 14 * 1024 * 1024;
-
-    const speakingRuntime = {
-      part: 1,
-      question: SPEAKING_QUESTION_BANK[1][0],
-      revealed: false,
-      recording: false,
-      processing: false,
-      mediaRecorder: null,
-      mediaStream: null,
-      audioChunks: [],
-      recognition: null,
-      lastAudioBlob: null,
-      lastAudioUrl: null,
-      lastAudioName: '',
-      recentQuestions: [],
-      voiceLang: 'en-GB',
-      liveTranscript: ''
-    };
-
-    function syncSpeakingPartUi(partNum) {
-      const p = [1, 2, 3].includes(Number(partNum)) ? Number(partNum) : 1;
-      speakingRuntime.part = p;
-      state.speakingPart = p;
-
-      const badge = document.getElementById('sp-badge');
-      const heading = document.getElementById('sp-heading');
-      const startLabel = document.getElementById('sp-start-part-label');
-
-      if (badge) badge.textContent = `SPEAKING PART ${p}`;
-      if (heading) heading.textContent = `Phòng Luyện IELTS Speaking — Part ${p}`;
-      if (startLabel) startLabel.textContent = `IELTS SPEAKING PART ${p}`;
-
-      [1, 2, 3].forEach((idx) => {
-        const tab = document.getElementById(`sp-tab-${idx}`);
-        if (!tab) return;
-        tab.className = idx === p
-          ? 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer'
-          : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer';
+    function setSpeakingPart(partNum) {
+      state.speakingPart = [1, 2, 3].includes(Number(partNum)) ? Number(partNum) : 1;
+      document.getElementById('sp-badge').textContent = `SPEAKING PART ${state.speakingPart}`;
+      document.getElementById('sp-heading').textContent = `Phòng Luyện IELTS Speaking — Part ${state.speakingPart}`;
+      [1, 2, 3].forEach((n) => {
+        const tab = document.getElementById(`sp-tab-${n}`);
+        if (tab) {
+          tab.className = n === state.speakingPart
+            ? 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-700 text-brand-600 dark:text-white cursor-pointer'
+            : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer';
+        }
       });
+      loadSpeakingSample();
     }
 
-    function applyQuestionMaskState(revealed) {
-      speakingRuntime.revealed = Boolean(revealed);
-      const maskedBox = document.getElementById('sp-question-masked-box');
-      const promptBox = document.getElementById('sp-prompt-box');
-      const revealIcon = document.getElementById('sp-reveal-icon');
-      const revealLabel = document.getElementById('sp-reveal-label');
-
-      if (promptBox) {
-        promptBox.value = speakingRuntime.question || '';
-        promptBox.classList.toggle('hidden', !speakingRuntime.revealed);
-      }
-      if (maskedBox) maskedBox.classList.toggle('hidden', speakingRuntime.revealed);
-      if (revealIcon) {
-        revealIcon.className = speakingRuntime.revealed
-          ? 'fa-solid fa-eye-slash mr-1'
-          : 'fa-solid fa-eye mr-1';
-      }
-      if (revealLabel) {
-        revealLabel.textContent = speakingRuntime.revealed ? 'Che câu hỏi' : 'Xem câu hỏi';
-      }
-    }
-
-    function pickNextSpeakingQuestion(partNum) {
-      const pool = SPEAKING_QUESTION_BANK[partNum] || SPEAKING_QUESTION_BANK[1];
-      const notRecent = pool.filter((q) => q !== speakingRuntime.question && !speakingRuntime.recentQuestions.includes(q));
-      const candidates = notRecent.length ? notRecent : pool.filter((q) => q !== speakingRuntime.question);
-      const list = candidates.length ? candidates : pool;
-      const chosen = list[Math.floor(Math.random() * list.length)];
-      speakingRuntime.question = chosen;
-      speakingRuntime.recentQuestions.push(chosen);
-      if (speakingRuntime.recentQuestions.length > 8) speakingRuntime.recentQuestions.shift();
-      return chosen;
-    }
-
-    function setSpeakingVoicePreset(voiceLang) {
-      speakingRuntime.voiceLang = ['en-GB', 'en-US', 'default'].includes(voiceLang) ? voiceLang : 'en-GB';
+    function loadSpeakingSample() {
+      const banks = {
+        1: [
+          'Do you prefer reading books on paper or on a digital screen? Why?',
+          'How often do you use public transport in your city?'
+        ],
+        2: [
+          'Describe a skill you learned that still helps you in daily life.\nYou should say:\n- what the skill is\n- how you learned it\n- when you use it\n- and explain why it is helpful.'
+        ],
+        3: [
+          'How has the way young people learn new skills changed over the past decade?',
+          'Should governments fund vocational training more heavily than traditional university degrees?'
+        ]
+      };
+      const list = banks[state.speakingPart] || banks[1];
+      const box = document.getElementById('sp-prompt-box');
+      if (box) box.value = pickRandomElement(list);
     }
 
     function readSpeakingQuestion() {
-      const text = String(document.getElementById('sp-prompt-box')?.value || speakingRuntime.question || '').trim();
-      if (!text || !('speechSynthesis' in window)) {
-        showToast('Trình duyệt này không hỗ trợ đọc câu hỏi bằng giọng nói.', 'error');
+      const text = (document.getElementById('sp-prompt-box')?.value || '').trim();
+      if (!text || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updateSpeakingRecordUi(isRecording, statusText = '') {
+      const btn = document.getElementById('sp-mic-btn');
+      const label = document.getElementById('sp-mic-label');
+      const icon = document.getElementById('sp-mic-icon');
+      const status = document.getElementById('sp-record-status');
+      if (label) label.textContent = isRecording ? 'Dừng ghi âm' : 'Bắt đầu ghi âm';
+      if (icon) icon.className = isRecording ? 'fa-solid fa-stop' : 'fa-solid fa-microphone';
+      if (btn) {
+        btn.classList.toggle('bg-rose-700', isRecording);
+        btn.classList.toggle('bg-rose-500', !isRecording);
+      }
+      if (status && statusText) status.textContent = statusText;
+    }
+
+    function startSpeakingSpeechRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return false;
+
+      try {
+        const rec = new SpeechRec();
+        rec.lang = 'en-US';
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.onresult = (ev) => {
+          let transcript = '';
+          for (let i = 0; i < ev.results.length; i += 1) {
+            transcript += `${ev.results[i][0].transcript} `;
+          }
+          const box = document.getElementById('sp-transcript-box');
+          if (box) box.value = `${state.speechBaseTranscript}${transcript}`.trim();
+        };
+        rec.onerror = (ev) => {
+          const status = document.getElementById('sp-record-status');
+          if (status && ev.error !== 'no-speech') {
+            status.textContent = `Không nhận dạng được lời nói (${ev.error}). Audio vẫn được ghi nếu trình duyệt hỗ trợ.`;
+          }
+        };
+        rec.onend = () => {
+          if (state.speechRecognition === rec) state.speechRecognition = null;
+        };
+        rec.start();
+        state.speechRecognition = rec;
+        return true;
+      } catch (err) {
+        console.warn('Speech recognition could not start:', err);
+        return false;
+      }
+    }
+
+    function releaseSpeakingStream() {
+      if (state.mediaStream) {
+        state.mediaStream.getTracks().forEach((track) => track.stop());
+        state.mediaStream = null;
+      }
+    }
+
+    function attachSpeakingAudio(blob, fileName = 'Bản ghi Speaking') {
+      if (!blob || !blob.size) {
+        showToast('Không tìm thấy dữ liệu audio hợp lệ.', 'error');
+        return;
+      }
+      if (state.speakingAudioUrl) URL.revokeObjectURL(state.speakingAudioUrl);
+      state.speakingAudioBlob = blob;
+      state.speakingAudioUrl = URL.createObjectURL(blob);
+
+      const player = document.getElementById('sp-audio-player');
+      const clearBtn = document.getElementById('sp-clear-audio-btn');
+      const status = document.getElementById('sp-record-status');
+      if (player) {
+        player.src = state.speakingAudioUrl;
+        player.classList.remove('hidden');
+      }
+      if (clearBtn) clearBtn.classList.remove('hidden');
+      if (status) {
+        const sizeMb = (blob.size / (1024 * 1024)).toFixed(2);
+        status.textContent = `${fileName} · ${sizeMb} MB · Có thể nghe lại và gửi audio cho AI chấm.`;
+      }
+    }
+
+    async function startSpeakingRecording() {
+      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+        const speechStarted = startSpeakingSpeechRecognition();
+        if (speechStarted) {
+          state.isRecording = true;
+          updateSpeakingRecordUi(true, 'Đang nhận dạng giọng nói. Trình duyệt này không hỗ trợ lưu audio trực tiếp.');
+          showToast('Đang nhận dạng câu trả lời. Bạn có thể dừng để chấm transcript.', 'info');
+          return;
+        }
+        showToast('Trình duyệt không hỗ trợ ghi âm. Hãy mở bằng Chrome/Edge hoặc tải file audio lên.', 'error');
         return;
       }
 
       try {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = speakingRuntime.voiceLang === 'default' ? 'en' : speakingRuntime.voiceLang;
-        utterance.rate = 0.96;
-        const voices = window.speechSynthesis.getVoices() || [];
-        const desiredPrefix = speakingRuntime.voiceLang === 'default' ? 'en' : speakingRuntime.voiceLang.toLowerCase();
-        const preferred = voices.find((voice) => String(voice.lang || '').toLowerCase() === desiredPrefix)
-          || voices.find((voice) => String(voice.lang || '').toLowerCase().startsWith(desiredPrefix));
-        if (preferred) utterance.voice = preferred;
-        utterance.onerror = () => showToast('Không thể phát giọng đọc. Bạn có thể đọc câu hỏi trên màn hình.', 'error');
-        window.speechSynthesis.speak(utterance);
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        state.mediaStream = stream;
+        state.audioChunks = [];
+
+        const mimeCandidates = [
+          'audio/webm;codecs=opus',
+          'audio/ogg;codecs=opus',
+          'audio/webm',
+          'audio/mp4'
+        ];
+        const mimeType = mimeCandidates.find((type) => MediaRecorder.isTypeSupported?.(type));
+        const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        state.mediaRecorder = recorder;
+
+        recorder.ondataavailable = (event) => {
+          if (event.data && event.data.size > 0) state.audioChunks.push(event.data);
+        };
+        recorder.onerror = (event) => {
+          console.error('MediaRecorder error:', event.error || event);
+          showToast('Có lỗi trong lúc ghi âm. Hãy thử ghi lại.', 'error');
+        };
+        recorder.onstop = () => {
+          const type = recorder.mimeType || state.audioChunks[0]?.type || 'audio/webm';
+          const blob = new Blob(state.audioChunks, { type });
+          state.audioChunks = [];
+          releaseSpeakingStream();
+          if (blob.size > 0) attachSpeakingAudio(blob);
+        };
+
+        recorder.start(500);
+        state.isRecording = true;
+        state.speechBaseTranscript = (document.getElementById('sp-transcript-box')?.value || '').trim();
+        const speechStarted = startSpeakingSpeechRecognition();
+        updateSpeakingRecordUi(true, speechStarted
+          ? 'Đang ghi âm và tạo bản chép lời tự động. Hãy nói tiếng Anh rõ ràng.'
+          : 'Đang ghi âm. Sau khi dừng, bạn có thể nhập transcript hoặc gửi audio cho AI.');
+        showToast('Đã bắt đầu ghi âm Speaking!', 'success');
       } catch (err) {
-        showToast(`Không thể đọc câu hỏi: ${err.message}`, 'error');
+        releaseSpeakingStream();
+        state.isRecording = false;
+        updateSpeakingRecordUi(false, 'Không bật được microphone. Hãy kiểm tra quyền truy cập microphone của trình duyệt.');
+        const message = err?.name === 'NotAllowedError'
+          ? 'Bạn chưa cấp quyền microphone cho trang web.'
+          : (err?.message || 'Không thể truy cập microphone.');
+        showToast(message, 'error');
       }
     }
 
-    function resetSpeakingAudioUi() {
-      if (speakingRuntime.lastAudioUrl) {
-        URL.revokeObjectURL(speakingRuntime.lastAudioUrl);
-        speakingRuntime.lastAudioUrl = null;
-      }
-      speakingRuntime.lastAudioBlob = null;
-      speakingRuntime.lastAudioName = '';
-      speakingRuntime.liveTranscript = '';
+    function stopSpeakingRecording() {
+      state.isRecording = false;
+      try {
+        if (state.speechRecognition) {
+          state.speechRecognition.stop();
+          state.speechRecognition = null;
+        }
+      } catch (_) {}
 
-      const audioPlayer = document.getElementById('sp-audio-player');
-      const downloadLink = document.getElementById('sp-audio-download');
-      const transcriptBox = document.getElementById('sp-transcript-box');
-      const recStatus = document.getElementById('sp-rec-status');
-      if (audioPlayer) {
-        audioPlayer.pause();
-        audioPlayer.removeAttribute('src');
-        audioPlayer.load();
-        audioPlayer.classList.add('hidden');
+      const recorder = state.mediaRecorder;
+      if (recorder && recorder.state !== 'inactive') {
+        recorder.stop();
+      } else {
+        releaseSpeakingStream();
       }
-      if (downloadLink) {
-        downloadLink.removeAttribute('href');
-        downloadLink.classList.add('hidden');
-      }
-      if (transcriptBox) transcriptBox.value = '';
-      if (recStatus) recStatus.textContent = 'Sẵn sàng ghi âm';
+      updateSpeakingRecordUi(false, 'Đã dừng ghi âm. Bạn có thể nghe lại, chỉnh transcript hoặc gửi cho AI chấm.');
+      showToast('Đã dừng ghi âm Speaking!', 'success');
     }
 
-    function loadSpeakingSample(forceNew = false) {
-      if (speakingRuntime.recording) {
-        showToast('Hãy dừng ghi âm trước khi đổi câu hỏi.', 'error');
+    function toggleSpeakingRecord() {
+      if (state.isRecording) {
+        stopSpeakingRecording();
+      } else {
+        startSpeakingRecording();
+      }
+    }
+
+    function handleSpeakingAudioUpload(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('audio/')) {
+        showToast('Vui lòng chọn một file audio hợp lệ.', 'error');
+        event.target.value = '';
         return;
       }
-
-      if (forceNew || !speakingRuntime.question) {
-        pickNextSpeakingQuestion(speakingRuntime.part);
-      }
-      applyQuestionMaskState(false);
-
-      const transcriptBox = document.getElementById('sp-transcript-box');
-      const feedbackEl = document.getElementById('sp-feedback-output');
-      if (transcriptBox) transcriptBox.value = '';
-      if (feedbackEl) {
-        feedbackEl.innerHTML = '<p class="text-slate-400">Nhận xét chi tiết về Speaking sẽ hiển thị ở đây.</p>';
-      }
-      resetSpeakingAudioUi();
-      readSpeakingQuestion();
+      attachSpeakingAudio(file, file.name);
+      event.target.value = '';
+      showToast('Đã tải audio Speaking lên. Bạn có thể gửi file này cho AI chấm.', 'success');
     }
 
-    function startSpeakingSession() {
-      syncSpeakingPartUi(speakingRuntime.part);
-      const startScreen = document.getElementById('sp-start-screen');
-      const activeRoom = document.getElementById('sp-active-room');
-      if (startScreen) startScreen.classList.add('hidden');
-      if (activeRoom) activeRoom.classList.remove('hidden');
-
-      if (!speakingRuntime.question) {
-        speakingRuntime.question = SPEAKING_QUESTION_BANK[speakingRuntime.part][0];
+    function clearSpeakingAudio() {
+      if (state.isRecording) stopSpeakingRecording();
+      if (state.speakingAudioUrl) URL.revokeObjectURL(state.speakingAudioUrl);
+      state.speakingAudioUrl = null;
+      state.speakingAudioBlob = null;
+      const player = document.getElementById('sp-audio-player');
+      const clearBtn = document.getElementById('sp-clear-audio-btn');
+      const status = document.getElementById('sp-record-status');
+      if (player) {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+        player.classList.add('hidden');
       }
-      resetSpeakingAudioUi();
-      applyQuestionMaskState(false);
-      readSpeakingQuestion();
-      showToast(`Đã bắt đầu Speaking Part ${speakingRuntime.part}. Câu hỏi đang được che.`, 'info');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      if (status) status.textContent = 'Audio đã được xóa. Bạn có thể ghi âm hoặc tải file khác lên.';
     }
 
-    function setSpeakingPart(partNum, options = {}) {
-      if (speakingRuntime.recording) stopSpeakingRecording();
-      syncSpeakingPartUi(partNum);
-
-      if (options.resetSession) {
-        speakingRuntime.question = SPEAKING_QUESTION_BANK[speakingRuntime.part][0];
-        const startScreen = document.getElementById('sp-start-screen');
-        const activeRoom = document.getElementById('sp-active-room');
-        if (startScreen) startScreen.classList.remove('hidden');
-        if (activeRoom) activeRoom.classList.add('hidden');
-        resetSpeakingAudioUi();
-        const feedbackEl = document.getElementById('sp-feedback-output');
-        if (feedbackEl) feedbackEl.innerHTML = '<p class="text-slate-400">Nhận xét chi tiết về Speaking sẽ hiển thị ở đây.</p>';
-        applyQuestionMaskState(false);
-      } else if (!document.getElementById('sp-active-room')?.classList.contains('hidden')) {
-        loadSpeakingSample(true);
-      } else if (!speakingRuntime.question) {
-        speakingRuntime.question = SPEAKING_QUESTION_BANK[speakingRuntime.part][0];
-      }
-    }
-
-    function toggleRevealSpeakingQuestion() {
-      applyQuestionMaskState(!speakingRuntime.revealed);
-    }
-
-    async function blobToBase64(blob) {
+    function blobToBase64(blob) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
-          const dataUrl = String(reader.result || '');
-          const comma = dataUrl.indexOf(',');
-          resolve(comma >= 0 ? dataUrl.slice(comma + 1) : '');
+          const result = String(reader.result || '');
+          const comma = result.indexOf(',');
+          resolve(comma >= 0 ? result.slice(comma + 1) : result);
         };
-        reader.onerror = () => reject(new Error('Không thể đọc dữ liệu audio.'));
+        reader.onerror = () => reject(new Error('Không thể đọc file audio.'));
         reader.readAsDataURL(blob);
       });
     }
 
-    function encodeWavPcm16(floatSamples, sampleRate) {
-      const sampleCount = floatSamples.length;
-      const buffer = new ArrayBuffer(44 + sampleCount * 2);
-      const view = new DataView(buffer);
-      const writeText = (offset, text) => {
-        for (let i = 0; i < text.length; i += 1) view.setUint8(offset + i, text.charCodeAt(i));
-      };
+    async function prepareSpeakingAudioForGemini(blob) {
+      if (!blob) return null;
+      const originalType = (blob.type || '').split(';')[0].toLowerCase();
+      const directlySupported = [
+        'audio/wav', 'audio/x-wav', 'audio/mpeg', 'audio/mp3',
+        'audio/aiff', 'audio/aac', 'audio/ogg', 'audio/flac'
+      ];
+      if (directlySupported.includes(originalType)) return blob;
 
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      const OfflineContextClass = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!AudioContextClass || !OfflineContextClass) return blob;
+
+      const decodeContext = new AudioContextClass();
+      let decoded;
+      try {
+        decoded = await decodeContext.decodeAudioData(await blob.arrayBuffer());
+      } finally {
+        try { await decodeContext.close(); } catch (_) {}
+      }
+
+      // Convert browser-specific recordings (for example WebM/Opus) to compact mono WAV.
+      const targetRate = 16000;
+      const frameCount = Math.max(1, Math.ceil(decoded.duration * targetRate));
+      const offline = new OfflineContextClass(1, frameCount, targetRate);
+      const source = offline.createBufferSource();
+      source.buffer = decoded;
+      source.connect(offline.destination);
+      source.start(0);
+      const rendered = await offline.startRendering();
+      const samples = rendered.getChannelData(0);
+      const wavBuffer = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(wavBuffer);
+      const writeText = (offset, value) => {
+        for (let i = 0; i < value.length; i += 1) view.setUint8(offset + i, value.charCodeAt(i));
+      };
       writeText(0, 'RIFF');
-      view.setUint32(4, 36 + sampleCount * 2, true);
+      view.setUint32(4, 36 + samples.length * 2, true);
       writeText(8, 'WAVE');
       writeText(12, 'fmt ');
       view.setUint32(16, 16, true);
       view.setUint16(20, 1, true);
       view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true);
+      view.setUint32(24, targetRate, true);
+      view.setUint32(28, targetRate * 2, true);
       view.setUint16(32, 2, true);
       view.setUint16(34, 16, true);
       writeText(36, 'data');
-      view.setUint32(40, sampleCount * 2, true);
-
-      let offset = 44;
-      for (let i = 0; i < sampleCount; i += 1) {
-        const sample = Math.max(-1, Math.min(1, floatSamples[i]));
-        view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
-        offset += 2;
+      view.setUint32(40, samples.length * 2, true);
+      for (let i = 0; i < samples.length; i += 1) {
+        const sample = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(44 + i * 2, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
       }
-      return new Blob([buffer], { type: 'audio/wav' });
-    }
-
-    async function normalizeAudioForGemini(blob) {
-      if (!blob || !blob.size) throw new Error('File audio không có dữ liệu.');
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      const OfflineContextClass = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-      if (!AudioContextClass || !OfflineContextClass || typeof blob.arrayBuffer !== 'function') {
-        return blob;
-      }
-
-      let audioContext;
-      try {
-        audioContext = new AudioContextClass();
-        const sourceBuffer = await audioContext.decodeAudioData(await blob.arrayBuffer());
-        const targetRate = 24000;
-        const outputLength = Math.ceil(sourceBuffer.duration * targetRate);
-        if (!outputLength || outputLength > targetRate * 60 * 15) {
-          throw new Error('Audio quá dài. Vui lòng dùng bản ghi không quá 15 phút.');
-        }
-
-        const offlineContext = new OfflineContextClass(1, outputLength, targetRate);
-        const source = offlineContext.createBufferSource();
-        source.buffer = sourceBuffer;
-        source.connect(offlineContext.destination);
-        source.start(0);
-        const rendered = await offlineContext.startRendering();
-        const wav = encodeWavPcm16(rendered.getChannelData(0), targetRate);
-        return wav;
-      } catch (err) {
-        if (String(err?.message || '').includes('Audio quá dài')) throw err;
-        // If this browser cannot decode the source codec, retain the original audio if it is small enough.
-        if (blob.size <= MAX_SPEAKING_AUDIO_BYTES) return blob;
-        throw new Error(`Không thể chuẩn hóa audio: ${err.message}`);
-      } finally {
-        try {
-          await audioContext?.close();
-        } catch (_) {}
-      }
-    }
-
-    async function transcribeAudioWithGemini(blob) {
-      if (!blob || !blob.size) throw new Error('Chưa có file audio để chuyển thành văn bản.');
-      if (blob.size > MAX_SPEAKING_AUDIO_BYTES) {
-        throw new Error('File audio vượt quá 14 MB. Hãy dùng bản ghi ngắn hơn hoặc nén file trước khi tải lên.');
-      }
-
-      const base64 = await blobToBase64(blob);
-      if (!base64) throw new Error('Không đọc được dữ liệu trong file audio.');
-
-      const mimeType = blob.type || 'audio/wav';
-      const prompt = [
-        'You are a professional verbatim English speech transcriber for IELTS Speaking.',
-        'Transcribe exactly what the speaker says in English.',
-        'Do not translate, paraphrase, improve grammar, summarize, or add words.',
-        'Preserve the speaker\'s actual vocabulary and grammatical mistakes.',
-        'Use punctuation and paragraph breaks naturally without changing the spoken words.',
-        'If a word cannot be understood confidently, write [unclear] at that position.',
-        'Ignore background noise and do not describe the audio.',
-        'Return only the transcript, with no heading, markdown, quotation marks, or commentary.'
-      ].join(' ');
-
-      const result = await callGeminiWithFallback(
-        prompt,
-        [{ base64, mimeType }],
-        { maxOutputTokens: 2200, temperature: 0.05, timeoutMs: 60000 }
-      );
-      return String(result.text || '').trim().replace(/^```(?:text)?\s*/i, '').replace(/```$/i, '').trim();
-    }
-
-    function updateSpeakingRecordingButtons(isRecording) {
-      const btn = document.getElementById('sp-mic-btn');
-      const icon = document.getElementById('sp-mic-icon');
-      const label = document.getElementById('sp-mic-label');
-      if (btn) {
-        btn.className = isRecording
-          ? 'px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer'
-          : 'px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer';
-      }
-      if (icon) icon.className = isRecording ? 'fa-solid fa-stop' : 'fa-solid fa-microphone';
-      if (label) label.textContent = isRecording ? 'Dừng ghi âm' : 'Bắt đầu ghi âm';
-    }
-
-    function stopSpeakingRecognition() {
-      try {
-        if (speakingRuntime.recognition) {
-          speakingRuntime.recognition.onresult = null;
-          speakingRuntime.recognition.stop();
-        }
-      } catch (_) {}
-      speakingRuntime.recognition = null;
-    }
-
-    function stopSpeakingRecording() {
-      if (!speakingRuntime.recording) return;
-      speakingRuntime.recording = false;
-      updateSpeakingRecordingButtons(false);
-      stopSpeakingRecognition();
-
-      const recStatus = document.getElementById('sp-rec-status');
-      if (recStatus) recStatus.textContent = 'Đang hoàn tất file ghi âm...';
-
-      try {
-        const recorder = speakingRuntime.mediaRecorder;
-        if (recorder && recorder.state !== 'inactive') recorder.stop();
-        else {
-          speakingRuntime.mediaStream?.getTracks().forEach((track) => track.stop());
-          speakingRuntime.mediaStream = null;
-        }
-      } catch (err) {
-        speakingRuntime.mediaStream?.getTracks().forEach((track) => track.stop());
-        speakingRuntime.mediaStream = null;
-        if (recStatus) recStatus.textContent = `Không thể hoàn tất bản ghi: ${err.message}`;
-      }
-    }
-
-    async function processSpeakingAudio(originalBlob, fileName = 'ielts-speaking-recording') {
-      const recStatus = document.getElementById('sp-rec-status');
-      const audioPlayer = document.getElementById('sp-audio-player');
-      const downloadLink = document.getElementById('sp-audio-download');
-      if (!originalBlob || !originalBlob.size) {
-        if (recStatus) recStatus.textContent = 'Không thu được âm thanh. Hãy kiểm tra microphone và thử lại.';
-        showToast('Không thu được dữ liệu audio.', 'error');
-        return;
-      }
-
-      if (recStatus) recStatus.textContent = 'Đang chuẩn hóa audio thành WAV...';
-      let normalizedBlob = originalBlob;
-      let normalizedName = fileName;
-
-      try {
-        normalizedBlob = await normalizeAudioForGemini(originalBlob);
-        if (normalizedBlob.type === 'audio/wav') {
-          normalizedName = `${fileName.replace(/\.[^.]+$/, '')}.wav`;
-        } else if (!/\.[a-z0-9]{2,5}$/i.test(normalizedName)) {
-          const ext = normalizedBlob.type.includes('ogg') ? 'ogg'
-            : normalizedBlob.type.includes('mp4') ? 'm4a'
-            : normalizedBlob.type.includes('mpeg') ? 'mp3'
-            : 'webm';
-          normalizedName = `${normalizedName}.${ext}`;
-        }
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
-
-      if (normalizedBlob.size > MAX_SPEAKING_AUDIO_BYTES) {
-        if (recStatus) recStatus.textContent = 'File audio quá lớn để gửi trực tiếp cho AI.';
-        showToast('Audio vượt quá 14 MB. Vui lòng dùng bản ghi ngắn hơn.', 'error');
-        return;
-      }
-
-      speakingRuntime.lastAudioBlob = normalizedBlob;
-      speakingRuntime.lastAudioName = normalizedName;
-
-      if (speakingRuntime.lastAudioUrl) URL.revokeObjectURL(speakingRuntime.lastAudioUrl);
-      speakingRuntime.lastAudioUrl = URL.createObjectURL(normalizedBlob);
-      if (audioPlayer) {
-        audioPlayer.src = speakingRuntime.lastAudioUrl;
-        audioPlayer.classList.remove('hidden');
-      }
-      if (downloadLink) {
-        downloadLink.href = speakingRuntime.lastAudioUrl;
-        downloadLink.download = normalizedName;
-        downloadLink.classList.remove('hidden');
-      }
-
-      if (recStatus) recStatus.textContent = 'Đã lưu audio. Đang nhận diện nội dung tiếng Anh...';
-      const transcriptBox = document.getElementById('sp-transcript-box');
-      try {
-        const transcript = await transcribeAudioWithGemini(normalizedBlob);
-        if (transcript && transcriptBox) {
-          transcriptBox.value = transcript;
-          if (recStatus) recStatus.textContent = 'Đã chuyển audio thành văn bản. Hãy kiểm tra lại trước khi chấm.';
-          showToast('Đã chuyển audio thành văn bản.', 'success');
-        } else {
-          throw new Error('AI không trả về nội dung nhận diện.');
-        }
-      } catch (err) {
-        if (transcriptBox && !transcriptBox.value.trim() && speakingRuntime.liveTranscript) {
-          transcriptBox.value = speakingRuntime.liveTranscript;
-        }
-        if (recStatus) recStatus.textContent = 'Audio đã lưu nhưng chưa chuyển được thành chữ. Bạn có thể thử lại.';
-        showToast(`Chưa thể nhận diện audio: ${err.message}`, 'error');
-      }
-    }
-
-    async function toggleSpeakingRecord() {
-      if (speakingRuntime.recording) {
-        stopSpeakingRecording();
-        return;
-      }
-      if (speakingRuntime.processing) {
-        showToast('Audio đang được xử lý. Hãy chờ hoàn tất rồi ghi âm tiếp.', 'info');
-        return;
-      }
-      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-        showToast('Trình duyệt không hỗ trợ ghi âm. Hãy dùng trình duyệt mới và mở trang qua HTTPS hoặc localhost.', 'error');
-        return;
-      }
-
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true,
-            channelCount: 1
-          }
-        });
-
-        speakingRuntime.mediaStream = stream;
-        speakingRuntime.audioChunks = [];
-        speakingRuntime.liveTranscript = '';
-        resetSpeakingAudioUi();
-
-        const transcriptBox = document.getElementById('sp-transcript-box');
-        const recStatus = document.getElementById('sp-rec-status');
-        if (transcriptBox) transcriptBox.value = '';
-        if (recStatus) recStatus.textContent = 'Đang ghi âm... hãy trả lời bằng tiếng Anh.';
-
-        const mimeCandidates = [
-          'audio/webm;codecs=opus',
-          'audio/ogg;codecs=opus',
-          'audio/mp4',
-          'audio/webm'
-        ];
-        const selectedMime = mimeCandidates.find((type) => {
-          try { return MediaRecorder.isTypeSupported(type); } catch (_) { return false; }
-        });
-
-        const recorderOptions = { audioBitsPerSecond: 128000 };
-        if (selectedMime) recorderOptions.mimeType = selectedMime;
-        const recorder = new MediaRecorder(stream, recorderOptions);
-        speakingRuntime.mediaRecorder = recorder;
-        speakingRuntime.recording = true;
-        updateSpeakingRecordingButtons(true);
-
-        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (SpeechRec) {
-          try {
-            const recognition = new SpeechRec();
-            recognition.lang = speakingRuntime.voiceLang === 'en-US' ? 'en-US' : 'en-GB';
-            recognition.continuous = true;
-            recognition.interimResults = true;
-            recognition.onresult = (event) => {
-              let finalText = '';
-              let interimText = '';
-              for (let i = 0; i < event.results.length; i += 1) {
-                const spoken = event.results[i][0]?.transcript || '';
-                if (event.results[i].isFinal) finalText += `${spoken.trim()} `;
-                else interimText += spoken;
-              }
-              speakingRuntime.liveTranscript = `${finalText}${interimText}`.trim();
-              if (transcriptBox) transcriptBox.value = speakingRuntime.liveTranscript;
-            };
-            recognition.onerror = () => {
-              if (recStatus && speakingRuntime.recording) {
-                recStatus.textContent = 'Đang ghi audio. Nhận diện trực tiếp không khả dụng, sẽ thử AI khi dừng.';
-              }
-            };
-            speakingRuntime.recognition = recognition;
-            recognition.start();
-          } catch (_) {
-            speakingRuntime.recognition = null;
-          }
-        }
-
-        recorder.ondataavailable = (event) => {
-          if (event.data && event.data.size > 0) speakingRuntime.audioChunks.push(event.data);
-        };
-
-        recorder.onerror = () => {
-          showToast('Có lỗi trong quá trình ghi âm. Hãy thử lại.', 'error');
-        };
-
-        recorder.onstop = async () => {
-          stream.getTracks().forEach((track) => track.stop());
-          speakingRuntime.mediaStream = null;
-          const chunks = speakingRuntime.audioChunks;
-          const rawBlob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
-          speakingRuntime.processing = true;
-          try {
-            await processSpeakingAudio(rawBlob, `ielts-speaking-part-${speakingRuntime.part}`);
-          } finally {
-            speakingRuntime.processing = false;
-          }
-        };
-
-        recorder.start(1000);
-        showToast('Đang ghi âm câu trả lời Speaking...', 'info');
-      } catch (err) {
-        speakingRuntime.recording = false;
-        speakingRuntime.mediaStream?.getTracks().forEach((track) => track.stop());
-        speakingRuntime.mediaStream = null;
-        updateSpeakingRecordingButtons(false);
-        const recStatus = document.getElementById('sp-rec-status');
-        if (recStatus) recStatus.textContent = 'Không thể truy cập microphone.';
-        showToast(`Không thể ghi âm: ${err.message || 'Vui lòng cấp quyền microphone.'}`, 'error');
-      }
-    }
-
-    async function onSpeakingAudioUpload(event) {
-      const file = event?.target?.files?.[0];
-      if (!file) return;
-      if (!String(file.type || '').startsWith('audio/') && !/\.(mp3|wav|m4a|aac|ogg|opus|webm|flac)$/i.test(file.name)) {
-        showToast('Vui lòng chọn một file âm thanh hợp lệ.', 'error');
-        event.target.value = '';
-        return;
-      }
-      if (file.size > MAX_SPEAKING_AUDIO_BYTES) {
-        showToast('File vượt quá 14 MB. Hãy chọn audio ngắn hơn.', 'error');
-        event.target.value = '';
-        return;
-      }
-
-      speakingRuntime.processing = true;
-      speakingRuntime.liveTranscript = '';
-      const transcriptBox = document.getElementById('sp-transcript-box');
-      if (transcriptBox) transcriptBox.value = '';
-      try {
-        await processSpeakingAudio(file, file.name || 'ielts-speaking-upload');
-      } finally {
-        speakingRuntime.processing = false;
-        event.target.value = '';
-      }
-    }
-
-    async function retrySpeakingTranscription() {
-      if (!speakingRuntime.lastAudioBlob) {
-        showToast('Chưa có audio. Hãy ghi âm hoặc tải file audio lên trước.', 'error');
-        return;
-      }
-      if (speakingRuntime.processing) return;
-      speakingRuntime.processing = true;
-      const recStatus = document.getElementById('sp-rec-status');
-      if (recStatus) recStatus.textContent = 'Đang thử nhận diện audio lần nữa...';
-      try {
-        const transcript = await transcribeAudioWithGemini(speakingRuntime.lastAudioBlob);
-        if (!transcript) throw new Error('AI không trả về nội dung nhận diện.');
-        const transcriptBox = document.getElementById('sp-transcript-box');
-        if (transcriptBox) transcriptBox.value = transcript;
-        if (recStatus) recStatus.textContent = 'Đã chuyển audio thành văn bản.';
-        showToast('Đã nhận diện lại audio.', 'success');
-      } catch (err) {
-        if (recStatus) recStatus.textContent = 'Không nhận diện được audio. Hãy thử file khác hoặc nhập transcript thủ công.';
-        showToast(`Không thể chuyển audio thành text: ${err.message}`, 'error');
-      } finally {
-        speakingRuntime.processing = false;
-      }
+      return new Blob([wavBuffer], { type: 'audio/wav' });
     }
 
     async function gradeSpeakingIDP() {
-      const question = String(document.getElementById('sp-prompt-box')?.value || speakingRuntime.question || '').trim();
-      const transcript = String(document.getElementById('sp-transcript-box')?.value || '').trim();
-      const feedbackEl = document.getElementById('sp-feedback-output');
-
-      if (!transcript && !speakingRuntime.lastAudioBlob) {
-        showToast('Hãy ghi âm, tải audio lên hoặc nhập câu trả lời trước khi chấm.', 'error');
+      const question = (document.getElementById('sp-prompt-box')?.value || '').trim();
+      const transcript = (document.getElementById('sp-transcript-box')?.value || '').trim();
+      const out = document.getElementById('sp-feedback-output');
+      const audioBlob = state.speakingAudioBlob;
+      if (!transcript && !audioBlob) {
+        showToast('Hãy ghi âm, tải file audio lên hoặc nhập câu trả lời trước khi chấm!', 'error');
         return;
       }
-      if (speakingRuntime.recording || speakingRuntime.processing) {
-        showToast('Hãy dừng ghi âm và chờ audio được xử lý xong trước khi chấm.', 'error');
-        return;
-      }
+      if (out) out.innerHTML = '<p class="text-brand-600 font-bold">AI đang nghe và đánh giá câu trả lời Speaking...</p>';
 
-      if (feedbackEl) {
-        feedbackEl.innerHTML = '<p class="text-brand-600 font-bold"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Đang phân tích câu trả lời Speaking...</p>';
-      }
+      const audioLimitBytes = 15 * 1024 * 1024;
+      let preparedAudio = null;
+      const audioAttachments = [];
 
       try {
-        const audioParts = [];
-        if (speakingRuntime.lastAudioBlob) {
-          const base64 = await blobToBase64(speakingRuntime.lastAudioBlob);
-          if (base64) audioParts.push({ base64, mimeType: speakingRuntime.lastAudioBlob.type || 'audio/wav' });
+        if (audioBlob) {
+          try {
+            preparedAudio = await prepareSpeakingAudioForGemini(audioBlob);
+          } catch (conversionError) {
+            console.warn('Audio conversion unavailable; trying the original file:', conversionError);
+            preparedAudio = audioBlob;
+          }
+        }
+        const canSendAudio = Boolean(preparedAudio && preparedAudio.size <= audioLimitBytes);
+        const audioTooLarge = Boolean(preparedAudio && preparedAudio.size > audioLimitBytes);
+        const mimeType = (preparedAudio?.type || 'audio/wav').split(';')[0].trim() || 'audio/wav';
+        if (canSendAudio) {
+          audioAttachments.push({ base64: await blobToBase64(preparedAudio), mimeType });
         }
 
-        const prompt = [
-          `You are a strict IELTS Speaking examiner. Evaluate IELTS Speaking Part ${speakingRuntime.part}.`,
-          `Question: ${question || '(Question not provided)'}`,
-          `Verbatim transcript: ${transcript || '(No transcript available; assess the attached audio directly)'}`,
-          'Use the audio as the primary evidence for fluency, pronunciation, pace, pauses, clarity, and intelligibility whenever audio is attached.',
-          'Use the transcript and audio together to evaluate lexical resource and grammatical range and accuracy.',
-          'Do not claim to hear pronunciation if no audio is attached. If only text is provided, clearly state that pronunciation cannot be reliably assessed from text alone.',
-          'Give a realistic estimated band score from 0 to 9 in 0.5 increments for each IELTS criterion: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation.',
-          'Calculate the overall estimate from the four criteria and round to the nearest 0.5. Do not inflate weak, short, memorized, or off-topic responses.',
-          'Explain strengths, the most important corrections, and 2 practical next steps in Vietnamese. Give short English examples where useful.',
-          'Use clear headings and bullet points. Do not use Markdown bold markers (**). Avoid generic praise and do not invent mistakes that are not supported by the response.'
-        ].join('\n');
+        const audioInstruction = canSendAudio
+          ? 'An audio recording is attached. Listen to it directly, transcribe the answer, and assess pronunciation and fluency from the actual voice. Do not infer pronunciation from the transcript.'
+          : 'No audio is available to evaluate. Assess the written transcript only. Explicitly state that pronunciation and real spoken fluency cannot be reliably scored from text alone.';
+        const prompt = `You are a careful IELTS Speaking examiner. Evaluate this IELTS Speaking Part ${state.speakingPart} response using the four official criteria: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation.\n${audioInstruction}\nDo not inflate scores. A short, unclear, off-topic, or error-filled answer must receive a realistic score.\nQuestion: ${question || '(No question supplied)'}\nCandidate transcript (may be empty if audio is attached): ${transcript || '(Please transcribe the attached audio first)'}\n\nRespond in Vietnamese with: (1) estimated overall band, (2) four criterion scores with reasons, (3) specific errors and corrected examples, (4) three practical improvement actions, and (5) a natural sample answer suitable for a learner around Band 5.5–6.0. Clearly separate what you observed in the audio from what you inferred from text.`;
 
-        const result = await callGeminiWithFallback(
-          prompt,
-          audioParts,
-          { maxOutputTokens: 2200, temperature: 0.15, timeoutMs: 65000 }
-        );
-        if (!result.text?.trim()) throw new Error('AI không trả về nhận xét.');
-        if (feedbackEl) {
-          feedbackEl.innerHTML = formatAIResponse(result.text);
+        let res;
+        try {
+          res = await callGeminiWithFallback(prompt, audioAttachments, {
+            maxOutputTokens: 2200,
+            temperature: 0.2,
+            timeoutMs: 55000
+          });
+        } catch (audioErr) {
+          if (!canSendAudio || !transcript) throw audioErr;
+          const fallbackPrompt = `${prompt}\n\nIMPORTANT: The audio attachment could not be processed. Grade transcript only and do not score pronunciation.`;
+          res = await callGeminiWithFallback(fallbackPrompt, [], {
+            maxOutputTokens: 2000,
+            temperature: 0.2,
+            timeoutMs: 45000
+          });
+          if (out) out.innerHTML = `<p class="text-amber-600 font-bold mb-2">Không xử lý được audio, nên phần nhận xét dưới đây dựa trên transcript.</p><div class="whitespace-pre-line text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(res.text)}</div>`;
+          return;
         }
+
+        const notice = audioTooLarge
+          ? '<p class="text-amber-600 font-bold mb-2">File audio lớn hơn 15 MB nên không gửi lên AI được. Kết quả bên dưới dựa trên transcript.</p>'
+          : (canSendAudio
+            ? '<p class="text-emerald-600 font-bold mb-2">AI đã nhận audio để đánh giá giọng nói.</p>'
+            : '<p class="text-amber-600 font-bold mb-2">Đang chấm dựa trên transcript văn bản.</p>');
+        if (out) out.innerHTML = `${notice}<div class="whitespace-pre-line text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(res.text)}</div>`;
       } catch (err) {
-        if (feedbackEl) feedbackEl.innerHTML = `<p class="text-rose-600">${escapeHtml(err.message)}</p>`;
-        showToast(`Không thể chấm Speaking: ${err.message}`, 'error');
+        if (out) out.innerHTML = `<p class="text-rose-600">${escapeHtml(err.message || 'Không thể chấm Speaking lúc này.')}</p>`;
       }
     }
 
@@ -5857,14 +5066,8 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
       const savedColor = localStorage.getItem(STORAGE_KEYS.COLOR) || 'purple';
       applyColorTheme(savedColor);
 
-      const savedRtdb = String(localStorage.getItem(STORAGE_KEYS.RTDB_URL) || '').trim().replace(/\/+$/, '');
-      if (savedRtdb && savedRtdb !== DEFAULT_RTDB_URL &&
-          /^https:\/\/[a-z0-9.-]+\.firebasedatabase\.app$/i.test(savedRtdb)) {
-        // Keep the previous URL as a read-only recovery source. Never delete old database content.
-        try { localStorage.setItem(LEGACY_RTDB_URL_KEY, savedRtdb); } catch (_) {}
-      }
-      state.rtdbUrl = DEFAULT_RTDB_URL;
-      try { localStorage.setItem(STORAGE_KEYS.RTDB_URL, DEFAULT_RTDB_URL); } catch (_) {}
+      const savedRtdb = localStorage.getItem(STORAGE_KEYS.RTDB_URL);
+      if (savedRtdb) state.rtdbUrl = savedRtdb;
 
       restorePersistedSession();
       renderUserHeader();
@@ -5884,7 +5087,7 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
         }
         await loadAndBindAccountApiKey(accKey, remoteUser);
       } else {
-        const savedKey = normalizeGeminiApiKey(localStorage.getItem(STORAGE_KEYS.API_KEY) || '');
+        const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
         applyApiKeyToUiAndState(savedKey, false);
       }
 
@@ -5894,6 +5097,12 @@ Return JSON with keys: overall (number), summary (string), crit1Score (number), 
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
+    window.addEventListener('beforeunload', () => {
+      try { state.speechRecognition?.stop(); } catch (_) {}
+      try { if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') state.mediaRecorder.stop(); } catch (_) {}
+      releaseSpeakingStream();
+      if (state.speakingAudioUrl) URL.revokeObjectURL(state.speakingAudioUrl);
+    });
   </script>
 </body>
 </html>
