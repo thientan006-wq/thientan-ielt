@@ -1597,20 +1597,22 @@
         <button type="button" data-color="lavender" onclick="applyColorTheme('lavender')" title="Lavender" aria-label="Màu lavender" class="w-6 h-6 rounded-full bg-fuchsia-500 cursor-pointer"></button>
         <button type="button" data-color="forest" onclick="applyColorTheme('forest')" title="Rừng xanh" aria-label="Màu rừng xanh" class="w-6 h-6 rounded-full bg-green-700 cursor-pointer"></button>
       </div>
-      <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 p-2.5 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <label for="custom-theme-primary" class="text-[10px] font-bold text-slate-500">Màu chính</label>
-          <input id="custom-theme-primary" type="color" value="#2a8274" aria-label="Chọn màu chính" class="w-9 h-7 border-0 bg-transparent cursor-pointer">
-        </div>
-        <div class="flex items-center justify-between gap-2">
-          <label for="custom-theme-accent" class="text-[10px] font-bold text-slate-500">Màu phối thứ hai</label>
-          <input id="custom-theme-accent" type="color" value="#c28a61" aria-label="Chọn màu phối thứ hai" class="w-9 h-7 border-0 bg-transparent cursor-pointer">
+      <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 p-2.5 space-y-2.5">
+        <p class="text-[10px] font-black text-slate-600 dark:text-slate-300">TÙY CHỈNH GIAO DIỆN</p>
+        <div class="grid grid-cols-2 gap-x-3 gap-y-2">
+          <label class="flex items-center justify-between gap-2 text-[10px] font-bold text-slate-500">Màu chính <input id="custom-theme-primary" type="color" value="#2a8274" aria-label="Chọn màu chính" class="w-9 h-7 border-0 bg-transparent cursor-pointer"></label>
+          <label class="flex items-center justify-between gap-2 text-[10px] font-bold text-slate-500">Màu phụ <input id="custom-theme-accent" type="color" value="#c28a61" aria-label="Chọn màu phụ" class="w-9 h-7 border-0 bg-transparent cursor-pointer"></label>
+          <label class="flex items-center justify-between gap-2 text-[10px] font-bold text-slate-500">Overall trái <input id="custom-theme-score-a" type="color" value="#155e53" aria-label="Màu đầu khung Overall" class="w-9 h-7 border-0 bg-transparent cursor-pointer"></label>
+          <label class="flex items-center justify-between gap-2 text-[10px] font-bold text-slate-500">Overall phải <input id="custom-theme-score-b" type="color" value="#388779" aria-label="Màu cuối khung Overall" class="w-9 h-7 border-0 bg-transparent cursor-pointer"></label>
+          <label class="flex items-center justify-between gap-2 text-[10px] font-bold text-slate-500">Nền trang <input id="custom-theme-page" type="color" value="#f5f4ee" aria-label="Màu nền trang" class="w-9 h-7 border-0 bg-transparent cursor-pointer"></label>
+          <label class="flex items-center justify-between gap-2 text-[10px] font-bold text-slate-500">Nền thẻ <input id="custom-theme-panel" type="color" value="#fffefa" aria-label="Màu nền thẻ" class="w-9 h-7 border-0 bg-transparent cursor-pointer"></label>
+          <label class="flex items-center justify-between gap-2 text-[10px] font-bold text-slate-500">Nền sidebar <input id="custom-theme-sidebar" type="color" value="#fbfaf5" aria-label="Màu thanh bên" class="w-9 h-7 border-0 bg-transparent cursor-pointer"></label>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="applyCustomThemeFromInputs()" class="py-2 rounded-lg bg-brand-600 text-white text-[10px] font-extrabold">Áp dụng màu</button>
           <button type="button" onclick="autoMixTheme()" class="py-2 rounded-lg border border-brand-200 dark:border-slate-600 text-brand-700 dark:text-slate-200 text-[10px] font-extrabold"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Tự phối màu</button>
         </div>
-        <p class="text-[9px] leading-relaxed text-slate-400">Tùy chỉnh màu riêng hoặc để StudyDesk tự phối một cặp màu hài hòa.</p>
+        <p class="text-[9px] leading-relaxed text-slate-400">Có thể đổi màu nút, thanh điều hướng, nền trang, thẻ nội dung và riêng khung Overall. Màu được lưu trên trình duyệt này.</p>
       </div>
       <button type="button" id="admin-btn-download" onclick="downloadHtmlFile()" class="hidden w-full py-2 px-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-extrabold cursor-pointer">
         <i class="fa-solid fa-download mr-1.5"></i> Tải File HTML (Admin)
@@ -8949,6 +8951,7 @@ ${answer2}`;
         } catch (_) {}
       }
       if (!restoredCustom) applyColorTheme(storedColor && COLOR_THEMES[storedColor] ? storedColor : 'emerald');
+      restoreAdvancedThemeExtras();
 
       const savedRtdb = String(localStorage.getItem(STORAGE_KEYS.RTDB_URL) || '').trim().replace(/\/+$/, '');
       if (savedRtdb && savedRtdb !== DEFAULT_RTDB_URL &&
@@ -9073,6 +9076,623 @@ ${answer2}`;
   observer.observe(document.documentElement, {childList:true, subtree:true});
 })();
 </script>
+
+
+
+<style id="studydesk-dynamic-theme-overrides">
+  :root {
+    --score-start: #155e53;
+    --score-mid: #1d7568;
+    --score-end: #388779;
+    --page-surface: #f5f4ee;
+    --panel-surface: #fffefa;
+    --sidebar-surface: #fbfaf5;
+    --welcome-start: #fffefa;
+    --welcome-end: #f1f4eb;
+  }
+  html:not(.dark) body { background-color:var(--page-surface) !important; }
+  .brand-gradient-bg { background:linear-gradient(130deg,var(--grad-start),var(--grad-end)) !important; }
+  .brand-soft-banner { background:linear-gradient(125deg,color-mix(in srgb,var(--brand-500) 13%,transparent),color-mix(in srgb,var(--accent-500) 13%,transparent)) !important; }
+  main .text-brand-600, main .text-brand-700 { color:var(--brand-600) !important; }
+  main .bg-brand-50 { background:var(--brand-50) !important; }
+  main .bg-brand-100 { background:var(--brand-100) !important; }
+  main .border-brand-200, main .border-brand-200\/60, main .border-brand-200\/70 { border-color:var(--brand-200) !important; }
+  #left-sidebar { background:var(--sidebar-surface) !important; }
+  #left-sidebar .nav-item:hover,#left-sidebar nav > div > button:hover { background:var(--brand-50) !important; color:var(--brand-700) !important; }
+  #left-sidebar .nav-item.bg-brand-50,#left-sidebar .nav-item.bg-brand-50:hover { background:var(--brand-100) !important; color:var(--brand-700) !important; }
+  .dashboard-welcome-panel h1 em { color:var(--accent-600) !important; }
+  html.dark #left-sidebar { background:#15251f !important; }
+  .dashboard-score-panel { background:linear-gradient(145deg,var(--score-start) 0%,var(--score-mid) 58%,var(--score-end) 100%) !important; }
+  .dashboard-welcome-panel { background:linear-gradient(130deg,var(--welcome-start) 0%,var(--welcome-end) 100%) !important; }
+  .dashboard-primary-action,.coach-generate-button,#desktop-sidebar-reopen { background:linear-gradient(130deg,var(--grad-start),var(--grad-end)) !important; }
+  .dashboard-primary-action:hover,.coach-generate-button:hover { filter:brightness(.94); }
+  html:not(.dark) main .bg-white:not(.brand-gradient-bg),
+  html:not(.dark) .dashboard-stat-card,
+  html:not(.dark) .dashboard-skill-panel,
+  html:not(.dark) .dashboard-chart-panel,
+  html:not(.dark) .dashboard-coach-panel { background-color:var(--panel-surface) !important; }
+  html:not(.dark) .dashboard-stat-card,html:not(.dark) .dashboard-skill-panel,
+  html:not(.dark) .dashboard-chart-panel,html:not(.dark) .dashboard-coach-panel { border-color:color-mix(in srgb,var(--brand-500) 16%,#e7e7de) !important; }
+  html.dark .dashboard-score-panel { background:linear-gradient(145deg,var(--score-start),var(--score-mid) 58%,var(--score-end)) !important; }
+</style>
+
+<div id="sp-flow-overlay" class="hidden" aria-live="polite"></div>
+
+<script id="studydesk-speaking-flow-and-theme-v2">
+(() => {
+  'use strict';
+
+  // --- Advanced theme editor. Existing theme keys and user data remain unchanged. ---
+  function setThemeVar(name, value) {
+    if (value && /^#[0-9a-f]{6}$/i.test(String(value))) document.documentElement.style.setProperty(name, value);
+  }
+  function restoreAdvancedThemeExtras() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_PALETTE) || 'null');
+      const extras = saved || {};
+      const pairs = [
+        ['custom-theme-score-a','scoreStart'], ['custom-theme-score-b','scoreEnd'],
+        ['custom-theme-page','page'], ['custom-theme-panel','panel'], ['custom-theme-sidebar','sidebar']
+      ];
+      pairs.forEach(([id,key]) => {
+        const el = document.getElementById(id);
+        if (el && extras[key]) el.value = extras[key];
+      });
+      if (extras.scoreStart) setThemeVar('--score-start', extras.scoreStart);
+      if (extras.scoreEnd) setThemeVar('--score-end', extras.scoreEnd);
+      if (extras.page) setThemeVar('--page-surface', extras.page);
+      if (extras.panel) setThemeVar('--panel-surface', extras.panel);
+      if (extras.sidebar) setThemeVar('--sidebar-surface', extras.sidebar);
+      if (extras.scoreStart || extras.scoreEnd) {
+        const a = extras.scoreStart || '#155e53', b = extras.scoreEnd || '#388779';
+        setThemeVar('--score-mid', blendHex(a,b,.52));
+      }
+      if (extras.page) setThemeVar('--welcome-end', blendHex(extras.page, extras.scoreEnd || '#388779', .06));
+    } catch (_) {}
+  }
+  function applyPaletteObject(palette, keyName) {
+    if (!palette || !palette.b50 || !palette.b500 || !palette.b600) return false;
+    const root = document.documentElement;
+    root.style.setProperty('--brand-50', palette.b50);
+    root.style.setProperty('--brand-100', palette.b100 || palette.b50);
+    root.style.setProperty('--brand-200', palette.b200 || palette.b100 || palette.b50);
+    root.style.setProperty('--brand-500', palette.b500);
+    root.style.setProperty('--brand-600', palette.b600);
+    root.style.setProperty('--brand-700', palette.b700 || palette.b600);
+    root.style.setProperty('--accent-50', palette.a50 || palette.b50);
+    root.style.setProperty('--accent-500', palette.a500 || palette.b500);
+    root.style.setProperty('--accent-600', palette.a600 || palette.b600);
+    root.style.setProperty('--grad-start', palette.gs || palette.b600);
+    root.style.setProperty('--grad-end', palette.ge || palette.a500 || palette.b500);
+    const scoreStart = palette.scoreStart || blendHex(palette.b700 || palette.b600, '#102f2b', .24);
+    const scoreEnd = palette.scoreEnd || palette.ge || palette.b500;
+    setThemeVar('--score-start', scoreStart);
+    setThemeVar('--score-mid', blendHex(scoreStart, scoreEnd, .52));
+    setThemeVar('--score-end', scoreEnd);
+    setThemeVar('--welcome-end', blendHex('#fffefa', palette.b50, .78));
+    if (!palette.page) setThemeVar('--page-surface', '#f5f4ee');
+    if (!palette.panel) setThemeVar('--panel-surface', '#fffefa');
+    if (!palette.sidebar) setThemeVar('--sidebar-surface', '#fbfaf5');
+    const themeInputs = [['custom-theme-primary',palette.b600],['custom-theme-accent',palette.a500],['custom-theme-score-a',scoreStart],['custom-theme-score-b',scoreEnd],['custom-theme-page',palette.page||'#f5f4ee'],['custom-theme-panel',palette.panel||'#fffefa'],['custom-theme-sidebar',palette.sidebar||'#fbfaf5']];
+    themeInputs.forEach(([id,value])=>{const input=document.getElementById(id);if(input&&value)input.value=value;});
+    localStorage.setItem(STORAGE_KEYS.COLOR, keyName || 'custom');
+    document.querySelectorAll('[data-color]').forEach((btn) => {
+      const active = btn.getAttribute('data-color') === keyName;
+      btn.classList.toggle('ring-2', active);
+      btn.classList.toggle('ring-offset-2', active);
+      btn.classList.toggle('ring-slate-900', active);
+      btn.classList.toggle('dark:ring-white', active);
+    });
+    if (typeof renderCharts === 'function') renderCharts();
+    return true;
+  }
+  function saveAndApplyCustomPalette(primary, accent, extra = {}) {
+    const palette = createCustomPalette(primary, accent);
+    palette.scoreStart = extra.scoreStart;
+    palette.scoreEnd = extra.scoreEnd;
+    palette.page = extra.page;
+    palette.panel = extra.panel;
+    palette.sidebar = extra.sidebar;
+    const payload = { primary, accent, palette, ...extra };
+    try { localStorage.setItem(STORAGE_KEYS.CUSTOM_PALETTE, JSON.stringify(payload)); } catch (_) {}
+    applyPaletteObject(palette, 'custom');
+    if (extra.scoreStart) setThemeVar('--score-start', extra.scoreStart);
+    if (extra.scoreEnd) setThemeVar('--score-end', extra.scoreEnd);
+    if (extra.scoreStart && extra.scoreEnd) setThemeVar('--score-mid', blendHex(extra.scoreStart,extra.scoreEnd,.52));
+    if (extra.page) setThemeVar('--page-surface', extra.page);
+    if (extra.panel) setThemeVar('--panel-surface', extra.panel);
+    if (extra.sidebar) setThemeVar('--sidebar-surface', extra.sidebar);
+    if (extra.page) setThemeVar('--welcome-end', blendHex(extra.page, extra.scoreEnd || primary, .06));
+    showToast('Đã cập nhật màu nút, giao diện và khung Overall.', 'success');
+  }
+  function applyCustomThemeFromInputs() {
+    const val = (id, fallback) => document.getElementById(id)?.value || fallback;
+    saveAndApplyCustomPalette(
+      val('custom-theme-primary','#2a8274'), val('custom-theme-accent','#c28a61'),
+      { scoreStart:val('custom-theme-score-a','#155e53'), scoreEnd:val('custom-theme-score-b','#388779'),
+        page:val('custom-theme-page','#f5f4ee'), panel:val('custom-theme-panel','#fffefa'), sidebar:val('custom-theme-sidebar','#fbfaf5') }
+    );
+  }
+  function autoMixTheme() {
+    const sets = [
+      ['#176b67','#e3a66b','#123f3b','#338c7d','#f2f6f0','#fffefa','#f8faf5'],
+      ['#365c9a','#d18b75','#203d70','#5685c5','#f0f4fa','#ffffff','#f5f7fb'],
+      ['#7254a3','#d58aab','#4b3478','#9473c4','#f5f1fa','#fffefe','#f8f5fb'],
+      ['#277a5b','#c59a48','#174a38','#43966d','#f1f6ef','#fffefa','#f4f8f2'],
+      ['#176b83','#e09a54','#10465a','#348da5','#eef6f7','#ffffff','#f3f8f8'],
+      ['#a34f68','#547c91','#653045','#bb7187','#faf1f3','#fffefe','#fbf6f7'],
+      ['#526b8d','#b68b56','#344962','#7c98b7','#f1f3f6','#fffefa','#f5f6f8']
+    ];
+    let previous = -1;
+    try { previous = Number(localStorage.getItem('studydesk_auto_palette_index') || -1); } catch (_) {}
+    let index = Math.floor(Math.random()*sets.length);
+    if (index === previous) index = (index+1)%sets.length;
+    try { localStorage.setItem('studydesk_auto_palette_index',String(index)); } catch (_) {}
+    const [primary,accent,scoreA,scoreB,page,panel,sidebar] = sets[index];
+    const mapping = [['custom-theme-primary',primary],['custom-theme-accent',accent],['custom-theme-score-a',scoreA],['custom-theme-score-b',scoreB],['custom-theme-page',page],['custom-theme-panel',panel],['custom-theme-sidebar',sidebar]];
+    mapping.forEach(([id,v]) => { const el=document.getElementById(id); if(el) el.value=v; });
+    saveAndApplyCustomPalette(primary,accent,{scoreStart:scoreA,scoreEnd:scoreB,page,panel,sidebar});
+    showToast('Đã tự phối một bảng màu hoàn chỉnh cho StudyDesk.', 'success');
+  }
+  window.applyPaletteObject = applyPaletteObject;
+  window.applyCustomThemeFromInputs = applyCustomThemeFromInputs;
+  window.saveAndApplyCustomPalette = saveAndApplyCustomPalette;
+  window.autoMixTheme = autoMixTheme;
+  window.restoreAdvancedThemeExtras = restoreAdvancedThemeExtras;
+
+  // --- Timed IELTS Speaking session. Mic is acquired from the initiating click. ---
+  const overlay = document.getElementById('sp-flow-overlay');
+  const flow = {
+    active:false, mode:'practice', part:1, questions:[], questionIndex:0,
+    stream:null, recorder:null, chunks:[], timerId:null, phase:'idle',
+    secondsLeft:0, answers:{1:[],2:[],3:[]}, fullSet:null, busy:false,
+    resultHtml:'', resultParts:[], currentQuestion:'', tts:null, questionPlayed:false
+  };
+  const esc = (value) => (typeof escapeHtml === 'function' ? escapeHtml(value) : String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+  function clearFlowTimer() { if (flow.timerId) clearInterval(flow.timerId); flow.timerId=null; }
+  function timeLabel(sec) { const n=Math.max(0,Math.ceil(sec)); return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`; }
+  function flowQuestionsForPractice(part) {
+    const pool = (SPEAKING_QUESTION_BANK[part] || []).slice();
+    for (let i=pool.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+    return part===2 ? [pool[0] || 'Describe a skill you would like to learn.'] : pool.slice(0,5);
+  }
+  function flowSetQuestions(part) {
+    if (flow.mode === 'mock' && flow.fullSet) {
+      if (part===1) return flow.fullSet.part1.slice();
+      if (part===2) return [flow.fullSet.part2];
+      return flow.fullSet.part3.slice();
+    }
+    return flowQuestionsForPractice(part);
+  }
+  function flowPartName(part) { return part===1?'Part 1 · Interview':part===2?'Part 2 · Long turn':'Part 3 · Discussion'; }
+  function flowAdvice(part) {
+    if (part===1) return 'Trả lời trực tiếp trong 2–4 câu. Thêm một lý do hoặc chi tiết cụ thể, tránh chỉ trả lời Yes/No.';
+    if (part===2) return 'Trong 1 phút chuẩn bị, ghi từ khóa về thời gian, địa điểm, người liên quan và cảm nhận. Khi nói, phát triển ý theo trình tự.';
+    return 'Nêu quan điểm rõ ràng, giải thích nguyên nhân, rồi đưa ví dụ hoặc so sánh. Tránh lặp lại câu hỏi bằng cách diễn đạt khác.';
+  }
+  function flowShell() {
+    overlay.className = 'sp-flow-overlay';
+    overlay.innerHTML = `
+      <div class="sp-flow-shell">
+        <header class="sp-flow-header">
+          <div><p class="sp-flow-eyebrow">STUDYDESK IELTS · SPEAKING ${flow.mode==='mock'?'MOCK TEST':'PRACTICE'}</p><h2 id="sp-flow-title">IELTS Speaking</h2></div>
+          <div class="sp-flow-header-actions"><span id="sp-flow-mic-state" class="sp-flow-mic-state"><i class="fa-solid fa-microphone"></i> Microphone sẵn sàng</span><button type="button" class="sp-flow-exit" onclick="closeSpeakingFlow()">Thoát <i class="fa-solid fa-xmark"></i></button></div>
+        </header>
+        <main class="sp-flow-main">
+          <div class="sp-flow-progress-row"><span id="sp-flow-part-label">PART 1</span><span id="sp-flow-step-label">Question 1 / 4</span></div>
+          <div class="sp-flow-progress"><span id="sp-flow-progress-fill"></span></div>
+          <section class="sp-flow-question-card">
+            <div class="sp-flow-question-meta"><span id="sp-flow-phase-label">CÂU HỎI PHỎNG VẤN</span><span id="sp-flow-timer" class="sp-flow-timer">--:--</span></div>
+            <p id="sp-flow-question" class="sp-flow-question">Question goes here</p>
+            <div class="sp-flow-play-wrap" id="sp-flow-play-wrap">
+              <button type="button" id="sp-flow-play" class="sp-flow-play" onclick="playSpeakingFlowQuestion()"><i class="fa-solid fa-play"></i></button>
+              <span id="sp-flow-play-caption">Nhấn để nghe câu hỏi</span>
+            </div>
+            <div id="sp-flow-status" class="sp-flow-status">Bản ghi âm sẽ tự bắt đầu sau khi câu hỏi được đọc.</div>
+            <div id="sp-flow-response-tools" class="sp-flow-response-tools hidden"><span><i class="fa-solid fa-circle-dot"></i> Đang ghi âm câu trả lời</span><button type="button" onclick="finishSpeakingFlowAnswer(true)">Kết thúc câu sớm</button></div>
+          </section>
+          <section id="sp-flow-stage-card" class="sp-flow-stage-card hidden"><div class="sp-flow-stage-icon"><i class="fa-solid fa-hourglass-half"></i></div><p id="sp-flow-stage-title"></p><p id="sp-flow-stage-sub"></p><div id="sp-flow-stage-timer" class="sp-flow-stage-timer">00:00</div><div class="sp-flow-stage-track"><span id="sp-flow-stage-fill"></span></div></section>
+          <p id="sp-flow-practice-advice" class="sp-flow-advice">${esc(flowAdvice(flow.part))}</p>
+          <section id="sp-flow-results" class="sp-flow-results hidden"></section>
+        </main>
+        <footer class="sp-flow-footer"><span id="sp-flow-footer-note">Giữ nhịp trả lời tự nhiên. Hệ thống sẽ tự chuyển câu khi hết giờ.</span><span id="sp-flow-answer-count">0 câu đã ghi âm</span></footer>
+      </div>`;
+    overlay.classList.remove('hidden');
+  }
+  function flowSetText(id, value) { const el=document.getElementById(id); if(el) el.textContent=value; }
+  function flowRenderQuestion() {
+    clearFlowTimer();
+    flow.phase='await-play'; flow.questionPlayed=false;
+    const question = flow.questions[flow.questionIndex];
+    flow.currentQuestion = question;
+    flowSetText('sp-flow-title', flow.mode==='mock' ? 'Phòng thi Speaking' : 'Phòng luyện Speaking');
+    flowSetText('sp-flow-part-label', `PART ${flow.part} · ${flowPartName(flow.part).split('·')[1].trim().toUpperCase()}`);
+    flowSetText('sp-flow-step-label', `Question ${flow.questionIndex+1} / ${flow.questions.length}`);
+    flowSetText('sp-flow-phase-label', flow.part===2 ? 'CUE CARD · LONG TURN' : flow.part===1 ? 'PERSONAL INTERVIEW' : 'DISCUSSION QUESTION');
+    flowSetText('sp-flow-question', question);
+    flowSetText('sp-flow-timer','--:--');
+    flowSetText('sp-flow-status', flow.part===2 ? 'Nghe cue card. Sau đó có 10 giây đọc, 1 phút chuẩn bị và 2 phút trình bày.' : 'Nhấn nút Play ở giữa để nghe câu hỏi. Thời gian trả lời chỉ bắt đầu sau khi câu hỏi được đọc xong.');
+    flowSetText('sp-flow-play-caption','Nhấn để nghe câu hỏi');
+    const play=document.getElementById('sp-flow-play');
+    if(play){play.disabled=false;play.innerHTML='<i class="fa-solid fa-play"></i>';}
+    document.getElementById('sp-flow-play-wrap')?.classList.remove('hidden');
+    document.getElementById('sp-flow-stage-card')?.classList.add('hidden');
+    document.getElementById('sp-flow-response-tools')?.classList.add('hidden');
+    document.getElementById('sp-flow-results')?.classList.add('hidden');
+    const percent=((flow.questionIndex)/Math.max(1,flow.questions.length))*100;
+    const fill=document.getElementById('sp-flow-progress-fill'); if(fill) fill.style.width=`${percent}%`;
+    const count=Object.values(flow.answers).flat().filter(x=>x.blob?.size).length;
+    flowSetText('sp-flow-answer-count',`${count} câu đã ghi âm`);
+    const advice=document.getElementById('sp-flow-practice-advice');
+    if(advice) advice.textContent=flow.mode==='practice' ? flowAdvice(flow.part) : 'Bài thi đang chạy theo thời gian. Không có từ điển, gợi ý hoặc nút đổi câu hỏi.';
+    if(flow.mode==='mock' && advice) advice.classList.add('hidden');
+  }
+  function flowSpeak(text, done) {
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance==='undefined') { done(); return; }
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(String(text||''));
+      utterance.lang = speakingRuntime.voiceLang==='en-US'?'en-US':'en-GB';
+      utterance.rate = .94;
+      utterance.onend=done;
+      utterance.onerror=done;
+      flow.tts=utterance;
+      window.speechSynthesis.speak(utterance);
+    } catch (_) { done(); }
+  }
+  function playSpeakingFlowQuestion() {
+    if(!flow.active || flow.phase!=='await-play' || flow.questionPlayed) return;
+    flow.questionPlayed=true; flow.phase='reading';
+    const btn=document.getElementById('sp-flow-play');
+    if(btn){btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-volume-high"></i>';}
+    flowSetText('sp-flow-play-caption','Đang phát câu hỏi…');
+    flowSetText('sp-flow-status','Hãy lắng nghe câu hỏi. Đồng hồ trả lời sẽ bắt đầu ngay sau đó.');
+    flowSpeak(flow.currentQuestion, () => {
+      if(!flow.active || flow.phase!=='reading') return;
+      if(flow.part===2) flowStartPart2PreparationSequence();
+      else flowStartAnswer(flow.part===1?(flow.mode==='mock'?25:30):(flow.mode==='mock'?38:45));
+    });
+  }
+  function flowCaptureStart() {
+    if(!flow.stream) throw new Error('Chưa có quyền truy cập microphone.');
+    if(typeof MediaRecorder==='undefined') throw new Error('Trình duyệt không hỗ trợ MediaRecorder. Hãy dùng Chrome hoặc Edge mới nhất.');
+    const candidates=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm'];
+    const mime=candidates.find(t=>{try{return MediaRecorder.isTypeSupported(t);}catch(_){return false;}});
+    const opts={audioBitsPerSecond:64000}; if(mime) opts.mimeType=mime;
+    const rec=new MediaRecorder(flow.stream,opts);
+    flow.recorder=rec; flow.chunks=[]; flow.completedBlob=null;
+    rec.ondataavailable=e=>{if(e.data?.size)flow.chunks.push(e.data);};
+    rec.onerror=()=>{flowSetText('sp-flow-status','Có lỗi khi ghi âm. Hãy kiểm tra quyền microphone và thử lại.');};
+    rec.onstop=()=>{ flow.completedBlob=new Blob(flow.chunks,{type:rec.mimeType||'audio/webm'}); };
+    rec.start(500);
+    return rec;
+  }
+  function flowStartAnswer(seconds) {
+    if(!flow.active) return;
+    flow.phase='starting-answer';
+    const playWrap=document.getElementById('sp-flow-play-wrap'); if(playWrap) playWrap.classList.add('hidden');
+    flowSetText('sp-flow-phase-label','YOUR ANSWER · RECORDING');
+    flowSetText('sp-flow-status','Đang mở microphone…');
+    try {
+      flowCaptureStart();
+      flow.phase='answer';
+      document.getElementById('sp-flow-response-tools')?.classList.remove('hidden');
+      flowSetText('sp-flow-status','Microphone đang ghi âm. Câu tiếp theo sẽ tự xuất hiện khi hết giờ.');
+      flowSetText('sp-flow-mic-state','● Đang ghi âm');
+      flowStartCountdown(seconds,'THỜI GIAN TRẢ LỜI','Hãy nói tự nhiên, không cần nói quá nhanh.',()=>finishSpeakingFlowAnswer(false));
+    } catch(err) {
+      flow.phase='await-play';
+      flow.questionPlayed=false;
+      flowSetText('sp-flow-status',`Không thể bắt đầu ghi âm: ${err.message || 'Lỗi microphone'}. Hãy thoát và cấp quyền microphone cho trang.`);
+      flowSetText('sp-flow-mic-state','Microphone bị lỗi');
+      const playWrap=document.getElementById('sp-flow-play-wrap'); if(playWrap) playWrap.classList.remove('hidden');
+      const btn=document.getElementById('sp-flow-play'); if(btn){btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-rotate-right"></i>';}
+      flowSetText('sp-flow-play-caption','Thử lại câu hỏi');
+      showToast(`Không thể ghi âm: ${err.message}`, 'error');
+    }
+  }
+  function flowStartCountdown(seconds,title,sub,onDone) {
+    clearFlowTimer();
+    const card=document.getElementById('sp-flow-stage-card');
+    card?.classList.remove('hidden');
+    flowSetText('sp-flow-stage-title',title);
+    flowSetText('sp-flow-stage-sub',sub);
+    const total=Math.max(1,seconds), endAt=Date.now()+total*1000;
+    const tick=()=>{
+      const remain=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+      flow.secondsLeft=remain;
+      flowSetText('sp-flow-timer',timeLabel(remain));
+      flowSetText('sp-flow-stage-timer',timeLabel(remain));
+      const fill=document.getElementById('sp-flow-stage-fill'); if(fill) fill.style.width=`${((total-remain)/total)*100}%`;
+      if(remain<=0){clearFlowTimer();onDone?.();}
+    };
+    tick(); flow.timerId=setInterval(tick,200);
+  }
+  function flowStartPart2PreparationSequence() {
+    flow.phase='read-card';
+    document.getElementById('sp-flow-play-wrap')?.classList.add('hidden');
+    flowSetText('sp-flow-phase-label','CUE CARD · READ');
+    flowSetText('sp-flow-status','10 giây xem lại yêu cầu trước khi chuẩn bị.');
+    flowStartCountdown(10,'10 GIÂY · XEM CÂU HỎI','Đọc cue card và xác định các ý chính.',()=>{
+      if(!flow.active) return;
+      flow.phase='preparation';
+      flowSetText('sp-flow-phase-label','PREPARATION');
+      flowSetText('sp-flow-status','Bạn có 1 phút chuẩn bị. Chưa ghi âm ở giai đoạn này.');
+      flowStartCountdown(60,'01:00 · CHUẨN BỊ','Ghi nhanh từ khóa. Hãy sắp xếp ý theo trình tự rõ ràng.',()=>{
+        if(!flow.active) return;
+        flowSetText('sp-flow-phase-label','LONG TURN · YOUR ANSWER');
+        flowStartAnswer(120);
+      });
+    });
+  }
+  async function finishSpeakingFlowAnswer(early=false) {
+    if(!flow.active || flow.phase!=='answer' || flow.busy) return;
+    flow.busy=true; flow.phase='saving-answer'; clearFlowTimer();
+    flowSetText('sp-flow-timer','00:00');
+    flowSetText('sp-flow-status',early?'Đang lưu câu trả lời…':'Đã hết giờ. Đang lưu câu trả lời…');
+    document.getElementById('sp-flow-response-tools')?.classList.add('hidden');
+    const recorder=flow.recorder; flow.recorder=null;
+    let blob=null;
+    if(recorder && recorder.state!=='inactive') {
+      blob=await new Promise(resolve=>{
+        recorder.onstop=()=>{ flow.completedBlob=new Blob(flow.chunks,{type:recorder.mimeType||'audio/webm'}); resolve(flow.completedBlob); };
+        try{recorder.stop();}catch(_){resolve(null);}
+      });
+    } else {
+      blob=flow.completedBlob;
+    }
+    flow.answers[flow.part].push({question:flow.currentQuestion,blob:blob&&blob.size?blob:null});
+    flow.busy=false;
+    const count=Object.values(flow.answers).flat().filter(x=>x.blob?.size).length;
+    flowSetText('sp-flow-answer-count',`${count} câu đã ghi âm`);
+    if(flow.mode==='mock' && flow.part===1 && flow.questionIndex===flow.questions.length-1) {
+      flowStartRest(); return;
+    }
+    if(flow.questionIndex<flow.questions.length-1) {
+      flow.questionIndex++;
+      flowSetText('sp-flow-status','Đang chuyển sang câu tiếp theo…');
+      setTimeout(()=>{if(flow.active) flowRenderQuestion();},1100);
+    } else if(flow.mode==='mock' && flow.part===2) {
+      flowMoveToPart(3);
+    } else {
+      await flowGradeAndFinish();
+    }
+  }
+  function flowStartRest() {
+    flow.phase='rest';
+    document.getElementById('sp-flow-play-wrap')?.classList.add('hidden');
+    document.getElementById('sp-flow-response-tools')?.classList.add('hidden');
+    flowSetText('sp-flow-part-label','PART 1 COMPLETE');
+    flowSetText('sp-flow-step-label','Nghỉ giữa các phần');
+    flowSetText('sp-flow-phase-label','SHORT BREAK');
+    flowSetText('sp-flow-question','Part 1 đã hoàn thành. Bạn có 30 giây nghỉ trước khi chuyển sang Part 2.');
+    flowSetText('sp-flow-status','Hệ thống sẽ tự chuyển sang cue card khi hết thời gian nghỉ.');
+    flowStartCountdown(30,'00:30 · NGHỈ','Thả lỏng trong 30 giây. Part 2 sẽ tự bắt đầu.',()=>flowMoveToPart(2));
+  }
+  function flowMoveToPart(part) {
+    if(!flow.active) return;
+    flow.part=part; flow.questionIndex=0; speakingRuntime.part=part; state.speakingPart=part;
+    flow.questions=flowSetQuestions(part);
+    flowRenderQuestion();
+  }
+  async function flowGradePart(part) {
+    const answers=flow.answers[part]||[];
+    const audioParts=[];
+    let total=0;
+    for(let i=0;i<answers.length;i++){
+      const blob=answers[i].blob;
+      if(!blob?.size) continue;
+      let audio=blob;
+      try { audio=await normalizeAudioForGemini(blob); } catch(_) {}
+      if(total+audio.size>13*1024*1024) break;
+      const base64=await blobToBase64(audio);
+      if(base64){audioParts.push({base64,mimeType:audio.type||'audio/wav'});total+=audio.size;}
+    }
+    const questionText=answers.map((a,i)=>`${i+1}. ${a.question}`).join('\n');
+    const prompt=[
+      `You are an IELTS Speaking examiner. Assess the candidate's complete IELTS Speaking Part ${part}. This is an AI practice estimate, not an official IELTS result.`,
+      `Questions in order:\n${questionText||'(No question text available)'}`,
+      `There are ${audioParts.length} audio answer segment(s), attached in the same order as the questions where a recording exists. Evaluate only the candidate's responses, not the examiner's question audio.`,
+      'Assess four equally weighted public IELTS Speaking criteria: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation. Give a realistic band from 0 to 9 in 0.5 increments for each criterion, then calculate a Part estimate rounded to the nearest 0.5.',
+      'Provide a separate, detailed Vietnamese review for this part: what worked, specific weaknesses supported by the audio, the most important language or pronunciation corrections, and 3 concrete next steps. Mention whether the response was developed enough for the available time.',
+      'If no audio is attached, clearly say that no reliable speaking score can be given. Never invent a transcript or pronunciation mistake. Do not use Markdown bold markers (**).'
+    ].join('\n\n');
+    if(!audioParts.length) throw new Error(`Part ${part} không có audio được lưu. Hãy kiểm tra microphone rồi thi lại phần này.`);
+    const result=await callGeminiWithFallback(prompt,audioParts,{maxOutputTokens:1900,temperature:.15,timeoutMs:85000});
+    return result.text;
+  }
+  async function flowGradeAndFinish() {
+    flow.phase='grading'; clearFlowTimer(); flow.busy=true;
+    document.getElementById('sp-flow-play-wrap')?.classList.add('hidden');
+    document.getElementById('sp-flow-stage-card')?.classList.add('hidden');
+    document.getElementById('sp-flow-results')?.classList.remove('hidden');
+    const results=document.getElementById('sp-flow-results');
+    const parts=flow.mode==='mock'?[1,2,3]:[flow.part];
+    results.innerHTML='<div class="sp-flow-grading"><i class="fa-solid fa-spinner fa-spin"></i><h3>AI đang chấm Speaking</h3><p>Đang nghe bản ghi và đánh giá theo bốn tiêu chí IELTS.</p></div>';
+    flowSetText('sp-flow-phase-label','AI EXAMINER');
+    flowSetText('sp-flow-timer','AI');
+    const collected=[];
+    for(const part of parts){
+      results.innerHTML=`<div class="sp-flow-grading"><i class="fa-solid fa-spinner fa-spin"></i><h3>Đang chấm Part ${part} / ${parts.length===3?3:1}</h3><p>AI đang phân tích Fluency, Lexical Resource, Grammar và Pronunciation.</p></div>`;
+      try {
+        const feedback=await flowGradePart(part);
+        collected.push({part,feedback,answerCount:(flow.answers[part]||[]).length});
+      } catch(err) {
+        collected.push({part,feedback:`Không thể chấm Part ${part}: ${err.message}`,answerCount:(flow.answers[part]||[]).length});
+      }
+    }
+    flow.resultParts=collected;
+    if(flow.mode==='mock') {
+      mockExamRuntime.speakingActive=false;
+      mockExamRuntime.speakingResults=collected.map(r=>({part:r.part,feedback:r.feedback,answerCount:r.answerCount}));
+      const summary=document.getElementById('mock-speaking-summary');
+      if(summary) {
+        summary.classList.remove('hidden');
+        summary.innerHTML=`<h3 class="text-sm font-extrabold">Kết quả Speaking tổng quát</h3>${collected.map(r=>`<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 space-y-1"><p class="text-xs font-extrabold text-brand-600">Part ${r.part} · ${r.answerCount} câu đã ghi</p><div class="text-xs">${formatAIResponse(r.feedback||'Không có nhận xét.')}</div></div>`).join('')}`;
+      }
+    }
+    results.innerHTML=`<div class="sp-flow-result-heading"><span class="sp-flow-result-kicker">${flow.mode==='mock'?'MOCK TEST COMPLETE':'PRACTICE COMPLETE'}</span><h3>${flow.mode==='mock'?'Kết quả IELTS Speaking · 3 Parts':'Nhận xét Speaking · Part '+flow.part}</h3><p>Nhận xét được tách riêng theo từng phần để bạn biết chính xác phần nào cần cải thiện.</p></div>${collected.map(r=>`<article class="sp-flow-result-card"><div class="sp-flow-result-card-head"><h4>Part ${r.part}</h4><span>${r.answerCount} câu đã ghi</span></div><div class="sp-flow-result-body">${formatAIResponse(r.feedback||'Không có nhận xét.')}</div></article>`).join('')}<div class="sp-flow-result-actions"><button type="button" onclick="closeSpeakingFlow()">Hoàn tất</button><button type="button" class="secondary" onclick="restartSpeakingFlow()">Luyện / thi lại</button></div>`;
+    flowSetText('sp-flow-footer-note','Đã hoàn tất phần đánh giá. Bạn có thể xem lại nhận xét từng Part.');
+    flowSetText('sp-flow-answer-count',`${Object.values(flow.answers).flat().filter(x=>x.blob?.size).length} bản ghi âm`);
+    flow.phase='results'; flow.busy=false;
+  }
+  async function startSpeakingFlow(mode,part) {
+    if(flow.active) closeSpeakingFlow(true);
+    flow.active=true; flow.mode=mode; flow.part=part||1; flow.questionIndex=0;
+    flow.questions=flowSetQuestions(flow.part); flow.answers={1:[],2:[],3:[]}; flow.resultParts=[]; flow.busy=false;
+    flowShell();
+    flowSetText('sp-flow-status','Đang yêu cầu quyền microphone từ trình duyệt…');
+    flowSetText('sp-flow-mic-state','Đang kết nối microphone');
+    try {
+      if(!window.isSecureContext) throw new Error('Trang chưa chạy trong ngữ cảnh an toàn. Hãy mở bản GitHub Pages bằng HTTPS hoặc localhost, không mở file HTML trực tiếp.');
+      if(!navigator.mediaDevices?.getUserMedia) throw new Error('Trình duyệt không cung cấp getUserMedia. Hãy dùng Chrome/Edge mới và mở trang bằng HTTPS.');
+      if(typeof MediaRecorder==='undefined') throw new Error('Trình duyệt không hỗ trợ MediaRecorder. Hãy cập nhật Chrome hoặc Edge.');
+      flow.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+      if(!flow.active) {flow.stream.getTracks().forEach(t=>t.stop());return;}
+      flowSetText('sp-flow-mic-state','● Microphone đã kết nối');
+      flowRenderQuestion();
+    } catch(err) {
+      flow.phase='mic-error';
+      const isDenied=err?.name==='NotAllowedError'||err?.name==='PermissionDeniedError';
+      const isMissing=err?.name==='NotFoundError'||err?.name==='DevicesNotFoundError';
+      const reason=isDenied?'Trình duyệt đang chặn quyền microphone. Hãy bấm biểu tượng ổ khóa cạnh URL → Microphone → Allow, sau đó tải lại trang.':isMissing?'Không tìm thấy microphone. Hãy kết nối mic hoặc bật microphone tích hợp.':err.message;
+      overlay.innerHTML=`<div class="sp-flow-shell sp-flow-error"><div class="sp-flow-error-icon"><i class="fa-solid fa-microphone-slash"></i></div><h2>Không thể khởi động microphone</h2><p>${esc(reason)}</p><p class="sp-flow-error-note">Ghi âm cần HTTPS/localhost, quyền microphone được cho phép và Chrome/Edge hỗ trợ MediaRecorder.</p><div><button type="button" onclick="retrySpeakingFlowMic()">Thử kết nối lại</button><button type="button" class="secondary" onclick="closeSpeakingFlow()">Đóng</button></div></div>`;
+      showToast(`Microphone: ${reason}`,'error');
+    }
+  }
+  async function retrySpeakingFlowMic() {
+    if(!flow.active) return;
+    try {
+      flow.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+      flowSetText('sp-flow-mic-state','● Microphone đã kết nối');
+      flowRenderQuestion();
+    } catch(err) { showToast(`Không thể kết nối microphone: ${err.message}`,'error'); }
+  }
+  function startMockSpeakingExam() {
+    document.body.classList.remove('writing-focus-mode');
+    mockExamRuntime.speakingActive=true; mockExamRuntime.speakingPart=1; mockExamRuntime.speakingResults=[];
+    const fullSet=pickRandomElement(SPEAKING_FULL_TEST_SETS);
+    flow.fullSet=fullSet;
+    mockExamRuntime.speakingQuestions={1:fullSet.part1,2:fullSet.part2,3:fullSet.part3};
+    mockExamRuntime.speakingTopic=fullSet.topic;
+    document.getElementById('mock-speaking-summary')?.classList.add('hidden');
+    navigateTo('speaking-1');
+    setSpeakingFocusMode('test');
+    startSpeakingFlow('mock',1);
+  }
+  function startSpeakingSession() { startSpeakingFlow('practice',speakingRuntime.part||1); }
+  function finishSpeakingFlowAnswerPublic(early) { return finishSpeakingFlowAnswer(Boolean(early)); }
+  function closeSpeakingFlow(silent=false) {
+    if(!flow.active && !overlay?.classList.contains('hidden')) return;
+    clearFlowTimer();
+    try{window.speechSynthesis?.cancel();}catch(_){}
+    try{if(flow.recorder && flow.recorder.state!=='inactive')flow.recorder.stop();}catch(_){}
+    flow.stream?.getTracks().forEach(t=>t.stop()); flow.stream=null; flow.recorder=null;
+    flow.active=false; flow.phase='closed'; flow.busy=false;
+    if(overlay){overlay.classList.add('hidden');overlay.innerHTML='';}
+    if(mockExamRuntime.speakingActive || flow.mode==='mock') {
+      mockExamRuntime.speakingActive=false;
+      document.body.classList.remove('speaking-focus-mode','speaking-test-mode','speaking-practice-mode');
+      document.getElementById('mock-speaking-banner')?.classList.add('hidden');
+      if(!silent) navigateTo('mock-exam');
+    } else {
+      document.body.classList.remove('speaking-focus-mode','speaking-test-mode','speaking-practice-mode');
+      const start=document.getElementById('sp-start-screen'); const active=document.getElementById('sp-active-room');
+      start?.classList.remove('hidden'); active?.classList.add('hidden');
+    }
+  }
+  function restartSpeakingFlow() {
+    const mode=flow.mode, part=flow.mode==='mock'?1:flow.part;
+    closeSpeakingFlow(true);
+    if(mode==='mock') startMockSpeakingExam(); else startSpeakingFlow('practice',part);
+  }
+  function exitMockSpeakingExam() { closeSpeakingFlow(); }
+  function exitSpeakingFocusMode() { if(flow.active){closeSpeakingFlow();return;} document.body.classList.remove('speaking-focus-mode','speaking-test-mode','speaking-practice-mode');navigateTo('dashboard'); }
+  window.playSpeakingFlowQuestion=playSpeakingFlowQuestion;
+  window.finishSpeakingFlowAnswer=finishSpeakingFlowAnswerPublic;
+  window.closeSpeakingFlow=closeSpeakingFlow;
+  window.retrySpeakingFlowMic=retrySpeakingFlowMic;
+  window.restartSpeakingFlow=restartSpeakingFlow;
+  window.startMockSpeakingExam=startMockSpeakingExam;
+  window.startSpeakingSession=startSpeakingSession;
+  window.exitMockSpeakingExam=exitMockSpeakingExam;
+  window.exitSpeakingFocusMode=exitSpeakingFocusMode;
+
+  // Stop the active microphone promptly if the tab is closed or refreshed.
+  window.addEventListener('pagehide',()=>{
+    clearFlowTimer();
+    try{if(flow.recorder&&flow.recorder.state!=='inactive')flow.recorder.stop();}catch(_){}
+    flow.stream?.getTracks().forEach(t=>t.stop());
+  });
+})();
+</script>
+
+<style id="studydesk-speaking-flow-styles">
+  #sp-flow-overlay{position:fixed;inset:0;z-index:10000;background:radial-gradient(circle at 15% 0%,rgba(42,130,116,.10),transparent 34%),#f5f4ee;overflow:auto;padding:clamp(10px,2.4vw,28px);}
+  #sp-flow-overlay.hidden{display:none!important;}
+  .sp-flow-shell{min-height:calc(100dvh - 2*clamp(10px,2.4vw,28px));max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:18px;color:#233b35;}
+  .sp-flow-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 2px;border-bottom:1px solid #dfe5dc;}
+  .sp-flow-eyebrow,.sp-flow-result-kicker{font-size:9px;font-weight:900;letter-spacing:.18em;color:#7c9185;}
+  .sp-flow-header h2{margin:4px 0 0;font:400 clamp(24px,3vw,34px)/1.1 'DM Serif Display',Georgia,serif;color:#21463c;}
+  .sp-flow-header-actions{display:flex;align-items:center;gap:12px;}
+  .sp-flow-mic-state{font-size:10px;font-weight:800;color:#28735f;white-space:nowrap;}
+  .sp-flow-exit{padding:9px 12px;border:1px solid #d9e3dc;border-radius:10px;background:#fffefa;color:#52685c;font-size:10px;font-weight:900;}
+  .sp-flow-main{width:100%;max-width:900px;margin:auto;display:flex;flex-direction:column;gap:14px;}
+  .sp-flow-progress-row{display:flex;justify-content:space-between;gap:10px;color:#789087;font-size:10px;font-weight:900;letter-spacing:.08em;}
+  .sp-flow-progress{height:5px;border-radius:99px;background:#e2e8df;overflow:hidden;}
+  .sp-flow-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-600),var(--accent-500));border-radius:99px;transition:width .25s ease;}
+  .sp-flow-question-card{min-height:430px;padding:clamp(22px,5vw,56px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fffefa;border:1px solid #e5e6dc;border-radius:28px;box-shadow:0 18px 50px rgba(38,62,49,.07);}
+  .sp-flow-question-meta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#8b9a90;font-size:9px;font-weight:900;letter-spacing:.15em;}
+  .sp-flow-timer{font:800 18px/1 'JetBrains Mono',monospace;color:#b45b4b;letter-spacing:0;}
+  .sp-flow-question{max-width:760px;margin:34px auto 24px;color:#203e35;font:400 clamp(23px,3.5vw,35px)/1.45 'DM Serif Display',Georgia,serif;}
+  .sp-flow-play-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .sp-flow-play{width:74px;height:74px;display:grid;place-items:center;border:0;border-radius:50%;background:linear-gradient(135deg,var(--grad-start),var(--grad-end));color:white;font-size:22px;box-shadow:0 12px 26px color-mix(in srgb,var(--brand-600) 25%,transparent);cursor:pointer;transition:transform .18s ease,filter .18s ease;}
+  .sp-flow-play:hover{transform:translateY(-2px);filter:brightness(1.05);}
+  .sp-flow-play:disabled{opacity:.65;cursor:default;transform:none;}
+  #sp-flow-play-caption{font-size:10px;font-weight:800;color:#71877b;}
+  .sp-flow-status{margin-top:18px;color:#87978e;font-size:10px;line-height:1.6;}
+  .sp-flow-response-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:15px;color:#b04b4b;font-size:10px;font-weight:900;}
+  .sp-flow-response-tools button{padding:8px 12px;background:#fbefeb;border:1px solid #efd3ca;border-radius:9px;color:#a14d3f;font-size:10px;font-weight:900;}
+  .sp-flow-stage-card{padding:22px 26px;text-align:center;background:#fdfbf4;border:1px solid #e8e2d4;border-radius:18px;}
+  .sp-flow-stage-icon{color:var(--brand-600);font-size:18px;}
+  .sp-flow-stage-card p{margin:7px 0;color:#7b8a80;font-size:10px;}
+  #sp-flow-stage-title{color:#294b3f;font-size:12px;font-weight:900;letter-spacing:.09em;}
+  .sp-flow-stage-timer{margin:10px 0;color:#264e41;font:800 36px/1 'JetBrains Mono',monospace;}
+  .sp-flow-stage-track{height:6px;overflow:hidden;border-radius:99px;background:#e8e7dc;}
+  .sp-flow-stage-track span{display:block;height:100%;width:0;background:var(--brand-600);transition:width .2s linear;}
+  .sp-flow-advice{max-width:850px;margin:0 auto;padding:13px 16px;border-left:3px solid var(--accent-500);border-radius:0 10px 10px 0;background:#f2f3eb;color:#66786d;font-size:10px;line-height:1.7;}
+  .sp-flow-footer{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding:12px 2px;border-top:1px solid #dfe5dc;color:#8a988e;font-size:9px;}
+  .sp-flow-grading{text-align:center;padding:44px 16px;color:#6e8277;}
+  .sp-flow-grading i{font-size:25px;color:var(--brand-600);}
+  .sp-flow-grading h3{margin:12px 0 5px;color:#294b3f;font:400 25px 'DM Serif Display',Georgia,serif;}
+  .sp-flow-grading p{font-size:11px;}
+  .sp-flow-result-heading{padding:12px 2px 18px;}
+  .sp-flow-result-heading h3{margin:7px 0;color:#23463b;font:400 clamp(26px,3vw,36px)/1.2 'DM Serif Display',Georgia,serif;}
+  .sp-flow-result-heading p{margin:0;color:#7f8e84;font-size:11px;line-height:1.65;}
+  .sp-flow-result-card{margin:13px 0;padding:20px 22px;background:#fffefa;border:1px solid #e1e7de;border-radius:17px;box-shadow:0 8px 24px rgba(33,57,48,.04);}
+  .sp-flow-result-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #e9ece5;}
+  .sp-flow-result-card-head h4{margin:0;color:#236b5d;font-size:14px;font-weight:900;}
+  .sp-flow-result-card-head span{color:#8b998f;font-size:9px;}
+  .sp-flow-result-body{padding-top:12px;color:#465c50;font-size:11px;line-height:1.8;}
+  .sp-flow-result-body h1,.sp-flow-result-body h2,.sp-flow-result-body h3{color:#285748;font-size:13px;font-weight:900;margin:12px 0 6px;}
+  .sp-flow-result-actions{display:flex;justify-content:center;gap:10px;padding:15px;}
+  .sp-flow-result-actions button,.sp-flow-error button{padding:11px 18px;border-radius:10px;background:linear-gradient(130deg,var(--grad-start),var(--grad-end));color:#fff;font-size:10px;font-weight:900;}
+  .sp-flow-result-actions button.secondary,.sp-flow-error button.secondary{background:#fffefa;border:1px solid #dbe4dc;color:#52685c;}
+  .sp-flow-error{align-items:center;justify-content:center;text-align:center;max-width:760px;}
+  .sp-flow-error-icon{width:72px;height:72px;display:grid;place-items:center;border-radius:22px;background:#fff0ed;color:#bd594a;font-size:25px;}
+  .sp-flow-error h2{margin:20px 0 8px;color:#294b3f;font:400 30px 'DM Serif Display',Georgia,serif;}
+  .sp-flow-error p{max-width:600px;color:#687c70;font-size:12px;line-height:1.8;}
+  .sp-flow-error-note{font-size:10px!important;color:#929d94!important;}
+  .sp-flow-error>div:last-child{display:flex;gap:9px;margin-top:14px;}
+  html.dark #sp-flow-overlay{background:radial-gradient(circle at 15% 0%,rgba(42,130,116,.13),transparent 34%),#111d19;}
+  html.dark .sp-flow-header{border-color:#2a4035;} html.dark .sp-flow-header h2,html.dark .sp-flow-question,html.dark .sp-flow-stage-timer,html.dark .sp-flow-result-heading h3{color:#e0eee5;}
+  html.dark .sp-flow-question-card,html.dark .sp-flow-result-card{background:#1a2b23;border-color:#30463a;}
+  html.dark .sp-flow-stage-card,html.dark .sp-flow-advice{background:#203329;border-color:#354a3d;color:#c1d0c5;}
+  html.dark .sp-flow-stage-card p,html.dark .sp-flow-status,html.dark .sp-flow-footer,html.dark .sp-flow-progress-row{color:#a9b9ad;}
+  html.dark .sp-flow-question-meta,html.dark .sp-flow-result-body{color:#bfcec3;}
+  html.dark .sp-flow-exit{background:#1c3028;border-color:#385044;color:#d1e0d5;}
+  @media(max-width:650px){#sp-flow-overlay{padding:8px}.sp-flow-shell{min-height:calc(100dvh - 16px);gap:10px}.sp-flow-header{align-items:flex-start}.sp-flow-header-actions{flex-direction:column;align-items:flex-end;gap:5px}.sp-flow-mic-state{font-size:8px}.sp-flow-question-card{min-height:380px;padding:20px 15px;border-radius:20px}.sp-flow-question{margin:26px auto 20px;font-size:25px}.sp-flow-footer{flex-direction:column;gap:5px}.sp-flow-result-card{padding:15px}.sp-flow-result-actions{flex-direction:column}.sp-flow-result-actions button{width:100%}}
+</style>
 
 </body>
 </html>
