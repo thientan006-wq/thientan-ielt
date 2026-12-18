@@ -1382,7 +1382,7 @@
   <div id="send-account-modal" class="fixed inset-0 z-[95] bg-slate-900/70 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-base sm:text-lg">Gửi Bài Viết &amp; Hình Vào Hộp Thư</h3>
+        <h3 id="send-account-title" class="font-extrabold text-base sm:text-lg">Gửi Writing vào Hộp Thư</h3>
         <button type="button" onclick="closeModal('send-account-modal')" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
       <div class="space-y-3 text-xs">
@@ -1399,11 +1399,24 @@
           <textarea id="send-preview-essay" rows="5" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"></textarea>
         </div>
         <p id="send-visual-summary" class="text-[11px] font-bold text-brand-600"></p>
+        <div id="send-audio-summary" class="hidden rounded-xl border border-violet-200 bg-violet-50 dark:bg-violet-950/20 dark:border-violet-800 p-3 text-xs text-violet-800 dark:text-violet-200" aria-live="polite"></div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal('send-account-modal')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">Hủy</button>
         <button type="button" onclick="submitDirectInboxMessage()" class="px-5 py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-extrabold cursor-pointer">Gửi ngay</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RETURN WRITING CORRECTIONS TO THE AUTHOR -->
+  <div id="inbox-revision-modal" class="fixed inset-0 z-[97] bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3"><div><h3 class="font-extrabold text-base">Sửa bài và gửi lại cho người viết</h3><p class="text-xs text-slate-500 mt-1">Bạn có thể sửa trực tiếp nội dung. Từ bị bỏ sẽ hiện màu đỏ, nội dung thêm/sửa sẽ hiện màu xanh.</p></div><button type="button" onclick="closeModal('inbox-revision-modal')" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800"><i class="fa-solid fa-xmark"></i></button></div>
+      <label class="block text-xs font-extrabold" for="inbox-revision-text">Bản đã chỉnh sửa</label>
+      <textarea id="inbox-revision-text" rows="14" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed"></textarea>
+      <label class="block text-xs font-extrabold" for="inbox-revision-note">Ghi chú cho người viết</label>
+      <textarea id="inbox-revision-note" rows="3" placeholder="Ví dụ: Chú ý chia thì ở đoạn 2 và tránh lặp từ..." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+      <div class="flex justify-end gap-2"><button type="button" onclick="closeModal('inbox-revision-modal')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Hủy</button><button type="button" onclick="submitInboxRevision()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold"><i class="fa-solid fa-paper-plane mr-1"></i> Gửi bản sửa lại</button></div>
     </div>
   </div>
 
@@ -1995,12 +2008,17 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <button type="button" id="btn-save-writing-draft" onclick="saveWritingDraft(true)" class="px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-[11px] font-extrabold cursor-pointer"><i class="fa-solid fa-floppy-disk mr-1"></i> Lưu bản nháp</button>
+              <button type="button" id="btn-restore-writing-draft" onclick="restoreWritingDraft(true)" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/30 text-sky-800 dark:text-sky-200 text-[11px] font-extrabold cursor-pointer"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Mở bản nháp</button>
+              <span id="w-draft-status" class="text-[10px] text-slate-400" aria-live="polite">Tự lưu khi bạn đang viết</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <button type="button" id="btn-submit-grade" onclick="gradeWritingIDP()" class="py-2.5 px-3 rounded-xl brand-gradient-bg text-white text-xs font-extrabold cursor-pointer">
                 <i class="fa-solid fa-award mr-1"></i> Chấm Điểm IDP
               </button>
               <button type="button" onclick="saveAndPublishPrompt()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
-                <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Lưu &amp; Lên Cộng Đồng
+                <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Đăng lên Cộng Đồng
               </button>
               <button type="button" onclick="openSendToAccountModal()" class="py-2.5 px-3 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-extrabold cursor-pointer">
                 <i class="fa-solid fa-paper-plane mr-1"></i> Gửi Tài Khoản
@@ -2320,7 +2338,7 @@
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 class="text-lg sm:text-xl font-black">Hộp Thư Bài Gửi &amp; Đánh Giá</h1>
-          <p class="text-xs text-slate-400">Xem đầy đủ hình ảnh, sơ đồ, bài viết được gửi tới tài khoản và chấm đánh giá.</p>
+          <p class="text-xs text-slate-400">Nhận bài Writing, bản sửa được highlight và audio Speaking từ tài khoản khác.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="inbox-tab-received" onclick="setInboxFilter('received')" class="px-3.5 py-1.5 rounded-xl bg-fuchsia-600 text-white text-xs font-extrabold cursor-pointer">
@@ -2367,7 +2385,9 @@
     <!-- ===================================================================== -->
     <section id="view-vocab" class="page-view hidden space-y-5">
       <div class="vocab-library-hero">
-        <div><span class="section-kicker">IELTS TOPICAL VOCABULARY</span><h1>Sổ tay từ vựng theo chủ đề</h1><p>Tra từ, học collocation và xem cách dùng trong câu. Chọn chủ đề hoặc tìm trực tiếp bằng tiếng Anh và tiếng Việt.</p></div>
+        <div><span class="section-kicker">IELTS TOPICAL VOCABULARY</span><h1>Sổ tay từ vựng theo chủ đề</h1><p>Tra từ, học collocation và xem cách dùng trong câu. Chọn chủ đề hoặc tìm trực tiếp bằng tiếng Anh và tiếng Việt.</p>
+          <button type="button" onclick="document.getElementById('vocab-personal-notebook')?.scrollIntoView({behavior:'smooth',block:'start'})" class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 text-white text-[11px] font-extrabold shadow-sm hover:bg-emerald-800"><i class="fa-solid fa-bookmark"></i> Mở sổ tay từ đã lưu <span id="vocab-hero-saved-count" class="rounded-full bg-white/20 px-2 py-0.5">0</span></button>
+        </div>
         <div class="vocab-library-count"><strong id="vocab-bank-total">96</strong><span>từ và cụm từ học thuật</span></div>
       </div>
       <div class="vocab-library-tools">
@@ -2380,7 +2400,7 @@
       <div class="vocab-bank-heading"><div><span class="section-kicker">VOCABULARY BANK</span><h2>Từ vựng và collocations</h2></div><span id="vocab-bank-result-count">96 mục</span></div>
       <div id="vocab-bank-grid" class="vocab-bank-grid"></div>
 
-      <div class="vocab-saved-section">
+      <div id="vocab-personal-notebook" class="vocab-saved-section scroll-mt-6">
         <div class="vocab-bank-heading"><div><span class="section-kicker">PERSONAL NOTEBOOK</span><h2>Từ vựng của tôi</h2><p>Từ bạn tự thêm hoặc lưu từ ngân hàng phía trên.</p></div><span id="vocab-personal-count">0 mục</span></div>
         <div class="vocab-manual-add">
           <input id="vocab-word-input" type="text" placeholder="Từ / cụm từ tiếng Anh..." class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold" />
@@ -3831,6 +3851,8 @@
       if (navComm) navComm.textContent = String(commCount);
       if (navSaved) navSaved.textContent = String(savedCount);
       if (navVocab) navVocab.textContent = String(vocabCount);
+      const vocabHeroCount = document.getElementById('vocab-hero-saved-count');
+      if (vocabHeroCount) vocabHeroCount.textContent = String(vocabCount);
       if (navInbox) navInbox.textContent = String(receivedList.length);
 
       const recCnt = document.getElementById('inbox-received-count');
@@ -6405,6 +6427,10 @@
     // DIRECT INBOX ("HỘP THƯ") SENDING, VIEWING & RATING (1-5 STARS + NOTE)
     // -----------------------------------------------------------------------
     function openSendToAccountModal() {
+      const sendModal = document.getElementById('send-account-modal');
+      if (sendModal) sendModal.dataset.sendMode = 'writing';
+      const sendTitle = document.getElementById('send-account-title'); if (sendTitle) sendTitle.textContent = 'Gửi Writing vào Hộp Thư';
+      document.getElementById('send-audio-summary')?.classList.add('hidden');
       if (!state.user?.id) {
         showToast('Vui lòng đăng nhập tài khoản trước khi gửi bài cho người khác!', 'error');
         openAuthModal('login');
@@ -6427,62 +6453,169 @@
       openModal('send-account-modal');
     }
 
-    async function submitDirectInboxMessage() {
+    function openSendSpeakingFlowModal() {
       if (!state.user?.id) {
-        showToast('Vui lòng đăng nhập tài khoản trước khi gửi!', 'error');
+        showToast('Vui lòng đăng nhập trước khi gửi audio Speaking!', 'error');
+        openAuthModal('login');
         return;
       }
+      const share = window.__studyDeskSpeakingShare;
+      if (!share) { showToast('Chưa có phiên Speaking hoàn tất để gửi.', 'error'); return; }
+      const modal = document.getElementById('send-account-modal');
+      if (modal) modal.dataset.sendMode = 'speaking';
+      const sendTitle = document.getElementById('send-account-title'); if (sendTitle) sendTitle.textContent = 'Gửi audio Speaking vào Hộp Thư';
+      const answers = [1,2,3].flatMap(part => (share.answers?.[part] || []).map(a => ({...a, part})));
+      const recorded = answers.filter(a => a.blob && a.blob.size);
+      document.getElementById('send-recipient-input').value = '';
+      document.getElementById('send-preview-prompt').value = answers.map((a,i) => `Part ${a.part} · Câu ${i+1}: ${a.question}`).join('\n') || 'IELTS Speaking recording';
+      document.getElementById('send-preview-essay').value = (share.results || []).map(r => `PART ${r.part}\n${r.feedback}`).join('\n\n');
+      document.getElementById('send-visual-summary').textContent = 'Đây là bài Speaking kèm các bản ghi âm theo từng câu hỏi.';
+      const audioSummary = document.getElementById('send-audio-summary');
+      if (audioSummary) {
+        audioSummary.classList.remove('hidden');
+        audioSummary.innerHTML = `<strong>${recorded.length} đoạn audio đã sẵn sàng.</strong> Người nhận có thể phát từng câu, xem nhận xét AI theo Part và gửi góp ý lại trong Hộp Thư.`;
+      }
+      openModal('send-account-modal');
+    }
+
+    async function submitDirectInboxMessage() {
+      if (!state.user?.id) { showToast('Vui lòng đăng nhập tài khoản trước khi gửi!', 'error'); return; }
       const rawRecipient = (document.getElementById('send-recipient-input')?.value || '').trim();
       const recipientKey = encodeAccountKey(rawRecipient);
-      if (!rawRecipient || !recipientKey) {
-        showToast('Vui lòng nhập tên tài khoản người nhận!', 'error');
-        return;
-      }
+      if (!rawRecipient || !recipientKey) { showToast('Vui lòng nhập tên tài khoản người nhận!', 'error'); return; }
 
-      const current = getCurrentActivePromptAndVisual();
-      const promptText = (document.getElementById('send-preview-prompt')?.value || current.promptText || '').trim();
-      const essayText = (document.getElementById('send-preview-essay')?.value || getCombinedEssayText() || '').trim();
-      if (!essayText && !promptText) {
-        showToast('Vui lòng nhập nội dung bài viết hoặc đề bài trước khi gửi!', 'error');
-        return;
-      }
-
+      const sendMode = document.getElementById('send-account-modal')?.dataset.sendMode || 'writing';
       const senderId = state.user.username || state.user.id;
       const senderKey = encodeAccountKey(senderId);
       const senderName = state.user.name || senderId;
       const msgId = `msg-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`;
       const nowMs = Date.now();
+      let payload;
 
-      const payload = {
-        id: msgId,
-        taskType: current.taskLabel,
-        taskCode: current.isT2 ? 'task2' : 'task1',
-        senderId,
-        senderKey,
-        senderName,
-        recipientId: rawRecipient,
-        recipientKey,
-        prompt: promptText,
-        essay: essayText,
-        sections: getStructuredEssaySections(),
-        visualSpec: current.visualSpec || null,
-        uploadedPhoto: current.uploadedPhoto || null,
-        uploadedImages: current.uploadedImages || [],
-        timestamp: nowMs,
-        createdAt: new Date(nowMs).toLocaleString('vi-VN'),
-        review: null
-      };
+      if (sendMode === 'speaking') {
+        const share = window.__studyDeskSpeakingShare;
+        if (!share) { showToast('Phiên Speaking không còn trong bộ nhớ. Hãy mở lại kết quả rồi gửi.', 'error'); return; }
+        try {
+          const audioAnswers = [];
+          let totalBytes = 0;
+          for (const part of [1,2,3]) {
+            for (const answer of (share.answers?.[part] || [])) {
+              if (!answer?.blob?.size) continue;
+              totalBytes += answer.blob.size;
+              if (totalBytes > 5 * 1024 * 1024) throw new Error('Tổng audio vượt 5 MB. Hãy gửi từng Part riêng hoặc thu âm ngắn hơn để Firebase nhận ổn định.');
+              const base64 = await blobToBase64(answer.blob);
+              if (base64) audioAnswers.push({ part, question: answer.question || '', mimeType: answer.blob.type || 'audio/webm', base64, size: answer.blob.size });
+            }
+          }
+          if (!audioAnswers.length) throw new Error('Không có audio nào được lưu trong phiên này.');
+          const resultText = (share.results || []).map(r => `PART ${r.part}\n${r.feedback || ''}`).join('\n\n');
+          const promptText = (document.getElementById('send-preview-prompt')?.value || '').trim();
+          payload = {
+            id: msgId, taskType: share.mode === 'mock' ? 'Speaking Mock Test' : 'Speaking Practice', taskCode: 'speaking',
+            senderId, senderKey, senderName, recipientId: rawRecipient, recipientKey,
+            prompt: promptText, essay: resultText, sections: [], audioAnswers,
+            speakingResults: share.results || [], timestamp: nowMs, createdAt: new Date(nowMs).toLocaleString('vi-VN'),
+            review: null, revision: null
+          };
+        } catch (err) {
+          showToast(`Không thể chuẩn bị audio: ${err.message}`, 'error');
+          return;
+        }
+      } else {
+        const current = getCurrentActivePromptAndVisual();
+        const promptText = (document.getElementById('send-preview-prompt')?.value || current.promptText || '').trim();
+        const essayText = (document.getElementById('send-preview-essay')?.value || getCombinedEssayText() || '').trim();
+        if (!essayText && !promptText) { showToast('Vui lòng nhập nội dung bài viết hoặc đề bài trước khi gửi!', 'error'); return; }
+        payload = {
+          id: msgId, taskType: current.taskLabel, taskCode: current.isT2 ? 'task2' : 'task1',
+          senderId, senderKey, senderName, recipientId: rawRecipient, recipientKey,
+          prompt: promptText, essay: essayText,
+          sections: essayText === getCombinedEssayText() ? getStructuredEssaySections() : [{index:1,label:'Bài viết đã gửi',text:essayText,words:countWords(essayText)}],
+          visualSpec: current.visualSpec || null, uploadedPhoto: current.uploadedPhoto || null,
+          uploadedImages: current.uploadedImages || [], timestamp: nowMs,
+          createdAt: new Date(nowMs).toLocaleString('vi-VN'), review: null, revision: null
+        };
+      }
 
+      const writeResults = await Promise.all([
+        rtdbSet(`inbox/${recipientKey}/${msgId}`, payload),
+        rtdbSet(`shared_submissions/${msgId}`, payload)
+      ]);
+      if (!writeResults.every(Boolean)) {
+        showToast('Firebase chưa xác nhận lưu đủ dữ liệu. Hãy kiểm tra kết nối/quyền Database trước khi gửi lại.', 'error');
+        return;
+      }
       state.inboxItems.unshift(payload);
       updateCountsAndKPIs();
       renderInboxList();
       closeModal('send-account-modal');
+      if (sendMode === 'speaking') {
+        window.__studyDeskSpeakingShare = null;
+        showToast(`Đã gửi audio Speaking tới tài khoản "${rawRecipient}"!`, 'success');
+      } else {
+        showToast(`Đã gửi bài Writing & hình tới tài khoản "${rawRecipient}"!`, 'success');
+      }
+    }
 
-      await Promise.all([
-        rtdbSet(`inbox/${recipientKey}/${msgId}`, payload),
-        rtdbSet(`shared_submissions/${msgId}`, payload)
-      ]);
-      showToast(`Đã gửi bài & hình tới tài khoản "${rawRecipient}"!`, 'success');
+    let activeInboxRevisionId = null;
+    function openInboxRevisionModal(msgId) {
+      const item = state.inboxItems.find(m => String(m.id) === String(msgId));
+      if (!item) return;
+      const myKey = encodeAccountKey(state.user?.username || state.user?.id || '');
+      if (!myKey || myKey !== encodeAccountKey(item.recipientKey || item.recipientId || '')) {
+        showToast('Chỉ người nhận mới có thể gửi bản chỉnh sửa.', 'error'); return;
+      }
+      if (item.taskCode === 'speaking') { showToast('Với Speaking, hãy phát audio rồi gửi nhận xét ở phần đánh giá bên dưới.', 'info'); return; }
+      activeInboxRevisionId = item.id;
+      document.getElementById('inbox-revision-text').value = item.revision?.text || item.essay || (item.sections || []).map(s => `${s.label || 'Phần viết'}\n${s.text || ''}`).join('\n\n');
+      document.getElementById('inbox-revision-note').value = item.revision?.note || '';
+      openModal('inbox-revision-modal');
+    }
+
+    async function submitInboxRevision() {
+      const item = state.inboxItems.find(m => String(m.id) === String(activeInboxRevisionId));
+      if (!item) { closeModal('inbox-revision-modal'); return; }
+      const myKey = encodeAccountKey(state.user?.username || state.user?.id || '');
+      const recipientKey = encodeAccountKey(item.recipientKey || item.recipientId || '');
+      if (!myKey || myKey !== recipientKey) { showToast('Bạn không có quyền gửi bản sửa cho bài này.', 'error'); return; }
+      const revisedText = (document.getElementById('inbox-revision-text')?.value || '').trim();
+      const note = (document.getElementById('inbox-revision-note')?.value || '').trim();
+      if (!revisedText) { showToast('Bản sửa đang trống.', 'error'); return; }
+      const revision = {
+        text: revisedText, note, originalText: item.essay || '',
+        reviewerId: state.user.username || state.user.id,
+        reviewerName: state.user.name || state.user.username || 'Người góp ý',
+        updatedAt: new Date().toLocaleString('vi-VN')
+      };
+      const senderKey = encodeAccountKey(item.senderKey || item.senderId || '');
+      const paths = [
+        rtdbSet(`shared_submissions/${item.id}/revision`, revision),
+        rtdbSet(`inbox/${recipientKey}/${item.id}/revision`, revision)
+      ];
+      if (senderKey) paths.push(rtdbSet(`inbox/${senderKey}/${item.id}/revision`, revision));
+      const ok = await Promise.all(paths);
+      if (!ok.every(Boolean)) { showToast('Chưa đồng bộ được bản sửa lên Firebase. Hãy kiểm tra kết nối rồi thử lại.', 'error'); return; }
+      item.revision = revision;
+      renderInboxList();
+      closeModal('inbox-revision-modal');
+      showToast('Đã gửi bản Writing đã chỉnh sửa về cho người viết. Các thay đổi sẽ được highlight trong Hộp Thư.', 'success');
+    }
+
+    function renderInboxRevisionDiff(originalText, revisedText) {
+      const a = String(originalText || '').match(/\s+|[^\s]+/g) || [];
+      const b = String(revisedText || '').match(/\s+|[^\s]+/g) || [];
+      if (!a.length) return escapeHtml(revisedText || '');
+      if (a.length * b.length > 180000) return `<span class="text-emerald-800 dark:text-emerald-200 whitespace-pre-wrap">${escapeHtml(revisedText || '')}</span>`;
+      const rows = a.length + 1, cols = b.length + 1;
+      const dp = Array.from({length: rows}, () => new Uint16Array(cols));
+      for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i+1][j+1] + 1 : Math.max(dp[i+1][j], dp[i][j+1]);
+      let i = 0, j = 0, html = '';
+      while (i < a.length || j < b.length) {
+        if (i < a.length && j < b.length && a[i] === b[j]) { html += escapeHtml(a[i]); i++; j++; }
+        else if (i < a.length && (j >= b.length || dp[i+1][j] >= dp[i][j+1])) { html += `<del class="rounded px-0.5 bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-200">${escapeHtml(a[i])}</del>`; i++; }
+        else { html += `<mark class="rounded px-0.5 bg-emerald-200 text-emerald-950 dark:bg-emerald-800 dark:text-emerald-50">${escapeHtml(b[j])}</mark>`; j++; }
+      }
+      return html;
     }
 
     function setInboxFilter(mode) {
@@ -6567,7 +6700,7 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Chưa có bài viết nào trong mục Hộp Thư này.</div>`;
+        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200 dark:border-slate-800">Chưa có bài Writing hoặc audio Speaking trong mục Hộp Thư này.</div>`;
         return;
       }
 
@@ -6577,6 +6710,10 @@
             ? item.uploadedImages
             : (item.uploadedPhoto ? [{ name: 'attached-image.png', dataUrl: item.uploadedPhoto }] : []);
           const hasVisualSpec = item.taskCode !== 'task2' && item.taskType !== 'Writing Task 2' && Boolean(item.visualSpec);
+          const audioAnswers = Array.isArray(item.audioAnswers) ? item.audioAnswers : [];
+          const audioHtml = audioAnswers.length ? `<div class="rounded-2xl border border-violet-200 dark:border-violet-800 bg-violet-50/70 dark:bg-violet-950/20 p-4 space-y-3"><p class="text-xs font-extrabold text-violet-800 dark:text-violet-200"><i class="fa-solid fa-headphones mr-1"></i> Bản ghi Speaking · ${audioAnswers.length} đoạn</p>${audioAnswers.map((a,idx) => { const mime = /^audio\/[a-z0-9.+-]+$/i.test(a.mimeType || '') ? a.mimeType : 'audio/webm'; const label = `Part ${Number(a.part)||1} · ${a.question || `Câu ${idx+1}`}`; return `<div class="space-y-1"><p class="text-[11px] font-bold text-violet-900 dark:text-violet-100">${escapeHtml(label)}</p><audio controls preload="none" class="w-full" src="data:${mime};base64,${a.base64 || ''}">Trình duyệt không phát được audio này.</audio></div>`; }).join('')}</div>` : '';
+          const speakingFeedbackHtml = Array.isArray(item.speakingResults) && item.speakingResults.length ? `<div class="space-y-2"><p class="text-[10px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">Nhận xét AI theo từng Part</p>${item.speakingResults.map(r => `<div class="p-3 rounded-xl bg-violet-50/70 dark:bg-violet-950/20 border border-violet-100 dark:border-violet-900"><p class="text-xs font-extrabold mb-1">Part ${Number(r.part)||1}</p><div class="text-xs leading-relaxed">${formatAIResponse(r.feedback || '')}</div></div>`).join('')}</div>` : '';
+          const revisionHtml = item.revision?.text ? `<section class="rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/20 p-4 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-xs font-extrabold text-emerald-800 dark:text-emerald-200"><i class="fa-solid fa-highlighter mr-1"></i> Bản sửa được gửi lại</p><span class="text-[10px] text-slate-500">${escapeHtml(item.revision.reviewerName || 'Người góp ý')} · ${escapeHtml(item.revision.updatedAt || '')}</span></div><div class="text-[10px] text-slate-500">Đỏ gạch: nội dung bị bỏ · Xanh: nội dung được thêm hoặc thay thế.</div><div class="text-xs leading-7 whitespace-pre-wrap break-words">${renderInboxRevisionDiff(item.revision.originalText || item.essay || '', item.revision.text)}</div>${item.revision.note ? `<p class="text-xs border-t border-emerald-200 dark:border-emerald-800 pt-2"><strong>Ghi chú:</strong> ${escapeHtml(item.revision.note)}</p>` : ''}</section>` : '';
           const sectionsHtml = Array.isArray(item.sections) && item.sections.some((s) => s && s.text)
             ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 ${item.sections.filter((s) => s && s.text).map((sec) => `
@@ -6640,16 +6777,17 @@
                 </div>
               ` : ''}
 
-              <div class="space-y-1.5">
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">Nội dung bài viết (${countWords(item.essay)} từ)</p>
-                ${sectionsHtml}
-              </div>
+              ${item.essay && item.taskCode !== 'speaking' ? `<div class="space-y-1.5"><p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">Nội dung bài viết (${countWords(item.essay)} từ)</p>${sectionsHtml}</div>` : ''}
+              ${audioHtml}
+              ${speakingFeedbackHtml}
+              ${revisionHtml}
+              ${myKey && myKey === encodeAccountKey(item.recipientKey || item.recipientId || '') && item.taskCode !== 'speaking' ? `<div class="flex justify-end"><button type="button" onclick="openInboxRevisionModal('${escapeHtml(item.id)}')" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold"><i class="fa-solid fa-highlighter mr-1"></i> Sửa bài &amp; gửi lại</button></div>` : ''}
 
               <!-- Rating Box -->
               <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-xs font-extrabold text-amber-800 dark:text-amber-300">
-                    <i class="fa-solid fa-star mr-1"></i> Phần Đánh Giá Bài Viết
+                    <i class="fa-solid fa-star mr-1"></i> Phần Đánh Giá &amp; Góp Ý
                   </span>
                   ${item.review ? `
                     <span class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
@@ -6669,7 +6807,7 @@
                     id="inbox-rating-note-${escapeHtml(item.id)}"
                     type="text"
                     value="${escapeHtml(currentComment)}"
-                    placeholder="Nhập nhận xét góp ý cho bài viết này..."
+                    placeholder="Nhập nhận xét góp ý cho bài viết hoặc audio này..."
                     class="sm:col-span-6 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 text-xs"
                   />
                   <button type="button" onclick="saveInboxRating('${escapeHtml(item.id)}')" class="sm:col-span-3 py-2 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold cursor-pointer">
@@ -9522,6 +9660,11 @@ ${answer2}`;
       }
     }
     flow.resultParts=collected;
+    window.__studyDeskSpeakingShare = {
+      mode: flow.mode, createdAt: new Date().toISOString(),
+      answers: {1:(flow.answers[1]||[]).map(a=>({question:a.question,blob:a.blob||null})),2:(flow.answers[2]||[]).map(a=>({question:a.question,blob:a.blob||null})),3:(flow.answers[3]||[]).map(a=>({question:a.question,blob:a.blob||null}))},
+      results: collected.map(r=>({part:r.part,feedback:r.feedback,answerCount:r.answerCount}))
+    };
     if(flow.mode==='mock') {
       mockExamRuntime.speakingActive=false;
       mockExamRuntime.speakingResults=collected.map(r=>({part:r.part,feedback:r.feedback,answerCount:r.answerCount}));
@@ -9531,7 +9674,7 @@ ${answer2}`;
         summary.innerHTML=`<h3 class="text-sm font-extrabold">Kết quả Speaking tổng quát</h3>${collected.map(r=>`<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 space-y-1"><p class="text-xs font-extrabold text-brand-600">Part ${r.part} · ${r.answerCount} câu đã ghi</p><div class="text-xs">${formatAIResponse(r.feedback||'Không có nhận xét.')}</div></div>`).join('')}`;
       }
     }
-    results.innerHTML=`<div class="sp-flow-result-heading"><span class="sp-flow-result-kicker">${flow.mode==='mock'?'MOCK TEST COMPLETE':'PRACTICE COMPLETE'}</span><h3>${flow.mode==='mock'?'Kết quả IELTS Speaking · 3 Parts':'Nhận xét Speaking · Part '+flow.part}</h3><p>Nhận xét được tách riêng theo từng phần để bạn biết chính xác phần nào cần cải thiện.</p></div>${collected.map(r=>`<article class="sp-flow-result-card"><div class="sp-flow-result-card-head"><h4>Part ${r.part}</h4><span>${r.answerCount} câu đã ghi</span></div><div class="sp-flow-result-body">${formatAIResponse(r.feedback||'Không có nhận xét.')}</div></article>`).join('')}<div class="sp-flow-result-actions"><button type="button" onclick="closeSpeakingFlow()">Hoàn tất</button><button type="button" class="secondary" onclick="restartSpeakingFlow()">Luyện / thi lại</button></div>`;
+    results.innerHTML=`<div class="sp-flow-result-heading"><span class="sp-flow-result-kicker">${flow.mode==='mock'?'MOCK TEST COMPLETE':'PRACTICE COMPLETE'}</span><h3>${flow.mode==='mock'?'Kết quả IELTS Speaking · 3 Parts':'Nhận xét Speaking · Part '+flow.part}</h3><p>Nhận xét được tách riêng theo từng phần để bạn biết chính xác phần nào cần cải thiện.</p></div>${collected.map(r=>`<article class="sp-flow-result-card"><div class="sp-flow-result-card-head"><h4>Part ${r.part}</h4><span>${r.answerCount} câu đã ghi</span></div><div class="sp-flow-result-body">${formatAIResponse(r.feedback||'Không có nhận xét.')}</div></article>`).join('')}<div class="sp-flow-result-actions"><button type="button" onclick="closeSpeakingFlow()">Hoàn tất</button><button type="button" class="secondary" onclick="restartSpeakingFlow()">Luyện / thi lại</button><button type="button" class="secondary" onclick="openSendSpeakingFlowModal()"><i class="fa-solid fa-paper-plane mr-1"></i> Gửi audio cho tài khoản</button></div>`;
     flowSetText('sp-flow-footer-note','Đã hoàn tất phần đánh giá. Bạn có thể xem lại nhận xét từng Part.');
     flowSetText('sp-flow-answer-count',`${Object.values(flow.answers).flat().filter(x=>x.blob?.size).length} bản ghi âm`);
     flow.phase='results'; flow.busy=false;
@@ -9692,6 +9835,125 @@ ${answer2}`;
   html.dark .sp-flow-question-meta,html.dark .sp-flow-result-body{color:#bfcec3;}
   html.dark .sp-flow-exit{background:#1c3028;border-color:#385044;color:#d1e0d5;}
   @media(max-width:650px){#sp-flow-overlay{padding:8px}.sp-flow-shell{min-height:calc(100dvh - 16px);gap:10px}.sp-flow-header{align-items:flex-start}.sp-flow-header-actions{flex-direction:column;align-items:flex-end;gap:5px}.sp-flow-mic-state{font-size:8px}.sp-flow-question-card{min-height:380px;padding:20px 15px;border-radius:20px}.sp-flow-question{margin:26px auto 20px;font-size:25px}.sp-flow-footer{flex-direction:column;gap:5px}.sp-flow-result-card{padding:15px}.sp-flow-result-actions{flex-direction:column}.sp-flow-result-actions button{width:100%}}
+</style>
+
+
+<script id="studydesk-writing-drafts-and-share-fixes">
+(function(){
+  let saveTimer = null;
+  let restoreBusy = false;
+  let lastDraftKey = '';
+  const localPrefix = 'studydesk_writing_draft_v2_';
+  const $ = id => document.getElementById(id);
+  function accountKey(){ return (state.user && (state.user.username || state.user.id)) ? encodeAccountKey(state.user.username || state.user.id) : 'guest'; }
+  function taskCode(){ return state.writingTask === 'task2' ? 'task2' : 'task1'; }
+  function localKey(task=taskCode()){ return `${localPrefix}${accountKey()}_${task}`; }
+  function draftPath(task=taskCode()){ return `writing_drafts/${accountKey()}/${task}`; }
+  function readCurrentDraft(){
+    const prompt = ($('w-prompt-textarea')?.value || '').trim();
+    const sections = [1,2,3,4].map(i => $('essay-box-'+i)?.value || '');
+    const hasText = Boolean(prompt || sections.some(x=>x.trim()));
+    if(!hasText) return null;
+    let images = Array.isArray(state.uploadedImages) ? state.uploadedImages : [];
+    images = images.filter(x=>x && x.dataUrl && String(x.dataUrl).length < 1_300_000).map(x=>({name:x.name||'image',mimeType:x.mimeType||'image/png',dataUrl:x.dataUrl}));
+    return { id:`draft-${accountKey()}-${taskCode()}`, task:taskCode(), prompt, sections,
+      visualSpec:state.activeVisualSpec||null, uploadedImages:images,
+      updatedAt:Date.now(), updatedLabel:new Date().toLocaleString('vi-VN') };
+  }
+  function setDraftStatus(message, error=false){ const el=$('w-draft-status'); if(el){el.textContent=message;el.className=error?'text-[10px] text-rose-600':'text-[10px] text-emerald-700';} }
+  function cacheDraft(draft){
+    try { localStorage.setItem(localKey(draft.task), JSON.stringify(draft)); return true; }
+    catch(err){
+      const lean={...draft,uploadedImages:[]};
+      try {localStorage.setItem(localKey(draft.task),JSON.stringify(lean));setDraftStatus('Đã tự lưu chữ, ảnh quá lớn nên không lưu kèm.',true);return true;}catch(_){setDraftStatus('Trình duyệt hết dung lượng lưu trữ. Hãy sao lưu nội dung.',true);return false;}
+    }
+  }
+  async function saveWritingDraft(manual=false){
+    const draft=readCurrentDraft();
+    if(!draft){ if(manual)showToast('Chưa có đề bài hoặc nội dung để lưu nháp.','info'); return false; }
+    const localOk=cacheDraft(draft);
+    let cloudOk=null;
+    if(state.user?.id){
+      try { cloudOk=await rtdbSet(draftPath(draft.task),draft); } catch(_){cloudOk=false;}
+    }
+    if(cloudOk===true) setDraftStatus(`Đã lưu trên máy và Firebase · ${draft.updatedLabel}`);
+    else if(localOk) setDraftStatus(`Đã lưu trên trình duyệt · ${draft.updatedLabel}${state.user?.id?' (Firebase chưa đồng bộ)':''}`, Boolean(state.user?.id));
+    if(manual) showToast(cloudOk===true?'Đã lưu bản nháp trên máy và Firebase.':'Đã lưu bản nháp trên trình duyệt. Bạn nên giữ nguyên hồ sơ Chrome này để tiếp tục.',cloudOk===false?'info':'success');
+    return localOk || cloudOk===true;
+  }
+  function scheduleWritingDraftAutosave(){
+    if(restoreBusy) return;
+    const draft=readCurrentDraft();
+    if(!draft) return;
+    cacheDraft(draft); setDraftStatus('Đang lưu tự động…');
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>saveWritingDraft(false),1100);
+  }
+  async function getNewestDraft(task){
+    let local=null, remote=null;
+    try { local=JSON.parse(localStorage.getItem(localKey(task))||'null'); } catch(_){}
+    if(state.user?.id){ try { remote=await rtdbGet(draftPath(task),null); } catch(_){} }
+    const items=[local,remote].filter(x=>x && Array.isArray(x.sections));
+    items.sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0));
+    return items[0]||null;
+  }
+  async function restoreWritingDraft(force=false){
+    if(restoreBusy) return false;
+    const task=taskCode();
+    const draft=await getNewestDraft(task);
+    if(!draft){showToast('Chưa tìm thấy bản nháp cho '+(task==='task2'?'Writing Task 2':'Writing Task 1')+'.','info');return false;}
+    const currentSections=[1,2,3,4].map(i=>($('essay-box-'+i)?.value||'').trim());
+    const currentPrompt=($('w-prompt-textarea')?.value||'').trim();
+    const currentHasText=Boolean(currentPrompt||currentSections.some(Boolean));
+    if(currentHasText && !force){
+      const samePrompt=!currentPrompt || currentPrompt===String(draft.prompt||'').trim();
+      if(!samePrompt || currentSections.some(Boolean)) return false;
+    }
+    if(currentHasText && force && !confirm('Khôi phục bản nháp sẽ thay thế nội dung đang có trong ô viết. Bạn có chắc muốn tiếp tục?')) return false;
+    restoreBusy=true;
+    try{
+      if(draft.task && draft.task!==taskCode()){
+        if(typeof setWritingTaskMode==='function') setWritingTaskMode(draft.task,{openSelectionPicker:false});
+      }
+      if($('w-prompt-textarea')) $('w-prompt-textarea').value=draft.prompt||'';
+      for(let i=1;i<=4;i++) if($('essay-box-'+i)) $('essay-box-'+i).value=draft.sections?.[i-1]||'';
+      state.activeVisualSpec=draft.visualSpec||null;
+      state.uploadedImages=Array.isArray(draft.uploadedImages)?draft.uploadedImages:[];
+      if(typeof renderUploadedImagesInWorkspace==='function') renderUploadedImagesInWorkspace();
+      if(state.activeVisualSpec && !state.uploadedImages.length && $('w-default-svg-box')){
+        $('w-default-svg-box').classList.remove('hidden');
+        $('w-default-svg-box').innerHTML=typeof renderVisualSpecHtml==='function'?renderVisualSpecHtml(state.activeVisualSpec):'';
+      }
+      if(typeof recalcWordCounts==='function') recalcWordCounts();
+      $('w-result-panel')?.classList.add('hidden');
+      setDraftStatus(`Đã khôi phục bản nháp · ${draft.updatedLabel||new Date(Number(draft.updatedAt)||Date.now()).toLocaleString('vi-VN')}`);
+      showToast('Đã khôi phục nội dung Writing đang viết dở.','success');
+      return true;
+    } finally { restoreBusy=false; }
+  }
+  window.saveWritingDraft=saveWritingDraft;
+  window.restoreWritingDraft=restoreWritingDraft;
+  window.scheduleWritingDraftAutosave=scheduleWritingDraftAutosave;
+  function bind(){
+    ['w-prompt-textarea','essay-box-1','essay-box-2','essay-box-3','essay-box-4'].forEach(id=>$(id)?.addEventListener('input',scheduleWritingDraftAutosave));
+    window.addEventListener('pagehide',()=>{const draft=readCurrentDraft();if(draft)cacheDraft(draft);});
+    // When an existing task is reopened, restore only if the editor is still empty or it is the same prompt.
+    const originalShow=window.showExamWorkspace;
+    if(typeof originalShow==='function' && !window.__studyDeskDraftShowWrapped){
+      window.showExamWorkspace=function(){const result=originalShow.apply(this,arguments);setTimeout(()=>restoreWritingDraft(false),80);return result;};
+      window.__studyDeskDraftShowWrapped=true;
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind,{once:true}); else bind();
+})();
+</script>
+
+
+<style id="studydesk-inbox-audio-draft-styles">
+  #inbox-revision-modal textarea{resize:vertical;min-height:90px;line-height:1.7}
+  #vocab-personal-notebook{scroll-margin-top:22px}
+  #send-account-modal audio{max-width:100%}
+  #inbox-list audio{display:block;max-width:100%;height:38px}
 </style>
 
 </body>
